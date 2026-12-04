@@ -23,6 +23,7 @@ WeekZer0 revives the student-facing idea behind Lassonde WeekZer0 as an independ
 
 ## 4. Deliver mobile from the shared source
 
+- Prioritize the web guide and the iPhone app for the next prototype. Verify the iPhone Simulator build in CI and capture screenshots from the running app. Schedule further Android work after the iOS pass.
 - Make the web edition installable on iPhone and Android with a Web App Manifest, icons, and an offline application shell. Include device-specific installation instructions.
 - Bundle the same guide in the iOS and Android projects. Document simulator and emulator builds, independent app identifiers, icon replacement, signing, and direct distribution where supported.
 - Start with the zero-cost web and development paths. App Store and Play distribution depend on the publisher’s account and platform requirements. Institutions can consider their own accounts after the free pilot.

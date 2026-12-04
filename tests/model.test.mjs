@@ -25,3 +25,12 @@ test('reject unsafe links, unknown time zones, impossible dates, duplicate IDs a
   invalid.events[1].end = '06:00';
   assert.match(validateCampus(invalid).join('\n'), /time zone[\s\S]+valid first[\s\S]+valid HTTPS[\s\S]+unique lowercase[\s\S]+end time[\s\S]+featured event/i);
 });
+
+test('schedule search combines keywords, ignores case and accents, and respects filters', () => {
+  const event = { ...sample.events[0], title: 'Café meetup', location: 'Student Centre' };
+  const events = [event, ...sample.events.slice(1)];
+  assert.deepEqual(filterEvents(events, { query: '  CAFE centre  ' }), [event]);
+  assert.deepEqual(filterEvents(events, { query: 'café', date: '2027-09-08' }).map(item => item.id),
+    ['commuter-breakfast']);
+  assert.equal(filterEvents(events, { query: '  ' }).length, events.length);
+});

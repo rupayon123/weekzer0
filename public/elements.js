@@ -22,6 +22,7 @@ const paths = {
   home: 'm3 10 9-7 9 7v10H3z M9 20v-6h6v6',
   calendar: 'M7 3v4m10-4v4M4 9h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
   bookmark: 'M6 4h12v17l-6-4-6 4z',
+  search: 'M16 16l4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
   bookmarked: 'M6 4h12v17l-6-4-6 4z',
   map: 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15',
   settings: 'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4',

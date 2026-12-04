@@ -21,7 +21,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
-  const navigation = request.mode === 'navigate' && [scope, index].includes(request.url.split('?')[0]);
+  const navigation = request.mode === 'navigate' && [scope, index].includes(request.url.split(/[?#]/, 1)[0]);
   const url = navigation ? index : request.url;
   if (!navigation && !assets.has(url)) return;
   event.respondWith((async () => {

@@ -8,7 +8,7 @@ const footer = document.querySelector('#site-footer');
 const dialog = document.querySelector('dialog');
 const feedback = document.querySelector('#feedback');
 const views = { home: ['Home', 'home'], schedule: ['Schedule', 'calendar'], saved: ['Saved', 'bookmark'], guide: ['Campus guide', 'map'] };
-const filters = { date: '', category: '', campus: '', audience: '' };
+const filters = { query: '', date: '', category: '', campus: '', audience: '' };
 let official;
 let campus;
 let preview = false;
@@ -128,11 +128,12 @@ function checklist() {
     h('h2', { id: 'check-title' }, 'Before you go'), progress, list);
 }
 
-function row(event, showDate = false) {
+function row(event, showEndTime = false) {
   const title = action(event.title, e => openDetails(event, e.currentTarget), 'event-title');
   return h('li', { class: 'event-row' },
-    h('div', { class: 'event-time' }, showDate && h('strong', {}, dateLabel(event.date, { weekday: 'short', month: 'short', day: 'numeric' })),
-      h('time', { datetime: event.date + 'T' + event.start }, timeLabel(event.start))),
+    h('div', { class: 'event-time' },
+      h('time', { datetime: event.date + 'T' + event.start }, timeLabel(event.start)),
+      showEndTime && h('span', {}, 'to ', h('time', { datetime: event.date + 'T' + event.end }, timeLabel(event.end)))),
     h('div', { class: 'event-body' }, h('span', { class: 'event-category' }, event.category), title,
       h('span', { class: 'event-location' }, icon('pin'), event.location)),
     saveButton(event));
@@ -174,10 +175,31 @@ function clearFilters() {
   for (const key of Object.keys(filters)) filters[key] = '';
 }
 
+function eventDays(events, showEndTime = false) {
+  const days = new Map();
+  for (const event of events) {
+    if (!days.has(event.date)) days.set(event.date, []);
+    days.get(event.date).push(event);
+  }
+  return [...days].map(([date, items]) => h('section', { class: 'schedule-day' },
+    h('h2', {}, dateLabel(date, { weekday: 'long', month: 'long', day: 'numeric' })),
+    h('ul', { class: 'event-list' }, ...items.map(event => row(event, showEndTime)))));
+}
+
 function schedule() {
   const list = h('div', { class: 'schedule-results' });
   const count = h('p', { class: 'quiet', role: 'status' });
   const controls = h('div', { class: 'filters' });
+  const search = h('input', { id: 'schedule-search', type: 'search', placeholder: 'Try “library” or “welcome”',
+    autocomplete: 'off', enterkeyhint: 'search' });
+  search.value = filters.query;
+  search.addEventListener('input', () => {
+    filters.query = search.value;
+    update();
+  });
+  const searchBox = h('div', { class: 'schedule-search', role: 'search', 'aria-label': 'Orientation schedule' },
+    h('label', { for: 'schedule-search' }, 'Search events'),
+    h('div', { class: 'search-field' }, icon('search'), search));
   const dates = [...new Set(orderedEvents(campus.events).map(event => event.date))];
   const field = (key, label, choices) => {
     const select = h('select', { id: 'filter-' + key },
@@ -201,30 +223,26 @@ function schedule() {
   function update() {
     const matches = filterEvents(campus.events, filters);
     count.textContent = matches.length + (matches.length === 1 ? ' event' : ' events') + ' · ' + campus.timeZone;
-    const sections = dates.flatMap(date => {
-      const events = matches.filter(event => event.date === date);
-      return events.length ? [h('section', { class: 'schedule-day' },
-        h('h2', {}, dateLabel(date, { weekday: 'long', month: 'long', day: 'numeric' })),
-        h('ul', { class: 'event-list' }, ...events.map(event => row(event))))] : [];
-    });
+    const sections = eventDays(matches);
     list.replaceChildren(...(sections.length ? sections : [h('div', { class: 'empty' },
       h('h2', {}, 'No events match'),
-      h('p', {}, 'Try another day or clear the filters.'),
+      h('p', {}, 'Try another keyword or clear the filters.'),
       action('Clear filters', () => {
         clearFilters();
+        search.value = '';
         controls.querySelectorAll('select').forEach(select => { select.value = ''; });
         update();
-        controls.querySelector('select').focus();
+        search.focus();
       }, 'button outline'))]));
   }
   update();
-  return [sectionHeading('Orientation schedule', dateRange(campus.startDate, campus.endDate)), controls, count, list];
+  return [sectionHeading('Orientation schedule', dateRange(campus.startDate, campus.endDate)), searchBox, controls, count, list];
 }
 
 function saved() {
   const events = orderedEvents(campus.events).filter(event => state.saved.has(event.id));
   return [sectionHeading('Saved events', 'Keep your orientation plans handy on this device.'),
-    events.length ? h('ul', { class: 'event-list saved-list' }, ...events.map(event => row(event, true)))
+    events.length ? h('div', {}, ...eventDays(events, true))
       : h('div', { class: 'empty' }, icon('bookmark'), h('h2', {}, 'No saved events yet'),
         h('p', {}, 'Save an event from the schedule to find it here.'), link('#schedule', 'Browse the schedule', icon('arrow')))];
 }

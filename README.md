@@ -7,7 +7,7 @@ An open-source orientation guide for universities, colleges, faculties, and stud
 - [Build the iOS and Android apps](docs/MOBILE.md)
 - [Download the source ZIP](https://github.com/rupayon123/weekzer0/archive/refs/heads/main.zip)
 
-Students can filter events, open accessibility and directions details, save plans, and track a first-week checklist. After the web guide has loaded and cached once, the schedule and checklist work offline. Registration, directions, and resource links use the organization’s own services.
+Students can search and filter events, open accessibility and directions details, and see saved events grouped by day. After the web guide has loaded and cached once, the schedule, saved plans, and first-week checklist work offline. Registration, directions, and resource links use the organization’s own services.
 
 ## Run locally
 

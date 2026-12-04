@@ -87,11 +87,22 @@ export function orderedEvents(events) {
 }
 
 export function filterEvents(events, filters) {
+  const terms = searchText(filters.query ?? '').split(/\s+/).filter(Boolean);
   return orderedEvents(events).filter(event =>
     (!filters.date || event.date === filters.date) &&
     (!filters.category || event.category === filters.category) &&
     (!filters.campus || event.campus === filters.campus) &&
-    (!filters.audience || event.audience === filters.audience || !event.audience || event.audience === 'Everyone'));
+    (!filters.audience || event.audience === filters.audience || !event.audience || event.audience === 'Everyone') &&
+    (!terms.length || matchesSearch(event, terms)));
+}
+
+function searchText(value) {
+  return value.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase();
+}
+
+function matchesSearch(event, terms) {
+  const searchable = searchText([event.title, event.category, event.location, event.campus, event.audience].join(' '));
+  return terms.every(term => searchable.includes(term));
 }
 
 export const dateLabel = (value, options) =>
