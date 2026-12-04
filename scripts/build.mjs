@@ -1,0 +1,50 @@
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateCampus } from '../public/model.js';
+
+const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
+const outputDir = fileURLToPath(new URL('../dist/', import.meta.url));
+const input = process.argv.find(argument => argument.startsWith('--campus='))?.slice(9);
+const data = await readFile(input ?? join(publicDir, 'campus.json'), 'utf8');
+const campus = JSON.parse(data);
+const errors = validateCampus(campus);
+if (errors.length) {
+  console.error(errors.map(error => '• ' + error).join('\n'));
+  process.exitCode = 1;
+} else if (!process.argv.includes('--check')) {
+  const encode = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  await rm(outputDir, { recursive: true, force: true });
+  await mkdir(outputDir, { recursive: true });
+  await cp(publicDir, outputDir, { recursive: true });
+  await writeFile(join(outputDir, 'campus.json'), data);
+  const html = (await readFile(join(outputDir, 'index.html'), 'utf8'))
+    .replace('content="WeekZer0"', 'content="' + encode(campus.appName) + '"')
+    .replace('<title>WeekZer0 · Orientation guide</title>', '<title>' + encode(campus.appName) + ' · Orientation guide</title>');
+  await writeFile(join(outputDir, 'index.html'), html);
+
+  const manifest = {
+    id: './', start_url: './', scope: './', display: 'standalone',
+    name: campus.appName + ' · ' + campus.school, short_name: campus.appName,
+    description: campus.intro, background_color: '#f8f6f0', theme_color: '#f8f6f0',
+    icons: [192, 512].map(size => ({
+      src: './assets/icon-' + size + '.png', type: 'image/png', sizes: size + 'x' + size,
+      purpose: size === 512 ? 'any maskable' : 'any',
+    })),
+  };
+  await writeFile(join(outputDir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
+  const files = (await readdir(outputDir, { recursive: true, withFileTypes: true }))
+    .filter(entry => entry.isFile()).map(entry => './' + join(entry.parentPath, entry.name).slice(outputDir.length))
+    .sort();
+  const hash = createHash('sha256');
+  for (const file of files) hash.update(file).update(await readFile(join(outputDir, file)));
+  const worker = await readFile(new URL('./worker.js', import.meta.url), 'utf8');
+  await writeFile(join(outputDir, 'sw.js'),
+    'const version = ' + JSON.stringify(hash.update(worker).digest('hex').slice(0, 16)) + ';\n' +
+    'const files = ' + JSON.stringify(files) + ';\n' + worker);
+  console.log('Built ' + campus.school + ' with ' + campus.events.length + ' events.');
+} else {
+  console.log('Campus configuration is valid.');
+}

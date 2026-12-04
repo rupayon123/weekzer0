@@ -1,0 +1,106 @@
+const text = (value, limit = 160) =>
+  typeof value === 'string' && value.trim() === value && value.length > 0 && value.length <= limit;
+const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 64;
+const date = value => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value);
+  return !Number.isNaN(+parsed) && parsed.toISOString().slice(0, 10) === value;
+};
+const time = value => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+const https = value => {
+  if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return !!url.hostname && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+};
+const record = value => value && typeof value === 'object' && !Array.isArray(value);
+
+export function validateCampus(campus) {
+  if (!record(campus)) return ['School data must be a JSON object.'];
+  const errors = [];
+  const check = (condition, message) => { if (!condition) errors.push(message); };
+  check(campus.version === 1, 'Use school file version 1.');
+  check(slug(campus.id), 'Edition ID must use lowercase letters, numbers and hyphens.');
+  for (const [key, label, limit] of [
+    ['appName', 'App name', 36], ['school', 'School name', 80], ['edition', 'Edition label', 70], ['welcome', 'Welcome headline', 90], ['intro', 'Introduction', 250],
+  ]) check(text(campus[key], limit), label + ' is required (up to ' + limit + ' characters).');
+  check(typeof campus.demo === 'boolean', 'Choose whether this is a demo edition.');
+  check(typeof campus.accent === 'string' && /^#[0-9a-f]{6}$/i.test(campus.accent), 'Use a six-digit hex accent colour.');
+  try {
+    if (!text(campus.timeZone)) throw new Error();
+    new Intl.DateTimeFormat('en', { timeZone: campus.timeZone });
+  } catch {
+    errors.push('Enter a valid time zone such as America/Toronto.');
+  }
+  check(date(campus.startDate) && date(campus.endDate) && campus.startDate <= campus.endDate,
+    'Enter a valid first and last date in order.');
+
+  const eventIds = new Set();
+  check(Array.isArray(campus.events) && campus.events.length <= 500, 'Use an events list with at most 500 entries.');
+  if (Array.isArray(campus.events)) campus.events.forEach((event, index) => {
+    const label = 'Event ' + (index + 1);
+    if (!record(event)) { errors.push(label + ' must be an object.'); return; }
+    const checkEvent = (condition, message) => check(condition, label + ': ' + message);
+    checkEvent(slug(event.id) && !eventIds.has(event.id), 'Use a unique lowercase event ID.');
+    eventIds.add(event.id);
+    for (const [key, limit] of [['title', 100], ['category', 45], ['location', 100], ['description', 1200]]) {
+      checkEvent(text(event[key], limit), key + ' is required (up to ' + limit + ' characters).');
+    }
+    checkEvent(date(event.date) && event.date >= campus.startDate && event.date <= campus.endDate,
+      'The date must be in the orientation window.');
+    checkEvent(time(event.start) && time(event.end) && event.end > event.start, 'Use an end time after the start time.');
+    for (const [key, limit] of [['campus', 70], ['audience', 70], ['accessibility', 350]]) {
+      checkEvent(event[key] === undefined || text(event[key], limit), key + ' must be 1–' + limit + ' characters.');
+    }
+    for (const key of ['directions', 'registration']) {
+      checkEvent(event[key] === undefined || https(event[key]), key + ' must use a valid HTTPS link.');
+    }
+  });
+  check(campus.featuredEvent === undefined || eventIds.has(campus.featuredEvent), 'The featured event must be in the schedule.');
+
+  for (const key of ['checklist', 'resources']) {
+    const ids = new Set();
+    const entries = campus[key];
+    check(Array.isArray(entries) && entries.length <= 30, 'Use a ' + key + ' list with at most 30 entries.');
+    if (!Array.isArray(entries)) continue;
+    entries.forEach((item, index) => {
+      const label = key + ' entry ' + (index + 1);
+      if (!record(item)) { errors.push(label + ' must be an object.'); return; }
+      check(text(item.label, 120), label + ' needs a label.');
+      if (key === 'checklist') {
+        check(slug(item.id) && !ids.has(item.id), label + ' needs a unique lowercase ID.');
+        ids.add(item.id);
+      } else {
+        check(https(item.url), label + ' needs a valid HTTPS link.');
+      }
+    });
+  }
+  return errors;
+}
+
+export function orderedEvents(events) {
+  return [...events].sort((a, b) =>
+    a.date.localeCompare(b.date) || a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+}
+
+export function filterEvents(events, filters) {
+  return orderedEvents(events).filter(event =>
+    (!filters.date || event.date === filters.date) &&
+    (!filters.category || event.category === filters.category) &&
+    (!filters.campus || event.campus === filters.campus) &&
+    (!filters.audience || event.audience === filters.audience || !event.audience || event.audience === 'Everyone'));
+}
+
+export const dateLabel = (value, options) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', ...options }).format(new Date(value + 'T12:00:00Z'));
+
+export const timeLabel = value =>
+  new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', hour: 'numeric', minute: '2-digit' })
+    .format(new Date('2000-01-01T' + value + ':00Z'));
+
+export const dateRange = (start, end) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })
+    .formatRange(new Date(start + 'T12:00:00Z'), new Date(end + 'T12:00:00Z'));

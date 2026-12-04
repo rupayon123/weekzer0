@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "cedar-winter-2028",
+  "appName": "Cedar Start",
+  "school": "Cedar College",
+  "edition": "Winter Welcome 2028",
+  "demo": true,
+  "timeZone": "America/Vancouver",
+  "startDate": "2028-01-10",
+  "endDate": "2028-01-12",
+  "welcome": "Make yourself at home.",
+  "intro": "Find your classes, meet your program, and plan your first few days at Cedar.",
+  "accent": "#56a8b3",
+  "featuredEvent": "winter-welcome",
+  "events": [
+    {
+      "id": "winter-welcome",
+      "title": "Winter welcome table",
+      "date": "2028-01-10",
+      "start": "09:00",
+      "end": "11:00",
+      "category": "Welcome",
+      "campus": "Riverside",
+      "audience": "Everyone",
+      "location": "Student Commons",
+      "description": "Pick up a print map, meet the student volunteers and ask your first-week questions.",
+      "accessibility": "An accessible entrance is on the south side of the Commons."
+    },
+    {
+      "id": "lab-briefing",
+      "title": "Meet your lab instructors",
+      "date": "2028-01-11",
+      "start": "13:30",
+      "end": "14:15",
+      "category": "Program",
+      "campus": "Technology centre",
+      "audience": "Trades students",
+      "location": "Lab 104",
+      "description": "Meet the teaching team and learn what equipment to bring for your first lab."
+    }
+  ],
+  "checklist": [
+    { "id": "print-map", "label": "Pick up a campus map" },
+    { "id": "class-route", "label": "Find your first classroom" }
+  ],
+  "resources": []
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "northfield-2027",
+  "appName": "WeekZer0",
+  "school": "Northfield University",
+  "edition": "Orientation 2027",
+  "demo": true,
+  "timeZone": "America/Toronto",
+  "startDate": "2027-09-07",
+  "endDate": "2027-09-10",
+  "welcome": "Your first week starts here.",
+  "intro": "Find your way around, meet your people, and make a plan for your first week on campus.",
+  "accent": "#ef865b",
+  "featuredEvent": "welcome-rally",
+  "events": [
+    {
+      "id": "welcome-rally", "title": "The Welcome Rally", "date": "2027-09-07", "start": "10:00", "end": "11:00",
+      "category": "Welcome", "campus": "Main campus", "audience": "Everyone", "location": "Founders Quad",
+      "description": "Meet your orientation team, pick up a welcome kit, and kick off the week together.",
+      "accessibility": "Step-free entrance from the east walkway. Seating and a quieter area are available."
+    },
+    {
+      "id": "campus-walk", "title": "Find your feet campus tour", "date": "2027-09-07", "start": "11:30", "end": "12:30",
+      "category": "Campus tours", "campus": "Main campus", "audience": "Everyone", "location": "Library steps",
+      "description": "Follow a student guide to the library, dining hall, and the places you'll use in your first week.",
+      "accessibility": "Ask your guide for the step-free route."
+    },
+    {
+      "id": "clubs-fair", "title": "The clubs and societies fair", "date": "2027-09-07", "start": "14:00", "end": "16:00",
+      "category": "Social", "campus": "Main campus", "audience": "Everyone", "location": "Student Centre",
+      "description": "Drop by when you can and meet the students behind campus clubs and societies."
+    },
+    {
+      "id": "studio-tour", "title": "Meet the design studios", "date": "2027-09-08", "start": "10:00", "end": "11:15",
+      "category": "Academic", "campus": "Arts campus", "audience": "Design students", "location": "Studio Commons",
+      "description": "Meet your program team and see where you'll work on projects this year."
+    },
+    {
+      "id": "commuter-breakfast", "title": "Commuter breakfast", "date": "2027-09-08", "start": "09:00", "end": "10:00",
+      "category": "Social", "campus": "Main campus", "audience": "Everyone", "location": "Union Café",
+      "description": "Grab breakfast and swap tips with students who travel to campus."
+    },
+    {
+      "id": "library-start", "title": "Get set up at the library", "date": "2027-09-09", "start": "13:00", "end": "14:00",
+      "category": "Academic", "campus": "Main campus", "audience": "Everyone", "location": "Library Learning Lab",
+      "description": "Set up your library access and learn how to book a study room."
+    },
+    {
+      "id": "picnic", "title": "See-you-next-week picnic", "date": "2027-09-10", "start": "12:00", "end": "14:00",
+      "category": "Social", "campus": "Main campus", "audience": "Everyone", "location": "Founders Quad",
+      "description": "Bring lunch or a snack and spend a little more time with the people you met this week."
+    }
+  ],
+  "checklist": [
+    { "id": "student-id", "label": "Pick up your student ID" },
+    { "id": "route", "label": "Check your route to campus" },
+    { "id": "first-event", "label": "Save an event to try" }
+  ],
+  "resources": []
+}
