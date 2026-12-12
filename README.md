@@ -2,13 +2,17 @@
 
 **Plan an event. Share the invitation. Run the door.**
 
-[Invitation studio](docs/Studio.html) · [Product tour](docs/TOUR.md) · [Event desk](docs/TICKETS.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Northern prom concept](public/northern.html) · [Invitation studio](docs/Studio.html) · [Product tour](docs/TOUR.md) · [Event desk](docs/TICKETS.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ![Fictional Midnight Bloom prom invitation for Juniper High School](docs/Prom.svg)
 
 RallyRibbon is an open-source event guide for the web, iPhone and Android. The pilot opens on **Midnight Bloom**, a fictional prom. Start a graduation, wedding, party, meetup or community event in the invitation studio. Choose **Guides** for York University, a college, a high school and more. The York and Lassonde samples have no institutional affiliation or endorsement.
 
 **Pilot status** — The source is ready for review. The new web and phone flows, issuer, Wallet signing and crowd capacity await verification. No live issuer or Wallet account is connected.
+
+## Northern prom sample
+
+Open **Guides → Vogue → Open guide** to try Northern Secondary School’s independent Toronto example. The [phone preview](public/northern.html) can also be saved as a self-contained file. It includes a proposed schedule, a print-ready cover, a checklist and a simulated duplicate check. It never issues a real ticket. Neither the school nor the magazine endorses it. The data file has a fictional date to exercise scheduling. Use the school’s announcements to confirm the facts.
 
 ## Start with an invitation
 

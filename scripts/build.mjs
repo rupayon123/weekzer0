@@ -13,7 +13,7 @@ const errors = validateCampus(campus);
 // Examples ship with demo builds only. A school shipping a live edition gets its own guide.
 const examples = [];
 if (campus.demo) {
-  for (const file of ['prom', 'york-university', 'graduation', 'community', 'cedar-college', 'high-school', 'northfield-university']) {
+  for (const file of ['prom', 'northern-prom', 'york-university', 'graduation', 'community', 'cedar-college', 'high-school', 'northfield-university']) {
     const sample = JSON.parse(await readFile(new URL('../examples/' + file + '.json', import.meta.url), 'utf8'));
     if (sample.id === campus.id) continue;
     errors.push(...validateCampus(sample).map(message => file + ': ' + message));
@@ -29,7 +29,7 @@ if (errors.length) {
     .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   await rm(outputDir, { recursive: true, force: true });
   await mkdir(outputDir, { recursive: true });
-  await cp(publicDir, outputDir, { recursive: true, filter: path => path !== join(publicDir,'campus.json') });
+  await cp(publicDir, outputDir, { recursive: true, filter: path => path !== join(publicDir,'campus.json') && (campus.demo || path !== join(publicDir,'northern.html')) });
   await writeFile(join(outputDir, 'campus.json'), JSON.stringify(publicEdition(campus)));
   await writeFile(join(outputDir, 'editions.json'), JSON.stringify(examples.map(publicEdition)));
   const html = (await readFile(join(outputDir, 'index.html'), 'utf8'))

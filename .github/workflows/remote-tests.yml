@@ -1,4 +1,4 @@
-name: WeekZer0 remote tests
+name: RallyRibbon remote tests
 on:
   workflow_dispatch:
   push:
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: weekzer0-tests-${{ github.ref }}
+  group: rallyribbon-tests-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 # Standard GitHub-hosted runners only. No Pages, secrets, uploads or self-hosted fallback.
@@ -33,13 +33,14 @@ jobs:
       - name: Install the browser on the runner
         run: |
           npm install --prefix tests/ci --no-audit --no-fund --no-save --ignore-scripts playwright@1.56.1
-          tests/ci/node_modules/.bin/playwright install --with-deps chromium
+          tests/ci/node_modules/.bin/playwright install --with-deps chromium webkit
       - name: Run the browser offline and check admissions
         run: |
           node scripts/serve.mjs &
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --fail --silent --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ >/dev/null
+          node tests/ci/northern.mjs
           node tests/ci/browser.mjs
           node tests/ci/connected.mjs
 

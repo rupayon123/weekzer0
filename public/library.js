@@ -94,6 +94,6 @@ export async function openLibrary(defaultCampus) {
         h('p',{class:'quiet'},'Your organizer can send an updated campus.json when a room changes. This copy stays on your device.'),
         link('#make','Create a project',icon('arrow')))));
   }
-  return {add,page, get selected(){return guides.get(selected);},get custom(){return selected.startsWith('file:');},
+  return {add,page, samplesIncluded:defaultCampus.demo, get selected(){return guides.get(selected);},get custom(){return selected.startsWith('file:');},
     get examples(){return [...guides.values()];}};
 }

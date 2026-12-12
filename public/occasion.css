@@ -109,3 +109,11 @@
   .rr-proof-art{height:48mm}
   .rr-poster h2{font-size:34pt}
 }
+
+.rr-concept a{display:inline-flex;align-items:center;gap:12px;min-height:46px;font-weight:700;margin-bottom:10px}
+:root[data-northern=true] .hero{background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:0}
+:root[data-northern=true] .hero h1{font-family:Didot,"Bodoni 72","Times New Roman",serif;font-style:normal;text-transform:uppercase;font-size:clamp(2.9rem,7.5vw,6.25rem);letter-spacing:-.08em}
+:root[data-northern=true] .hero .primary{background:var(--ink);color:white;border-radius:0}
+:root[data-northern=true] .hero .primary:hover{background:var(--blue);color:white}
+:root[data-northern=true] .hero :is(.eyebrow svg,.hero-actions a:not(.button)){color:var(--blue)}
+@media(min-width:671px){:root[data-northern=true] .hero-copy{padding-inline:3%}}

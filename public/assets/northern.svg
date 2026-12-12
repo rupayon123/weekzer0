@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 500" fill="none">
+<defs>
+<linearGradient id="rose-leaf" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#10110f"/><stop offset=".46" stop-color="#414639"/><stop offset=".5" stop-color="#131410"/><stop offset="1" stop-color="#262720"/></linearGradient>
+<linearGradient id="rose-fabric" x1="0" y1="0" x2=".3" y2="1">
+<stop stop-color="#710009"/><stop offset=".22" stop-color="#df122c"/><stop offset=".36" stop-color="#ff4450"/><stop offset=".48" stop-color="#e9162c"/><stop offset=".75" stop-color="#80000f"/><stop offset="1" stop-color="#26000a"/></linearGradient>
+<linearGradient id="rose-silk" x1="0" x2=".91" y2=".24"><stop stop-color="#4b000b"/><stop offset=".24" stop-color="#a20014"/><stop offset=".53" stop-color="#f72e37"/><stop offset=".75" stop-color="#b90723"/><stop offset="1" stop-color="#530008"/></linearGradient>
+<linearGradient id="rose-edge" x1=".12" y1=".82" x2=".8" y2=".1"><stop stop-color="#61000b"/><stop offset=".43" stop-color="#ba0016"/><stop offset=".93" stop-color="#ff5c59"/><stop offset="1" stop-color="#ff9386"/></linearGradient>
+<g id="rose-lobe">
+<path d="M-4 19C-38-31-146-7-143-87C-141-143-77-141-55-177C-18-230 39-179 69-165C122-141 163-113 129-65C90-15 54-16-4 19Z" fill="url(#rose-fabric)"/>
+<path d="M-138-114C-126-142-80-144-55-177C-23-220 22-192 55-171C30-175-27-170-51-143C-91-101-112-126-138-114Z" fill="url(#rose-edge)"/>
+<path d="M-127-112C-50-86-45-192 54-169C100-160 149-115 139-86C103-118 55-99 24-72C-29-23-106-59-127-112Z" fill="url(#rose-silk)"/>
+<path d="M-92-65C-129-116-37-169 59-117C85-101 101-100 127-111C85-99 57-13-25-6Z" fill="url(#rose-edge)"/>
+<path d="M-93-64C-128-115-37-169 59-117C85-101 101-100 127-111" stroke="#ff8280" stroke-width="1.7"/>
+</g>
+<g id="rose-sprig"><path d="M0 0C29-44 85-76 158-62C135-42 107 46 0 0Z" fill="url(#rose-leaf)"/><path d="M0 0Q97-21 158-62" stroke="#8c866e" stroke-width="1.6"/>
+<path d="M20 -5l9 -13m-9 13l20 8" stroke="#9aa08b" opacity=".26"/><path d="M32 -9l8 -14m-8 14l18.2 7.5" stroke="#9aa08b" opacity=".26"/><path d="M44 -13l7 -15m-7 15l16.4 7" stroke="#9aa08b" opacity=".26"/><path d="M56 -17l6 -16m-6 16l14.6 6.5" stroke="#9aa08b" opacity=".26"/><path d="M68 -21l5 -17m-5 17l12.8 6" stroke="#9aa08b" opacity=".26"/><path d="M80 -25l4 -18m-4 18l11 5.5" stroke="#9aa08b" opacity=".26"/><path d="M92 -29l3 -19m-3 19l9.2 5" stroke="#9aa08b" opacity=".26"/><path d="M104 -33l2 -20m-2 20l7.4 4.5" stroke="#9aa08b" opacity=".26"/></g>
+</defs>
+<path d="M346 512Q252 423 258 211" stroke="#1c2017" stroke-width="8"/><path d="M344 514Q247 416 255 218" stroke="#626554" stroke-width="2"/>
+<use href="#rose-sprig" transform="translate(290 416) rotate(204) scale(1.25 1)"/><use href="#rose-sprig" transform="translate(293 423) rotate(-18) scale(1.44 1.24)"/>
+<use href="#rose-sprig" transform="translate(168 279) rotate(193) scale(.96 1.35)"/>
+<use href="#rose-sprig" transform="translate(362 161) rotate(-12) scale(.94 1.42)"/>
+<g transform="translate(258 218) rotate(-17) scale(1 .93)">
+<use href="#rose-lobe" transform="rotate(21.0) scale(1.000 1.080)"/>
+<use href="#rose-lobe" transform="rotate(93.0) scale(1.027 0.921)"/>
+<use href="#rose-lobe" transform="rotate(165.0) scale(0.951 1.077)"/>
+<use href="#rose-lobe" transform="rotate(237.0) scale(1.062 0.927)"/>
+<use href="#rose-lobe" transform="rotate(309.0) scale(0.936 1.068)"/>
+<use href="#rose-lobe" transform="rotate(64.0) scale(0.787 0.835)"/>
+<use href="#rose-lobe" transform="rotate(154.0) scale(0.753 0.758)"/>
+<use href="#rose-lobe" transform="rotate(244.0) scale(0.822 0.848)"/>
+<use href="#rose-lobe" transform="rotate(334.0) scale(0.730 0.746)"/>
+<use href="#rose-lobe" transform="rotate(107.0) scale(0.560 0.541)"/>
+<use href="#rose-lobe" transform="rotate(197.0) scale(0.594 0.573)"/>
+<use href="#rose-lobe" transform="rotate(287.0) scale(0.536 0.553)"/>
+<use href="#rose-lobe" transform="rotate(377.0) scale(0.607 0.560)"/>
+<use href="#rose-lobe" transform="rotate(150.0) scale(0.411 0.387)"/>
+<use href="#rose-lobe" transform="rotate(270.0) scale(0.380 0.452)"/>
+<use href="#rose-lobe" transform="rotate(390.0) scale(0.425 0.389)"/>
+<use href="#rose-lobe" transform="rotate(193.0) scale(0.261 0.256)"/>
+<use href="#rose-lobe" transform="rotate(313.0) scale(0.285 0.286)"/>
+<use href="#rose-lobe" transform="rotate(433.0) scale(0.253 0.252)"/>
+<use href="#rose-lobe" transform="rotate(236.0) scale(0.172 0.179)"/>
+<use href="#rose-lobe" transform="rotate(356.0) scale(0.155 0.173)"/>
+<use href="#rose-lobe" transform="rotate(476.0) scale(0.176 0.175)"/>
+<path d="M9 5C28-7-5-26-16-5S8 21 14 1C-1 15-14 4-5-5S6-3 9 5" fill="url(#rose-silk)"/>
+</g>
+</svg>
