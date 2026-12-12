@@ -6,3 +6,12 @@ artifacts/
 *.jks
 *.keystore
 *.xcresult
+*.key
+*.pem
+*.p8
+*.p12
+*.cer
+*.sqlite*
+*.db*
+*.pkpass
+issuer/private/

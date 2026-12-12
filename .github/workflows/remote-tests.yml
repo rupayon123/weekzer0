@@ -1,0 +1,154 @@
+name: WeekZer0 remote tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/weekzer0-remote]
+
+permissions:
+  contents: read
+concurrency:
+  group: weekzer0-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+# Standard GitHub-hosted runners only. No Pages, secrets, uploads or self-hosted fallback.
+jobs:
+  guide:
+    if: github.event.repository.private == false
+    name: Website and offline student journeys
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check modules, school data and schedule behaviour
+        run: |
+          for f in public/*.js scripts/*.mjs issuer/*.mjs tests/ci/*.mjs; do node --check "$f"; done
+          npm run check
+          npm run build
+      - name: Install the browser on the runner
+        run: |
+          npm install --prefix tests/ci --no-audit --no-fund --no-save --ignore-scripts playwright@1.56.1
+          tests/ci/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run the browser offline and check admissions
+        run: |
+          node scripts/serve.mjs &
+          web=$!
+          trap 'kill "$web" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ >/dev/null
+          node tests/ci/browser.mjs
+          node tests/ci/connected.mjs
+
+  tickets:
+    if: github.event.repository.private == false
+    name: Ticket integrity and synthetic Wallet signatures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm install --prefix issuer --ignore-scripts --no-audit --no-fund
+      - name: SQLite, duplicate admissions and issuer permissions
+        run: node --test tests/ci/issuer.mjs
+      - name: Apple and Google pass cryptography with temporary keys
+        if: success() || failure()
+        run: node --test tests/ci/wallet.mjs
+
+  concurrency:
+    if: github.event.repository.private == false
+    name: 3000 concurrent ticket clients
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: wz_ci
+          POSTGRES_PASSWORD: ci-only-ephemeral
+        options: >-
+          --publish 127.0.0.1:5432:5432
+          --health-cmd "pg_isready -U postgres -d wz_ci"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      WZ_TEST_POSTGRES: postgresql://postgres:ci-only-ephemeral@127.0.0.1:5432/wz_ci
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Prepare loopback-only dependencies
+        run: |
+          npm install --prefix issuer --ignore-scripts --no-audit --no-fund
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y haproxy
+          sudo systemctl stop haproxy || true
+          echo /usr/sbin >> "$GITHUB_PATH"
+      - name: Check the shared ledger and last-seat races
+        run: node --test tests/ci/issuer.mjs
+      - name: Measure the synchronized crowd and reconcile the ledger
+        run: |
+          ulimit -Sn 16384
+          node tests/ci/crowd.mjs
+
+  android:
+    if: github.event.repository.private == false
+    name: Android build and emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Package the shared guide
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npx --no-install cap sync android
+      - name: Assemble debug app and run Android unit tests
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36'
+          cd android
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest
+      - name: Launch and check the bundled school on a disposable emulator
+        run: bash tests/ci/android.sh
+
+  iphone:
+    if: github.event.repository.private == false
+    name: iPhone build and simulator
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Package the shared guide
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npx --no-install cap sync ios
+      - name: Build without signing and launch on an iPhone Simulator
+        run: bash tests/ci/ios.sh

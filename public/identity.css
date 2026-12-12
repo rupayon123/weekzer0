@@ -1,0 +1,114 @@
+/* School identity tokens feed the existing poster and student UI. */
+:root[data-campus-kind] {
+  --ink: var(--identity-ink);
+  --paper: var(--identity-paper);
+  --pale: var(--identity-pale);
+  --muted: var(--identity-muted);
+  --blue: var(--identity-brand);
+  --accent: var(--identity-accent);
+  --lime: var(--identity-mark);
+  --line: color-mix(in srgb, var(--ink) 16%, var(--paper));
+  --identity-seal-radius: 50%;
+  --identity-seal-angle: -10deg;
+}
+
+:root[data-campus-kind='college'] {
+  --identity-seal-radius: 26%;
+  --identity-seal-angle: -6deg;
+}
+
+:root[data-campus-kind='university'] {
+  --identity-seal-radius: 24% 24% 42% 42%;
+  --identity-seal-angle: 0deg;
+}
+
+[data-campus-kind] .brand {
+  min-height: 44px;
+  padding-block: 3px;
+}
+
+[data-campus-kind] .wordmark {
+  line-height: 1.08;
+}
+
+[data-campus-kind] .identity-mark {
+  border-radius: var(--identity-seal-radius);
+  transform: rotate(var(--identity-seal-angle));
+}
+
+[data-campus-kind] .identity-mark.has-logo {
+  transform: none;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.identity-logo {
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  object-fit: contain;
+}
+
+.identity-cover.has-cover img {
+  filter: none;
+  background: var(--brand-art-backdrop, var(--paper));
+}
+
+[data-campus-kind] .hero-copy {
+  min-width: 0;
+}
+
+[data-campus-kind] .hero .primary {
+  min-height: 48px;
+}
+
+[data-campus-kind] .hero .primary:hover {
+  color: var(--ink);
+}
+
+[data-campus-kind] .hero :focus-visible,
+[data-campus-kind] .schedule-banner :focus-visible {
+  outline-color: white;
+  box-shadow: 0 0 0 3px #14151d;
+}
+
+[data-campus-kind] .featured {
+  background: var(--identity-highlight);
+  border-color: var(--line);
+}
+
+[data-campus-kind] .itinerary {
+  background: var(--pale);
+}
+
+[data-campus-kind] .event-location,
+[data-campus-kind] .featured .event-category {
+  color: var(--muted);
+}
+
+[data-campus-kind] :is(.schedule-search input, .filter select, .day-choice) {
+  border-color: var(--identity-control);
+}
+
+[data-campus-kind] .day-choice[aria-pressed='true'] {
+  border-color: var(--blue);
+}
+
+[data-campus-kind] :is(.event-title, .day-choice) {
+  min-height: 44px;
+}
+
+@media (max-width: 670px) {
+  :root[data-campus-kind] {
+    scroll-padding-block-end: calc(69px + env(safe-area-inset-bottom));
+  }
+
+  [data-campus-kind] .hero h1 {
+    font-size: clamp(2.4rem, 10.7vw, 4.5rem);
+  }
+
+  [data-campus-kind] .navigation a[aria-current]:hover {
+    color: white;
+  }
+}

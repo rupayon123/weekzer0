@@ -2,15 +2,6 @@ name: iOS build
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'public/**'
-      - 'scripts/**'
-      - 'ios/**'
-      - 'package*.json'
-      - 'capacitor.config.json'
-      - '.github/workflows/ios.yml'
 
 permissions:
   contents: read

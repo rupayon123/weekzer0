@@ -1,36 +1,49 @@
 # WeekZer0
 
-An open-source orientation guide for universities, colleges, faculties, and student groups. Publish your own schedule and campus guide on the web, and students can add it to their phone's home screen.
+[Product tour](docs/TOUR.md) · [Set up your school](docs/PUBLISH.md) · [Event desk](docs/TICKETS.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-- [Open the demo](https://rupayon123.github.io/weekzer0/)
-- [Create a school edition](docs/PUBLISH.md)
-- [Build the iOS and Android apps](docs/MOBILE.md)
-- [Download the source ZIP](https://github.com/rupayon123/weekzer0/archive/refs/heads/main.zip)
+A school event guide for a browser, iPhone or Android phone. Choose **Schools** to switch between a York University example, a college, a high school and a second university. All events and meeting points in these examples are fictional. York University and Lassonde have not issued or endorsed these sample schedules.
 
-Students can search and filter events, open accessibility and directions details, and see saved events grouped by day. After the web guide has loaded and cached once, the schedule, saved plans, and first-week checklist work offline. Registration, directions, and resource links use the organization’s own services.
+**Pilot branch.** The code includes the guide, phone apps, check-in desk and an optional ticket service. This version is awaiting automated and device testing. No live school issuer or Wallet account is connected.
 
-## Run locally
+## Pick a starting point
 
-Install Node.js 22 or newer. Then run these commands from the project folder:
-
-    npm run check
-    npm run build
-    npm start
-
-Open http://127.0.0.1:4173. The web build has no dependencies to install. Use `npm ci` when building either native app.
-
-Edit `public/campus.json` or use **School setup** in the web guide. The fictional example in `examples/cedar-college.json` shows a winter edition with a different time zone. Run `npm run build -- --campus=examples/cedar-college.json` to build it locally.
-
-## Project layout
-
-| Path | Purpose |
+| I want to… | Start here |
 | --- | --- |
-| `public/campus.json` | School name, dates, events, resources and checklist |
-| `public/` | Student guide, editor and original demo artwork |
-| `scripts/` | Validation, build, offline worker and local web server |
-| `ios/`, `android/` | Native app projects that embed the compiled guide |
-| `docs/` | School publishing, mobile instructions and project plan |
+| Organize orientation or an open house | **Schools → Set up your school → Start a blank edition**. Choose the school type, dates, theme, colours and approved images. Preview and save on this device. The website can export a school file. |
+| Plan my day | Bookmark activities in **Schedule** and enter personal classes in **My plan**. Check for conflicts or room changes. **Got it** dismisses that version of a change. |
+| Learn to make an app | **Guide → Create a project**. Enter a checklist and choose a palette. Save an HTML site and an Expo App.js starter on the web, or copy the source from a phone. Do not include private details. |
+| Generate tickets | **Tickets → Event desk** or open a scheduled event and choose **Create tickets for this event**. Set the time, location and capacity. Choose a device desk or connect a school issuer first. |
+| Receive a ticket | Open your invitation, or paste the pass under **My tickets**. Save it on a personal device. A connected issuer can offer Apple Wallet and Google Wallet. |
+| Check students in | Open the correct desk and scan a ticket, enter its number or use a keyboard scanner. A duplicate shows the time of the first admission. |
 
-The guide reads a public configuration file. Bookmarks and checklist progress stay in browser or app storage on the device. The template has no account system, analytics, or database.
+## Choose how many devices control the door
 
-[MIT license](LICENSE) · [Planning and delivery milestones](docs/PLAN.md) · [Research and scope](docs/RESEARCH.md)
+| Setup | What it supports | Limits |
+| --- | --- | --- |
+| Device desk | One offline organizer can generate and admit individual QR tickets. Share private passes and keep the original device available. | Up to 2,000 records per event. Storage loss deletes the desk. No shared door count or provider signing. |
+| Connected SQLite issuer | Public registration link, optional Wallet, multiple online check-in desks and one server. | Up to 2,000 records per event. Shared desks need connectivity. |
+| Connected PostgreSQL issuer | Same interface across multiple issuer processes with a shared transactional database. | Configuration allows up to 50,000 records per event. Real throughput remains unmeasured. |
+
+These limits refer to the event form and data model. They provide no estimate of how many people can join at once. The website, local ticket holder and single-device desk can operate independently of the issuer. When a shared desk loses connectivity, it must reconnect before admitting a ticket.
+
+## Run later
+
+For the local web guide, use Node.js 22 or newer. When ready, run `npm run build` and then `npm start` from this folder. The server listens at `http://127.0.0.1:4173`. Use a secure origin for camera access and offline web installation. The website embeds its QR libraries locally. No package installation is required for the static site.
+
+For a public edition, replace the sample with a reviewed school file and turn off the demo flag. A live build excludes the sample directory from the generated list. Serve only `dist/`. The source folder, credentials, database and issuer are private. The release workflows are manual. A separate branch is reserved for hosted tests. Publishing this pilot branch does not start them.
+
+For the phone apps, use the [native guide](docs/MOBILE.md). For shared registration add a dedicated Node.js 24+ issuer and configure [the server](issuer/SERVER.md) and [Wallet](issuer/WALLETS.md). The shared issuer has its own dependencies under `issuer/`. The two public URLs in `public/service.js` start empty. Keep all signing material and staff credentials off the site.
+
+## Project references
+
+- [Ticketing and check-in](docs/TICKETS.md)
+- [Hosting, load distribution and limits](ops/DEPLOYMENT.md)
+- [Product comparison and free tools](docs/COMPARISON.md)
+- [School edition instructions](docs/PUBLISH.md)
+- [Future accessibility checks](docs/ACCESSIBILITY-PLAN.md) and [future device handoff](docs/HANDOFF.md)
+- [MIT licence](LICENSE) and [third-party notices](public/vendor/NOTICE.txt)
+
+## Remote testing
+
+[GitHub-hosted test plan and capacity criteria](docs/REMOTE-TESTS.md) covers the website, phone apps, signing and ticket service. Treat a specific successful run and its concurrency report as evidence. The source alone establishes no measured capacity.

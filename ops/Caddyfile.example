@@ -1,0 +1,61 @@
+# Example for a dedicated Caddy instance. Set the two hosts and the public dist path.
+{
+	# Runtime proxy errors can include the request URI. Keep credential-bearing
+	# URLs out of logs, including when a pass download fails.
+	log {
+		output discard
+	}
+}
+
+(issuer_balance) {
+	lb_policy round_robin
+	lb_retries 0
+	lb_try_duration 0s
+}
+
+{$WZ_GUIDE_HOST:guide.example.edu} {
+	root * {$WZ_STATIC_ROOT:/srv/weekzer0/dist}
+	encode zstd gzip
+
+	route {
+		# Revalidate the worker, HTML, campus data, manifest and unversioned modules.
+		header Cache-Control "public, max-age=0, must-revalidate"
+		@artwork path /assets/*
+		header @artwork Cache-Control "public, max-age=300, must-revalidate"
+		file_server
+	}
+}
+
+{$WZ_ISSUER_HOST:tickets.example.edu} {
+	# Do not enable access logging on this host.
+	header {
+		Cache-Control "no-store"
+		defer
+	}
+
+	# Each Apple download URL can be consumed once. Use a fresh upstream
+	# connection for the download and disable load-balancer retries.
+	handle /api/apple/* {
+		reverse_proxy 127.0.0.1:4180 127.0.0.1:4181 {
+			import issuer_balance
+			transport http {
+				keepalive off
+			}
+		}
+	}
+
+	# Keep /api/ intact, including preflight requests. The issuer handles CORS.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:4180 127.0.0.1:4181 {
+			import issuer_balance
+			# The issuer accepts requestId in JSON. Avoid enabling transport
+			# replay for POST through optional idempotency headers.
+			header_up -Idempotency-Key
+			header_up -X-Idempotency-Key
+		}
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+}

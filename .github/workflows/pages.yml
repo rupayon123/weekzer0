@@ -2,8 +2,6 @@ name: Publish guide
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: read

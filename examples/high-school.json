@@ -1,0 +1,31 @@
+{
+  "version": 1, "kind": "school", "id": "maple-heights-start-2027", "appName": "WeekZer0",
+  "school": "Maple Heights High School", "edition": "Grade 9 welcome",
+  "timeZone": "America/Toronto", "demo": true, "startDate": "2027-09-07", "endDate": "2027-09-09",
+  "welcome": "Start with a familiar face.",
+  "intro": "Find your homeroom, make plans for lunch and try a new club. Save the stops that matter to you.",
+  "accent": "#126750", "ink": "#0f3028", "paper": "#f4fbef", "featuredEvent": "homeroom",
+  "events": [
+    { "id": "homeroom", "title": "Meet your homeroom", "date": "2027-09-07", "start": "08:45", "end": "09:25",
+      "category": "Welcome", "location": "Room 114", "audience": "Grade 9",
+      "description": "Get a paper timetable and meet the people in your first class." },
+    { "id": "library", "title": "Library scavenger hunt", "date": "2027-09-07", "start": "09:40", "end": "10:20",
+      "category": "Campus tours", "location": "Learning commons", "previousLocation": "Gym foyer",
+      "changeNote": "The group now meets at the book return desk.",
+      "description": "Find the graphic novels, the study tables and the equipment desk." },
+    { "id": "lunch", "title": "Lunch and board games", "date": "2027-09-07", "start": "11:45", "end": "12:30",
+      "category": "Social", "location": "Cafeteria", "description": "Join a small table for a game or sit with a welcome volunteer.",
+      "accessibility": "A quieter lunch table is available next to the reading room." },
+    { "id": "clubs", "title": "Club sign-up fair", "date": "2027-09-08", "start": "12:00", "end": "12:40",
+      "category": "Clubs", "location": "Gym", "description": "Try the art table or find out how to join a club." },
+    { "id": "create", "title": "Make your first web page", "date": "2027-09-09", "start": "14:00", "end": "14:50",
+      "category": "Workshop", "location": "Media lab",
+      "description": "Open Create in this guide and make a checklist for a club project. Ask your teacher before sharing." }
+  ],
+  "checklist": [
+    { "id": "room", "label": "Find the homeroom number" },
+    { "id": "lunch", "label": "Pack lunch and a water bottle" },
+    { "id": "trip", "label": "Check where to meet after school" }
+  ],
+  "resources": []
+}

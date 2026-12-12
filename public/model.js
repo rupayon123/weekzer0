@@ -17,6 +17,14 @@ const https = value => {
   }
 };
 const record = value => value && typeof value === 'object' && !Array.isArray(value);
+const hexColour = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+const rasterDataUrl = (value, limit) => {
+  if (!text(value, limit)) return false;
+  const match = /^data:image\/(?:png|jpeg|webp);base64,([A-Za-z0-9+/]+)(={0,2})$/i.exec(value);
+  if (!match) return false;
+  const [, payload, padding] = match;
+  return padding ? payload.length % 4 === 4 - padding.length : payload.length % 4 !== 1;
+};
 
 export function validateCampus(campus) {
   if (!record(campus)) return ['School data must be a JSON object.'];
@@ -28,7 +36,18 @@ export function validateCampus(campus) {
     ['appName', 'App name', 36], ['school', 'School name', 80], ['edition', 'Edition label', 70], ['welcome', 'Welcome headline', 90], ['intro', 'Introduction', 250],
   ]) check(text(campus[key], limit), label + ' is required (up to ' + limit + ' characters).');
   check(typeof campus.demo === 'boolean', 'Choose whether this is a demo edition.');
-  check(typeof campus.accent === 'string' && /^#[0-9a-f]{6}$/i.test(campus.accent), 'Use a six-digit hex accent colour.');
+  check(hexColour(campus.accent), 'Use a six-digit hex accent colour.');
+  check(campus.kind === undefined || ['school', 'college', 'university'].includes(campus.kind),
+    'Choose school, college or university for the institution type.');
+  check(campus.themeIdea === undefined || text(campus.themeIdea, 240),
+    'Use 1–240 characters for the theme idea.');
+  for (const key of ['ink', 'paper']) {
+    check(campus[key] === undefined || hexColour(campus[key]), 'Use a six-digit hex colour for ' + key + '.');
+  }
+  for (const [key, limit] of [['logo', 160_000], ['cover', 640_000]]) {
+    check(campus[key] === undefined || rasterDataUrl(campus[key], limit),
+      'Use an inline PNG, JPEG or WebP for ' + key + ' (up to ' + limit + ' characters).');
+  }
   try {
     if (!text(campus.timeZone)) throw new Error();
     new Intl.DateTimeFormat('en', { timeZone: campus.timeZone });
@@ -52,7 +71,9 @@ export function validateCampus(campus) {
     checkEvent(date(event.date) && event.date >= campus.startDate && event.date <= campus.endDate,
       'The date must be in the orientation window.');
     checkEvent(time(event.start) && time(event.end) && event.end > event.start, 'Use an end time after the start time.');
-    for (const [key, limit] of [['campus', 70], ['audience', 70], ['accessibility', 350]]) {
+    for (const [key, limit] of [
+      ['campus', 70], ['audience', 70], ['accessibility', 350], ['previousLocation', 100], ['changeNote', 240],
+    ]) {
       checkEvent(event[key] === undefined || text(event[key], limit), key + ' must be 1–' + limit + ' characters.');
     }
     for (const key of ['directions', 'registration']) {
@@ -81,19 +102,28 @@ export function validateCampus(campus) {
   return errors;
 }
 
+export function eventRevision(event) {
+  return JSON.stringify([
+    event.date, event.start, event.end, event.location, event.directions,
+    event.previousLocation, event.changeNote, event.campus,
+  ]);
+}
+
 export function orderedEvents(events) {
   return [...events].sort((a, b) =>
     a.date.localeCompare(b.date) || a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
 }
 
-export function filterEvents(events, filters) {
+export function filterEvents(events, filters, savedIds = new Set()) {
+  const plan = filters.available ? events.filter(event => savedIds.has(event.id)) : [];
   const terms = searchText(filters.query ?? '').split(/\s+/).filter(Boolean);
   return orderedEvents(events).filter(event =>
     (!filters.date || event.date === filters.date) &&
     (!filters.category || event.category === filters.category) &&
     (!filters.campus || event.campus === filters.campus) &&
     (!filters.audience || event.audience === filters.audience || !event.audience || event.audience === 'Everyone') &&
-    (!terms.length || matchesSearch(event, terms)));
+    (!terms.length || matchesSearch(event, terms)) &&
+    (!plan.length || savedIds.has(event.id) || !findOverlap(event, plan)));
 }
 
 function searchText(value) {
@@ -115,3 +145,23 @@ export const timeLabel = value =>
 export const dateRange = (start, end) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })
     .formatRange(new Date(start + 'T12:00:00Z'), new Date(end + 'T12:00:00Z'));
+
+// Validated editions use zero-padded local times and same-day events.
+export function findOverlap(event, candidates) {
+  return candidates.find(other => other.id !== event.id && other.date === event.date &&
+    other.start < event.end && event.start < other.end);
+}
+
+// Export only fields used by the public guide. Extra properties from an imported
+// source must never travel into a public build, device library or cached bundle.
+export function publicEdition(source) {
+  const keep=(record,keys)=>Object.fromEntries(keys.filter(key=>Object.hasOwn(record,key)).map(key=>[key,record[key]]));
+  return {
+    ...keep(source,['version','id','kind','appName','school','edition','demo','timeZone','startDate','endDate',
+      'welcome','intro','accent','ink','paper','themeIdea','logo','cover','featuredEvent']),
+    events:source.events.map(event=>keep(event,['id','title','date','start','end','category','campus','audience',
+      'location','description','accessibility','directions','registration','previousLocation','changeNote'])),
+    checklist:source.checklist.map(task=>keep(task,['id','label'])),
+    resources:source.resources.map(resource=>keep(resource,['label','url'])),
+  };
+}

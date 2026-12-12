@@ -1,0 +1,10 @@
+{
+  "name": "weekzer0-school-issuer",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": { "passkit-generator": "3.7.1", "pg": "8.23.1" }
+}

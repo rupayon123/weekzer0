@@ -1,0 +1,25 @@
+name: Prepare website files
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekzer0-static-guide
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,154 @@
+.scan-panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line, #cbd0da);
+  border-radius: 16px;
+  background: var(--white, #fff);
+  color: var(--ink, #14151d);
+  overflow-wrap: anywhere;
+}
+
+.scan-panel h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.scan-camera, .scan-form {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.scan-panel .scan-camera-status,
+.scan-panel .scan-form p {
+  color: var(--muted, #4e5260);
+  font-size: .93rem;
+}
+
+.scan-panel .scan-camera-status:empty,
+.scan-panel .scan-result:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.scan-action {
+  justify-self: start;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid var(--blue, #1741b3);
+  border-radius: 8px;
+  background: var(--white, #fff);
+  color: var(--blue, #1741b3);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scan-submit {
+  background: var(--blue, #1741b3);
+  color: #fff;
+}
+
+.scan-panel .scan-action[aria-disabled='true'] {
+  cursor: wait;
+}
+
+.scan-panel :is(button, input):focus-visible {
+  outline: 3px solid #14151d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.scan-viewfinder {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #14151d;
+}
+
+.scan-viewfinder video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.scan-viewfinder::after {
+  position: absolute;
+  inset: 12%;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #14151d;
+  content: '';
+  pointer-events: none;
+}
+
+.scan-form label {
+  font-weight: 750;
+}
+
+.scan-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.scan-entry input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 9px 12px;
+  border: 1px solid var(--identity-control, #626a80);
+  border-radius: 8px;
+  background: var(--white, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.scan-entry input[aria-invalid='true'] {
+  border-color: #9a2331;
+}
+
+.scan-result {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  background: #edf2fc;
+  color: #152b54;
+}
+
+.scan-result[data-state='success'] {
+  background: #eaf7ee;
+  color: #164927;
+}
+
+.scan-result[data-state='duplicate'] {
+  background: #fff4d6;
+  color: #624100;
+}
+
+.scan-result[data-state='error'] {
+  background: #fff0ef;
+  color: #801c29;
+}
+
+@media (max-width: 440px) {
+  .scan-entry { grid-template-columns: minmax(0, 1fr); }
+  .scan-entry .scan-action { justify-self: stretch; }
+}
+
+@media (forced-colors: active) {
+  .scan-panel :is(button, input):focus-visible { outline-color: Highlight; }
+}
+.scan-fast { display:flex; align-items:center; gap:10px; font-weight:650; min-height:46px; cursor:pointer; }
+.scan-fast input { width:22px; height:22px; flex:none; accent-color:var(--blue); }

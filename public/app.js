@@ -1,4 +1,10 @@
-import { dateLabel, dateRange, filterEvents, orderedEvents, timeLabel, validateCampus } from './model.js';
+import { guideURL } from './service.js';
+import { applyIdentity, logoMark, coverArt } from './identity.js';
+import { ticketView } from './tickets.js';
+import { maker } from './maker.js';
+import { openLibrary } from './library.js';
+import { changes, changed, movement, planState, taskForm } from './plan.js';
+import { dateLabel, dateRange, filterEvents, findOverlap, orderedEvents, timeLabel, validateCampus } from './model.js';
 import { element as h, icon, link } from './elements.js';
 import { editor } from './editor.js';
 
@@ -7,39 +13,80 @@ const header = document.querySelector('#site-header');
 const footer = document.querySelector('#site-footer');
 const dialog = document.querySelector('dialog');
 const feedback = document.querySelector('#feedback');
-const views = { home: ['Home', 'home'], schedule: ['Schedule', 'calendar'], saved: ['Saved', 'bookmark'], guide: ['Campus guide', 'map'] };
-const filters = { query: '', date: '', category: '', campus: '', audience: '' };
+const views = { home: ['Home', 'home'], schedule: ['Schedule', 'calendar'], saved: ['My plan', 'bookmark'], tickets: ['Tickets', 'flag'], guide: ['Guide', 'map'] };
+const filters = { available: false, query: '', date: '', category: '', campus: '', audience: '' };
 let official;
+let library;
+let desk;
+let seed;
+let makerView;
+const extras = { schools: 'Schools', setup: 'School setup', make: 'Create', desk: 'Event desk', join: 'Event invitation', stub: 'Ticket', pass: 'Ticket' };
 let campus;
 let preview = false;
 let opener;
 let state;
 const native = Boolean(window.Capacitor?.isNativePlatform());
-const storagePrefix = () => 'weekzer0:' + new URL('.', location.href).pathname + ':' + campus.id + ':';
+const storagePrefix = () => 'weekzer0:' + new URL('.', location.href).pathname + ':' + (library.custom ? 'file:' : '') + campus.id + ':';
 const active = () => {
-  const route = location.hash.slice(1);
-  return Object.hasOwn(views, route) || route === 'setup' ? route : 'home';
+  const route = location.hash.slice(1).split('/')[0];
+  return Object.hasOwn(views, route) || Object.hasOwn(extras, route) ? route : 'home';
 };
 const action = (caption, handler, css = 'button') => h('button', { type: 'button', class: css, onclick: handler }, caption);
 const sectionHeading = (title, intro) => h('div', { class: 'page-heading' },
   h('h1', { tabindex: '-1' }, title), intro && h('p', {}, intro));
-const titleCase = value => value[0].toUpperCase() + value.slice(1);
+function selectGuide(item) {
+  preview = false;
+  official = campus = item;
+  state = readState();
+  clearFilters();
+  editorView?.release?.();
+  editorView = undefined;
+  go('home');
+}
+
+function personalChange(item,remove=false) {
+  const previous = state.own.filter(event => event.id !== item.id);
+  if (!remove && previous.length >= 150) throw Error('Remove an activity from My plan to make room.');
+  state.own = remove ? previous : [...previous,item];
+  persist();
+}
+function planEvents() {
+  return orderedEvents([...campus.events.filter(item => state.saved.has(item.id)), ...state.own]);
+}
+function clash(event) {
+  if(event.timeZone!==campus.timeZone) return 'This ticket is in '+event.timeZone+'. Your plan uses '+campus.timeZone+'.';
+  const other=planEvents().find(item=>item.date===event.date && item.start<event.end && item.end>event.start &&
+    item.id!=='personal:'+event.id && !(item.title===event.title && item.start===event.start && item.end===event.end && item.location===event.location));
+  return other ? 'Overlaps with '+other.title+' at '+timeLabel(other.start)+'. You can still get the ticket.' : '';
+}
+function addTicket(event) {
+  if (event.timeZone !== campus.timeZone) throw Error('The event uses a different time zone. Keep it in My tickets.');
+  const existing = campus.events.find(item => ['title','date','start','end','location'].every(key => event[key] === item[key]));
+  if (existing) {state.saved.add(existing.id);persist();return;}
+  personalChange({id:'personal:'+event.id, category:'Ticket', title:event.title, location:event.location,
+    date:event.date,start:event.start,end:event.end});
+}
+function roomNotes(onlySaved=false) {
+  return changes(campus,state,persist,openDetails,onlySaved);
+}
 
 function readState() {
   try {
     const stored = JSON.parse(localStorage.getItem(storagePrefix() + 'progress'));
-    return { saved: new Set(Array.isArray(stored?.saved) ? stored.saved : []), done: new Set(Array.isArray(stored?.done) ? stored.done : []) };
+    return planState(stored,campus);
   } catch {
-    return { saved: new Set(), done: new Set() };
+    return planState(null,campus);
   }
 }
 
 function persist() {
   if (preview) return;
   try {
-    localStorage.setItem(storagePrefix() + 'progress', JSON.stringify({ saved: [...state.saved], done: [...state.done] }));
+    localStorage.setItem(storagePrefix() + 'progress', JSON.stringify({ saved: [...state.saved], done: [...state.done], own:state.own, seen:[...state.seen] }));
   } catch {
-    feedback.textContent = 'Your browser blocked storage. Changes are available until you close this guide.';
+    const warning='Storage unavailable. Changes will be lost when you switch guides or close this page.';
+    feedback.textContent=warning;
+    if (!header.querySelector('.storage-warning')) header.append(h('p',{class:'storage-warning',role:'alert'},warning));
   }
 }
 
@@ -67,39 +114,54 @@ function syncSaveControl(control) {
   const saved = state.saved.has(control.dataset.save);
   control.setAttribute('aria-pressed', String(saved));
   control.replaceChildren(icon(saved ? 'bookmarked' : 'bookmark'));
-  if (control.dataset.compact === 'false') control.append(' Save event');
+  if (control.dataset.compact === 'false') control.append(saved ? ' Saved' : ' Save event');
 }
 
 function refreshSaveControls() {
   document.querySelectorAll('[data-save]').forEach(syncSaveControl);
+  const plan = main.querySelector('.itinerary');
+  if (plan) plan.replaceWith(itinerary());
+  if (filters.available && active() === 'schedule') {
+    const focusId = document.activeElement?.dataset.save;
+    main.querySelector('.schedule-results')?.dispatchEvent(new Event('planchange'));
+    if (focusId && !dialog.open) {
+      [...main.querySelectorAll('[data-save]')].find(button => button.dataset.save === focusId)?.focus();
+    }
+  }
 }
 
 function renderChrome() {
-  document.documentElement.style.setProperty('--accent', campus.accent);
+  applyIdentity(campus);
   const route = active();
-  const brand = link('#home', h('span', { class: 'mark', 'aria-hidden': 'true' }, icon('spark')),
+  const brand = link('#home', logoMark(campus),
     h('span', { class: 'wordmark' }, campus.appName, h('small', {}, campus.school)));
   brand.className = 'brand';
   const nav = h('nav', { class: 'navigation', 'aria-label': 'Main navigation' },
     ...Object.entries(views).map(([id, [name, glyph]]) => {
       const item = link('#' + id, icon(glyph), h('span', {}, name));
-      if (route === id) item.setAttribute('aria-current', 'page');
+      if (route === id || (id === 'tickets' && ['desk','join','pass','stub'].includes(route))) item.setAttribute('aria-current', 'page');
       return item;
     }));
-  const setup = link('#setup', icon('settings'), h('span', {}, 'School setup'));
-  setup.className = 'setup-link';
-  if (route === 'setup') setup.setAttribute('aria-current', 'page');
-  header.replaceChildren(h('div', { class: 'shell topbar' }, brand, nav, !native && setup));
-  if (preview) header.append(h('div', { class: 'preview-bar' }, 'Previewing ' + campus.school, action('Exit preview', () => {
-    preview = false;
-    campus = official;
-    state = readState();
-    clearFilters();
-    go('setup');
-  }, 'text-button')));
-  footer.replaceChildren(h('div', { class: 'shell bottom' },
-    h('span', {}, campus.demo ? 'Fictional demo campus' : campus.school), h('span', {}, 'Built with WeekZer0'),
-    !native && link('#setup', 'Create a school edition', icon('arrow-up'))));
+  const schools = link('#schools', icon('settings'), h('span', {}, 'Schools'));
+  schools.className = 'setup-link';
+  if (route === 'schools' || route === 'setup') schools.setAttribute('aria-current','page');
+  header.replaceChildren(h('div', { class: 'shell topbar' }, brand, nav, schools));
+  if (preview) {
+    const status=h('span',{role:'status'});
+    header.append(h('div', {class:'preview-bar'}, 'Previewing '+campus.school,
+      action('Back to editor',()=>go('setup'),'text-button'),
+      action('Save to this device',()=>{
+        try {const item=library.add(campus); if(item) selectGuide(item);}
+        catch(error){status.textContent=error.message;}
+      },'button outline'),status));
+  }
+  if (campus.demo) header.append(h('div',{class:'sample-note'},'Sample schedule · Fictional events',link('#schools','Switch schools')));
+  const offline=h('div',{class:'offline-note',role:'status',id:'connection-note'},'Offline · Check with your organizer for recent changes.');
+  offline.hidden=navigator.onLine;
+  header.append(offline);
+  footer.replaceChildren(h('div', {class:'shell bottom'},
+    h('span', {}, campus.school + ' · WeekZer0'), link('#make','Create a project'), link('#desk','Event desk'),
+    link('#setup', 'School setup', icon('arrow-up'))));
 }
 
 function checklist() {
@@ -128,37 +190,48 @@ function checklist() {
     h('h2', { id: 'check-title' }, 'Before you go'), progress, list);
 }
 
-function row(event, showEndTime = false) {
-  const title = action(event.title, e => openDetails(event, e.currentTarget), 'event-title');
-  return h('li', { class: 'event-row' },
+function eventArt(category) {
+  const type = new Map([
+    ['Welcome', 'speaker'], ['Campus tours', 'route'], ['Social', 'headphones'], ['Academic', 'books'],
+  ]).get(category) ?? 'spark';
+  return h('span', { class: 'event-art art-' + type, 'aria-hidden': 'true' }, icon(type));
+}
+
+function row(event, showEndTime = false, overlap) {
+  const own=event.id.startsWith('personal:');
+  const title = action(event.title, e => own ? editPersonal(event,e.currentTarget) : openDetails(event, e.currentTarget), 'event-title');
+  return h('li', { class: 'event-row' }, eventArt(event.category),
     h('div', { class: 'event-time' },
       h('time', { datetime: event.date + 'T' + event.start }, timeLabel(event.start)),
-      showEndTime && h('span', {}, 'to ', h('time', { datetime: event.date + 'T' + event.end }, timeLabel(event.end)))),
+      showEndTime && h('span', {}, h('span', { class: 'time-divider' }, ' – '), h('time', { datetime: event.date + 'T' + event.end }, timeLabel(event.end)))),
     h('div', { class: 'event-body' }, h('span', { class: 'event-category' }, event.category), title,
-      h('span', { class: 'event-location' }, icon('pin'), event.location)),
-    saveButton(event));
+      h('span', { class: 'event-location' }, icon('pin'), event.location),
+      changed(event) && h('span',{class:'update-tag'},event.previousLocation?'New venue':'Updated'),
+      overlap && h('span', { class: 'overlap' }, 'Overlaps with ' + overlap.title)),
+    own ? action('Edit', e=>editPersonal(event,e.currentTarget),'text-button') : saveButton(event));
 }
 
 function home() {
   const agenda = orderedEvents(campus.events);
   const firstDay = agenda.filter(event => event.date === agenda[0]?.date).slice(0, 3);
   const spotlight = agenda.find(event => event.id === campus.featuredEvent) ?? agenda[0];
-  const schedule = link('#schedule', 'Explore the schedule', icon('arrow'));
+  const schedule = link('#schedule', 'Find an event', icon('arrow'));
   schedule.className = 'button primary';
   return [
+    roomNotes(),
     h('section', { class: 'hero' },
       h('div', { class: 'hero-copy' },
-        h('p', { class: 'eyebrow' }, h('span', { class: 'accent-dot' }), campus.edition),
+        h('p', { class: 'eyebrow' }, icon('spark'), campus.edition),
         h('h1', { tabindex: '-1' }, campus.welcome),
         h('p', { class: 'hero-intro' }, campus.intro),
-        h('div', { class: 'hero-actions' }, schedule),
+        h('div', { class: 'hero-actions' }, schedule, link('#tickets','My tickets',icon('flag'))),
         h('p', { class: 'week-dates' }, icon('calendar'), dateRange(campus.startDate, campus.endDate))),
-      h('div', { class: 'hero-visual' },
-        h('img', { src: './assets/campus.webp', alt: '', width: '1200', height: '800', fetchpriority: 'high' }),
-        h('div', { class: 'photo-caption' }, icon('spark'), campus.school))),
+      coverArt(campus)),
+    h('div',{class:'quick-tools'},link('#desk',icon('flag'),'Create an event or check in'),
+      link('#setup',icon('settings'),'Set up your school'),link('#make',icon('spark'),'Create a project')),
     h('div', { class: 'home-lower' },
       h('section', { class: 'agenda', 'aria-labelledby': 'agenda-title' },
-        h('div', { class: 'section-head' }, h('h2', { id: 'agenda-title' }, 'Start here'), link('#schedule', 'Full schedule', icon('arrow'))),
+        h('div', { class: 'section-head' }, h('h2', { id: 'agenda-title' }, 'Week highlights'), link('#schedule', 'Full schedule', icon('arrow'))),
         spotlight && h('div', { class: 'featured' }, h('div', { class: 'featured-icon' }, icon('flag')),
           h('div', {}, h('p', { class: 'event-category' }, 'Featured event'),
             action(spotlight.title, e => openDetails(spotlight, e.currentTarget), 'event-title'),
@@ -172,10 +245,10 @@ function home() {
 }
 
 function clearFilters() {
-  for (const key of Object.keys(filters)) filters[key] = '';
+  for (const key of Object.keys(filters)) filters[key] = key === 'available' ? false : '';
 }
 
-function eventDays(events, showEndTime = false) {
+function eventDays(events, showConflicts = false) {
   const days = new Map();
   for (const event of events) {
     if (!days.has(event.date)) days.set(event.date, []);
@@ -183,14 +256,32 @@ function eventDays(events, showEndTime = false) {
   }
   return [...days].map(([date, items]) => h('section', { class: 'schedule-day' },
     h('h2', {}, dateLabel(date, { weekday: 'long', month: 'long', day: 'numeric' })),
-    h('ul', { class: 'event-list' }, ...items.map(event => row(event, showEndTime)))));
+    h('ul', { class: 'event-list' }, ...items.map(event => row(event, true, showConflicts && findOverlap(event, items))))));
+}
+
+function itinerary() {
+  const events = planEvents();
+  const planLink = link('#saved', 'My plan', icon('arrow'));
+  const ticket = h('div', { class: 'ticket', 'aria-hidden': 'true' },
+    icon('spark'), h('span', {}, campus.appName), icon('bookmark'));
+  return h('aside', { class: 'itinerary', 'aria-label': 'Personal schedule' },
+    h('div', { class: 'plan-heading' }, planLink, h('span', {}, events.length + ' saved')),
+    events.length ? h('ol', {}, ...events.slice(0, 4).map(event => {
+      const overlap = findOverlap(event, events);
+      return h('li', {}, h('span', {}, dateLabel(event.date, { weekday: 'short', month: 'short', day: 'numeric' }),
+        ' · ', timeLabel(event.start)), h('strong', {}, event.title),
+        overlap && h('span', { class: 'overlap' }, 'Overlaps with ' + overlap.title));
+    })) : h('div', { class: 'empty-plan' }, ticket,
+      h('strong', {}, 'Make the week yours'),
+      h('p', {}, 'Bookmark an event to add it to your plan on this device.')),
+    events.length > 4 && link('#saved', 'See all ' + events.length + ' events'));
 }
 
 function schedule() {
   const list = h('div', { class: 'schedule-results' });
   const count = h('p', { class: 'quiet', role: 'status' });
   const controls = h('div', { class: 'filters' });
-  const search = h('input', { id: 'schedule-search', type: 'search', placeholder: 'Try “library” or “welcome”',
+  const search = h('input', { id: 'schedule-search', type: 'search', placeholder: 'Search events',
     autocomplete: 'off', enterkeyhint: 'search' });
   search.value = filters.query;
   search.addEventListener('input', () => {
@@ -198,12 +289,12 @@ function schedule() {
     update();
   });
   const searchBox = h('div', { class: 'schedule-search', role: 'search', 'aria-label': 'Orientation schedule' },
-    h('label', { for: 'schedule-search' }, 'Search events'),
+    h('label', { for: 'schedule-search', class: 'sr-only' }, 'Search events'),
     h('div', { class: 'search-field' }, icon('search'), search));
   const dates = [...new Set(orderedEvents(campus.events).map(event => event.date))];
   const field = (key, label, choices) => {
     const select = h('select', { id: 'filter-' + key },
-      h('option', { value: '' }, 'All ' + label.toLowerCase()),
+      h('option', { value: '' }, 'All'),
       ...choices.map(([value, caption]) => h('option', { value }, caption)));
     select.value = filters[key];
     select.addEventListener('change', () => {
@@ -214,37 +305,104 @@ function schedule() {
   };
   const values = key => [...new Set(campus.events.map(event => event[key]).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b)).map(value => [value, value]);
-  controls.append(field('date', 'Days', dates.map(value => [value, dateLabel(value, { weekday: 'short', month: 'short', day: 'numeric' })])),
-    field('category', 'Categories', values('category')));
+  const days = h('div', { class: 'day-picker', role: 'group', 'aria-label': 'Schedule dates' });
+  if (dates.length > 1 && dates.length <= 7) {
+    for (const date of ['', ...dates]) {
+      const day = action(date ? dateLabel(date, { weekday: 'short' }) : 'All', () => {
+        filters.date = date;
+        update();
+      }, 'day-choice');
+      day.dataset.date = date;
+      day.append(h('strong', {}, date ? dateLabel(date, { month: 'short', day: 'numeric' }) : 'Days'));
+      days.append(day);
+    }
+  } else if (dates.length > 7) {
+    controls.append(field('date', 'Days', dates.map(value => [value,
+      dateLabel(value, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })])));
+  }
+  controls.append(field('category', 'Categories', values('category')));
   if (values('campus').length > 1) controls.append(field('campus', 'Campuses', values('campus')));
   const groups = values('audience').filter(([value]) => value !== 'Everyone');
   if (groups.length) controls.append(field('audience', 'Groups', groups));
 
+  const available = h('input', { type: 'checkbox' });
+  available.checked = filters.available;
+  available.addEventListener('change', () => {
+    filters.available = available.checked;
+    update();
+  });
+  const panel = h('div', { class: 'filter-panel', id: 'filter-panel', hidden: '' }, controls,
+    h('label', { class: 'checkbox' }, available, 'Hide unsaved events that overlap my plans'));
+  const toggle = action('', () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  }, 'button outline');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', panel.id);
+  const reset = action('Reset', () => {
+    clearFilters();
+    available.checked = false;
+    search.value = '';
+    controls.querySelectorAll('select').forEach(select => { select.value = ''; });
+    update();
+    search.focus();
+  }, 'text-button');
   function update() {
-    const matches = filterEvents(campus.events, filters);
-    count.textContent = matches.length + (matches.length === 1 ? ' event' : ' events') + ' · ' + campus.timeZone;
+    const applied = [...controls.querySelectorAll('select')].filter(select => select.value);
+    const total = applied.length + Number(filters.available);
+    toggle.replaceChildren(icon('settings'), total ? 'Filters (' + total + ')' : 'Filters');
+    reset.hidden = !Object.values(filters).some(Boolean);
+    for (const day of days.children) day.setAttribute('aria-pressed', String(day.dataset.date === filters.date));
+    const matches = filterEvents(campus.events, filters, state.saved).filter(event =>
+      !filters.available || state.saved.has(event.id) || !findOverlap(event,state.own));
+    count.textContent = matches.length + (matches.length === 1 ? ' event' : ' events') + ' · ' + campus.timeZone +
+      (filters.available ? ' · Fits my plan' : '') + applied.map(select => ' · ' + select.selectedOptions[0].textContent).join('');
     const sections = eventDays(matches);
     list.replaceChildren(...(sections.length ? sections : [h('div', { class: 'empty' },
       h('h2', {}, 'No events match'),
       h('p', {}, 'Try another keyword or clear the filters.'),
-      action('Clear filters', () => {
-        clearFilters();
-        search.value = '';
-        controls.querySelectorAll('select').forEach(select => { select.value = ''; });
-        update();
-        search.focus();
-      }, 'button outline'))]));
+      action('Clear filters', () => reset.click(), 'button outline'))]));
   }
   update();
-  return [sectionHeading('Orientation schedule', dateRange(campus.startDate, campus.endDate)), searchBox, controls, count, list];
+  list.addEventListener('planchange', update);
+  const heading = h('div', { class: 'schedule-banner' },
+    h('div', { class: 'banner-copy' },
+      h('div', { class: 'eyebrow' }, icon('spark'), campus.edition),
+      h('h1', { tabindex: '-1' }, 'What’s ', h('em', {}, 'on')),
+      h('p', {}, icon('calendar'), dateRange(campus.startDate, campus.endDate))),
+    coverArt(campus));
+  return [heading, roomNotes(), h('div', { class: 'planner' },
+    h('div', { class: 'agenda' }, days.childElementCount ? days : null,
+      h('div', { class: 'schedule-tools' }, searchBox, toggle), panel,
+      h('div', { class: 'match-count' }, count, reset), list), itinerary())];
+}
+
+function editPersonal(item,trigger) {
+  opener=trigger;
+  const finish = remove => {
+    if (remove && !confirm('Remove this activity from your personal plan?')) return;
+    if (remove) personalChange(item,true);
+    dialog.close();
+    render(true);
+  };
+  dialog.replaceChildren(h('div',{class:'detail-top'},h('h2',{id:'detail-title'},item?'Edit activity':'Add a class or activity'),
+    action('Cancel',()=>dialog.close(),'text-button')),taskForm(campus,state,updated=>{
+      personalChange(updated); finish(false);
+    },item));
+  if(item)dialog.append(action('Remove activity',()=>finish(true),'text-button'));
+  dialog.showModal();
+  dialog.querySelector('input').focus();
 }
 
 function saved() {
-  const events = orderedEvents(campus.events).filter(event => state.saved.has(event.id));
-  return [sectionHeading('Saved events', 'Keep your orientation plans handy on this device.'),
-    events.length ? h('div', {}, ...eventDays(events, true))
-      : h('div', { class: 'empty' }, icon('bookmark'), h('h2', {}, 'No saved events yet'),
-        h('p', {}, 'Save an event from the schedule to find it here.'), link('#schedule', 'Browse the schedule', icon('arrow')))];
+  const events = planEvents();
+  return [sectionHeading('My plan', 'Classes, tickets and saved events on this device · '+campus.timeZone),
+    h('div',{class:'school-tools'},action('Add a class or activity', e=>editPersonal(null,e.currentTarget),'button primary'),
+      link('#tickets','My tickets',icon('arrow'))),
+    roomNotes(true),
+    events.length ? h('div',{class:'personal-timeline'}, ...eventDays(events, true))
+      : h('div', { class: 'empty' }, icon('bookmark'), h('h2', {}, 'Your first day is open'),
+        h('p', {}, 'Add a class or bookmark an event to start planning.'), link('#schedule', 'Browse the schedule', icon('arrow')))];
 }
 
 function guide() {
@@ -254,7 +412,8 @@ function guide() {
     const prior = locations.get(key);
     if (!prior || (!prior.directions && event.directions)) locations.set(key, event);
   }
-  return [sectionHeading('Campus guide', 'Find where events take place and get ready for the week.'),
+  return [sectionHeading('School guide', 'Find where events take place and get ready for the week.'),
+    h('div',{class:'quick-tools'},link('#schools','Change school'),link('#make','Create a project'),link('#desk','Event desk'),link('#setup','School setup')),
     h('div', { class: 'guide-layout' },
       h('section', { class: 'map-panel' }, h('h2', {}, 'Event locations'),
         locations.size ? h('ul', { class: 'location-list' }, ...[...locations.values()].map(event =>
@@ -268,8 +427,19 @@ function guide() {
       h('p', {}, 'On iPhone, open Safari, tap Share, then Add to Home Screen. On Android, open the Chrome menu and choose Install app or Add to Home screen.'))];
 }
 
+function registrationLink(url) {
+  const target=new URL(url);
+  const here=new URL(guideURL || location.href);
+  if(target.origin===here.origin && target.pathname===here.pathname && /^#join\/[a-f0-9]{32}$/.test(target.hash)) {
+    return action('Get a ticket',()=>{dialog.close();location.hash=target.hash;},'button primary');
+  }
+  return link(url,'Register',icon('arrow-up'));
+}
+
 function openDetails(event, control) {
   opener = control;
+  opener.dataset.event = event.id;
+  const overlap = findOverlap(event, planEvents());
   dialog.replaceChildren(h('div', { class: 'detail-top' },
     h('p', { class: 'event-category' }, event.category),
     action(icon('close'), () => dialog.close(), 'icon-button close-button')),
@@ -279,47 +449,78 @@ function openDetails(event, control) {
       timeLabel(event.start) + '–' + timeLabel(event.end) + ' (' + campus.timeZone + ')'),
     h('dt', {}, 'Where'), h('dd', {}, event.campus ? event.location + ' · ' + event.campus : event.location),
     h('dt', {}, 'Who'), h('dd', {}, event.audience ?? 'Everyone')),
+  changed(event) && movement(event),
   h('p', {}, event.description),
+  overlap && h('p', { class: 'overlap' }, 'Overlaps with ' + overlap.title + ' in your saved events.'),
   event.accessibility && h('div', { class: 'access-note' }, h('strong', {}, 'Accessibility'), h('p', {}, event.accessibility)),
   h('div', { class: 'detail-actions' }, saveButton(event, false),
     event.directions && link(event.directions, 'Get directions', icon('arrow-up')),
-    event.registration && link(event.registration, 'Register', icon('arrow-up'))));
+    event.registration && registrationLink(event.registration)),
+    !preview && action('Create tickets for this event',()=>{
+      seed=event;dialog.close();go('desk');
+    },'text-button'));
   dialog.querySelector('.close-button').setAttribute('aria-label', 'Close event details');
   dialog.showModal();
   dialog.querySelector('h2').focus();
 }
 
 dialog.addEventListener('close', () => {
-  if (active() === 'saved' && (opener === undefined || !state.saved.size ||
+  if (active() === 'saved' && (opener === undefined || !opener.isConnected ||
       ![...main.querySelectorAll('[data-save]')].every(button => state.saved.has(button.dataset.save)))) {
     render();
     main.querySelector('h1')?.focus();
   } else if (opener?.isConnected) opener.focus();
+  else if (active() === 'schedule') {
+    const restored = [...main.querySelectorAll('[data-save]')].find(button => button.dataset.save === opener?.dataset.event);
+    (restored?.closest('.event-row')?.querySelector('.event-title') ?? main.querySelector('h1'))?.focus();
+  }
 });
 
 let editorView;
+function getEditor() {
+  editorView ??= editor(official, updated => {
+    preview=true;
+    campus=updated;
+    state=planState(null,campus);
+    clearFilters();
+    go('home');
+  },{examples:library.examples,native});
+  return editorView;
+}
+
+function draftListing(event, registration) {
+  if (getEditor().addListing(event,registration)) go('setup');
+}
 function go(route) {
   if (active() === route) render(true);
   else location.hash = route;
 }
 
 function render(focusHeading = false) {
-  renderChrome();
+  desk?.dispose();
+  desk = null;
   const route = active();
+  if (preview && ['schools','setup','tickets','join','desk','stub','pass','make'].includes(route)) {
+    preview = false;
+    campus = official;
+    state = readState();
+    clearFilters();
+  }
+  renderChrome();
   let content;
-  if (route === 'setup' && !native) {
-    editorView ??= editor(official, updated => {
-      preview = true;
-      campus = updated;
-      state = { saved: new Set(), done: new Set() };
-      clearFilters();
-      go('home');
-    });
+  if (route === 'setup') {
+    getEditor();
     content = [editorView];
+  } else if (route==='schools') content=[library.page(selectGuide)];
+  else if (route==='make') content=[makerView ??= maker(native)];
+  else if (['tickets','desk','join','stub','pass'].includes(route)) {
+    desk=ticketView({campus,native,seed,addToPlan:addTicket,clash,draftListing});
+    seed=undefined;
+    content=[desk.node];
   } else content = ({ home, schedule, saved, guide })[route]?.() ?? home();
   main.className = 'shell ' + (route === 'home' ? 'home-page' : 'inner-page');
   main.replaceChildren(...content.filter(Boolean));
-  document.title = (route === 'home' ? campus.school : route === 'setup' ? 'School setup' : titleCase(views[route][0])) + ' · ' + campus.appName;
+  document.title = (route === 'home' ? campus.school : extras[route] ?? views[route][0]) + ' · ' + campus.appName;
   if (focusHeading) {
     main.querySelector('h1')?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -333,11 +534,24 @@ async function start() {
     official = await response.json();
     const errors = validateCampus(official);
     if (errors.length) throw new Error(errors[0]);
-    campus = official;
+    library=await openLibrary(official);
+    campus=official=library.selected;
     state = readState();
     render();
+    for(const name of ['online','offline']) window.addEventListener(name,()=>{
+      const item=document.querySelector('#connection-note');
+      if(item) item.hidden=navigator.onLine;
+    });
     window.addEventListener('hashchange', () => { if (location.hash !== '#main') render(true); });
     if (!native && 'serviceWorker' in navigator) {
+      const hadWorker=Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        if(hadWorker && !document.querySelector('#fresh-version')) {
+          const note=h('aside',{id:'fresh-version',class:'preview-bar',role:'status'},'A newer guide is available. ',
+            action('Reload guide',()=>location.reload(),'text-button'));
+          header.before(note);
+        }
+      });
       navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Offline mode could not be enabled.', error));
     }
   } catch (error) {

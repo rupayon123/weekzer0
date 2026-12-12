@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateCampus } from '../public/model.js';
+import { validateCampus, publicEdition } from '../public/model.js';
 
 const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
 const outputDir = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -10,6 +10,17 @@ const input = process.argv.find(argument => argument.startsWith('--campus='))?.s
 const data = await readFile(input ?? join(publicDir, 'campus.json'), 'utf8');
 const campus = JSON.parse(data);
 const errors = validateCampus(campus);
+// Examples ship with demo builds only. A school shipping a live edition gets its own guide.
+const examples = [];
+if (campus.demo) {
+  for (const file of ['york-university', 'cedar-college', 'high-school', 'northfield-university']) {
+    const sample = JSON.parse(await readFile(new URL('../examples/' + file + '.json', import.meta.url), 'utf8'));
+    if (sample.id === campus.id) continue;
+    errors.push(...validateCampus(sample).map(message => file + ': ' + message));
+    if (!sample.demo) errors.push(file + ' must be marked as a sample.');
+    examples.push(sample);
+  }
+}
 if (errors.length) {
   console.error(errors.map(error => '• ' + error).join('\n'));
   process.exitCode = 1;
@@ -18,8 +29,9 @@ if (errors.length) {
     .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   await rm(outputDir, { recursive: true, force: true });
   await mkdir(outputDir, { recursive: true });
-  await cp(publicDir, outputDir, { recursive: true });
-  await writeFile(join(outputDir, 'campus.json'), data);
+  await cp(publicDir, outputDir, { recursive: true, filter: path => path !== join(publicDir,'campus.json') });
+  await writeFile(join(outputDir, 'campus.json'), JSON.stringify(publicEdition(campus)));
+  await writeFile(join(outputDir, 'editions.json'), JSON.stringify(examples.map(publicEdition)));
   const html = (await readFile(join(outputDir, 'index.html'), 'utf8'))
     .replace('content="WeekZer0"', 'content="' + encode(campus.appName) + '"')
     .replace('<title>WeekZer0 · Orientation guide</title>', '<title>' + encode(campus.appName) + ' · Orientation guide</title>');

@@ -1,0 +1,116 @@
+.editor .editor-start-options,
+.editor .editor-art-grid {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+.editor .editor-start-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: end;
+}
+
+.editor .editor-art-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.editor .editor-start-options > button {
+  width: 100%;
+}
+
+.editor .editor-start-options label,
+.editor .editor-art-item label,
+.editor .editor-preset {
+  display: block;
+  min-width: 0;
+  font-size: .875rem;
+  font-weight: 750;
+}
+
+.editor .editor-start-options :is(select, input[type=file]),
+.editor .editor-art-item input[type=file],
+.editor .editor-preset select,
+.editor .editor-grid select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 8px 11px;
+  border: 1px solid #b7b9c5;
+  border-radius: 7px;
+  background: var(--white, #fff);
+  color: inherit;
+  font: inherit;
+}
+
+.editor .editor-preset {
+  max-width: 23rem;
+  margin-top: 14px;
+}
+
+.editor .editor-art-item {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.editor .editor-art-preview {
+  width: 100%;
+  max-height: 14rem;
+  margin-top: 10px;
+  border-radius: 6px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.editor [data-art=logo] .editor-art-preview {
+  width: min(100%, 8rem);
+  max-height: 8rem;
+}
+
+.editor .editor-art-preview[hidden],
+.editor .editor-art-item button[hidden],
+.editor .editor-art-status:empty,
+.editor .editor-draft-status:empty,
+.editor .editor-venue-notice:empty {
+  display: none;
+}
+
+.editor .editor-venue-update {
+  margin-block: 12px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.editor .editor-venue-update summary {
+  min-height: 44px;
+  padding-block: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.editor .editor-venue-update[open] {
+  padding-bottom: 12px;
+}
+
+.editor .editor-draft-status {
+  margin-top: 12px;
+  font-size: .875rem;
+}
+
+@media (max-width: 600px) {
+  .editor .editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor .editor-grid :is(input, select, textarea),
+  .editor .editor-start-options :is(input, select),
+  .editor .editor-art-item input,
+  .editor .editor-preset select {
+    font-size: 1rem;
+  }
+}

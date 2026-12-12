@@ -1,10 +1,10 @@
 # Publish your school's guide
 
-You need a free GitHub account. Your template copy and its school schedule will be public. Add only information you intend to share with anyone who visits the guide.
+You can share reviewed school files locally or host this edition on school infrastructure. The optional GitHub Pages route needs an account and a public schedule. Add only information you intend to share with anyone who visits the guide.
 
 ## 1. Prepare your edition
 
-1. Open [School setup](https://rupayon123.github.io/weekzer0/#setup).
+1. Open **Schools → Set up your school** in this local edition. Choose **Start a blank edition**.
 2. Change the app name, school name, edition label, welcome text, dates, colour, and campus time zone. An edition ID such as `my-college-winter-2027` keeps student saves unique. Keep the same ID when updating that edition.
 3. Replace the sample events, checklist, and links. Use one event record per session. Enter times in the campus time zone, use unique stable event IDs, and use the same event ID in **Featured event ID** if you want that event highlighted. Optional campus and group fields create filters when suitable. An event with a blank group or **Everyone** appears when a student filters to their group.
 4. Add directions, accessibility details, and registration URLs where relevant. Use HTTPS links. A hybrid or virtual session can use the venue field and a public joining or registration link.
@@ -12,7 +12,7 @@ You need a free GitHub account. Your template copy and its school schedule will 
 
 ## 2. Copy the project
 
-1. Open [the template](https://github.com/rupayon123/weekzer0). Choose **Use this template → Create a new repository**. Name the new repository, select **Public**, and create it.
+1. For an approved public release, use a school-controlled repository containing this reviewed version. The older upstream template does not contain this local work. Keep keys, databases, personal data and private school assets out of the repository.
 2. In the new repository, open **public → campus.json**, click the pencil icon, and replace the contents with the text from the downloaded file. Commit to the default branch. Alternatively, upload the downloaded file into the `public` folder with the exact name `campus.json`.
 3. Under **Settings → Pages**, choose **GitHub Actions** as the source. If the site has a custom domain, the repository owner can configure it separately.
 4. Open **Actions → Publish guide → Run workflow**, choose the default branch, and run it. Open the completed deployment link shown in the run or on the Pages settings screen. For a project site it usually looks like `https://YOUR-ACCOUNT.github.io/YOUR-REPOSITORY/`.
@@ -24,7 +24,7 @@ If your organization restricts Pages or Actions, a repository administrator can 
 1. Open the link in a private browser window. Confirm your school name, time zone, dates, artwork and event details. Follow an accessibility resource, a directions link, and a registration link if present.
 2. Test the guide on a phone. In iPhone Safari, open the share sheet and choose **Add to Home Screen**. In Android Chrome, open the browser menu and choose **Install app** or **Add to Home screen** where available.
 3. Open the guide online once before testing it offline. Registration and maps that link to external services still require connectivity.
-4. Share the URL. When the schedule changes, edit the same school file and commit again. Students receive the updated guide after an online visit updates the worker. An already-open tab may need to be reopened.
+4. Share the URL. When the schedule changes, edit the same school file and run the approved manual release again. Students receive the updated guide after an online visit updates the worker. An already-open tab may need to be reopened.
 
 ## Images and app icon
 
@@ -32,6 +32,6 @@ Replace `public/assets/campus.webp` with a campus photograph you may publish. Ke
 
 ## Download instead of copying on GitHub
 
-Download the [source ZIP](https://github.com/rupayon123/weekzer0/archive/refs/heads/main.zip), unzip it, and replace `public/campus.json`. Install [Node.js](https://nodejs.org/), run `npm run check` and `npm run build`, then upload the contents of `dist/` to any HTTPS static host. Preview locally with `npm start`. You can preserve the source in any Git host or in a school-managed fileshare.
+Unzip this local WeekZer0 source package and replace `public/campus.json`. Install [Node.js](https://nodejs.org/), run `npm run check` and `npm run build`, then upload the contents of `dist/` to any HTTPS static host. Preview locally with `npm start`. You can preserve the source in any Git host or in a school-managed fileshare.
 
 [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) · [Using a GitHub template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)

@@ -1,5 +1,7 @@
 {
   "version": 1,
+  "kind": "college",
+  "ink": "#103345", "paper": "#eff9f9",
   "id": "cedar-winter-2028",
   "appName": "Cedar Start",
   "school": "Cedar College",
