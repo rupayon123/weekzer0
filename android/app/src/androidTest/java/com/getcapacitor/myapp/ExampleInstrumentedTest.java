@@ -22,5 +22,15 @@ public class ExampleInstrumentedTest {
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
         assertEquals("org.weekzer0.template", appContext.getPackageName());
+        try (java.io.InputStream data = appContext.getAssets().open("public/campus.json");
+             java.util.Scanner scanner = new java.util.Scanner(data, "UTF-8").useDelimiter("\\A")) {
+            org.json.JSONObject guide = new org.json.JSONObject(scanner.next());
+            assertTrue(guide.has("events"));
+            if (guide.getBoolean("demo")) {
+                try (java.io.InputStream preview = appContext.getAssets().open("public/northern.html")) {
+                    assertTrue("Northern sample must ship in the demo", preview.read() != -1);
+                }
+            }
+        }
     }
 }

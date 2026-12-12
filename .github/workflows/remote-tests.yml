@@ -40,9 +40,21 @@ jobs:
           web=$!
           trap 'kill "$web" 2>/dev/null || true' EXIT
           curl --fail --silent --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ >/dev/null
-          node tests/ci/northern.mjs
-          node tests/ci/browser.mjs
-          node tests/ci/connected.mjs
+          failed=0
+          node tests/ci/northern.mjs || failed=1
+          node tests/ci/browser.mjs || failed=1
+          node tests/ci/connected.mjs || failed=1
+          exit "$failed"
+      - name: Read the public preview file once and compare to the checkout
+        if: always() && github.repository == 'rupayon123/weekzer0' && github.event_name == 'push'
+        run: |
+          # Ordinary read of public source. No browser, API calls or benchmark traffic here.
+          url="https://raw.githack.com/$GITHUB_REPOSITORY/$GITHUB_SHA/public/northern.html"
+          if curl --max-time 25 --fail --silent --show-error "$url" -o "$RUNNER_TEMP/public-copy.html" && cmp -s public/northern.html "$RUNNER_TEMP/public-copy.html"; then
+            echo "Public preview matches this commit byte for byte: $url"
+          else
+            echo "::warning::The external preview could not be confirmed. Use the standalone HTML file."
+          fi
 
   tickets:
     if: github.event.repository.private == false

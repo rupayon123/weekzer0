@@ -61,6 +61,7 @@ h3{font:500 1.8rem/1 var(--serif);letter-spacing:-.035em;margin-top:25px}
 .alt:hover{border-color:var(--accent)}
 .share{padding:0;border:none;background:none;min-height:48px;text-decoration:underline}
 .actions .primary{flex:1}
+#night h2+.actions{margin-top:13px;margin-bottom:18px}
 .status{min-height:1.3em;font-size:.84rem;font-weight:650;color:var(--accent)}
 #bookmarks{accent-color:var(--accent)}
 ol{padding:0;list-style:none}
@@ -117,6 +118,7 @@ footer p{max-width:76ch}
 }</style>
 </head><body data-tab="night">
 <header><div class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="17" fill="#281748"/><path fill="#fc72a8" d="M13 48 23 14h12L25 48l-7-4-5 4Z"/><path d="M23 14h15c18 0 15 24-2 24h-7l3-10h6c5 0 6-5 1-5H20Z" fill="#ffe9b6"/><path d="m29 38 3-10 20 22H39Z" fill="#ff9ac2"/><path d="M48 6q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7Z" fill="white"/></svg>RallyRibbon</div><div class="mini">Unofficial preview</div></header>
+<div id="return-guide" style="max-width:1090px;margin:12px auto" hidden><a href="./index.html#home" style="display:inline-block;padding:12px 0">← Back to the event guide</a></div>
 <main>
 <figure class="cover" aria-label="Northern Secondary School sample prom invitation">
 <div class="tagrow"><span>Northern Secondary School</span><span>Toronto, ON</span></div>
@@ -183,8 +185,8 @@ footer p{max-width:76ch}
 <section id="night">
 <p class="label">Northern &nbsp; / &nbsp; The prom issue</p>
 <h2 tabindex="-1">A night in <em>Vogue.</em></h2>
+<div class="actions"><button class="primary" data-open="plan">Plan my night <span aria-hidden="true">↗</span></button><button class="alt" data-open="ticket">Try a sample pass</button></div>
 <p class="bodycopy">A red carpet, a cover shoot with your friends and a final song together. Pick your moments and make a plan for the ride home.</p>
-<div class="actions"><button class="primary" data-open="plan">Plan my night &nbsp; ↗</button><button class="alt" data-open="ticket">Try a sample pass</button></div>
 <div class="updates"><strong>Before you make plans</strong>
 <span class="small">This is an independent concept. The date, venue, programme and ticket arrangements have not been confirmed by Northern.</span></div>
 <p class="small">On the organizing team? Customize the cover, adjust the timing and print a draft. Changes stay in this tab.</p>
@@ -2504,6 +2506,7 @@ const stringToBytes = qrcode.stringToBytes;
 const sample={"version":1,"id":"northern-vogue-sample","kind":"school","format":"prom","appName":"RallyRibbon","school":"Northern Secondary School","edition":"Prom · Unofficial example","venue":"Sample venue · To be confirmed","demo":true,"timeZone":"America/Toronto","startDate":"2027-06-18","endDate":"2027-06-18","welcome":"Vogue","intro":"A fashion magazine–inspired prom in Toronto. This independent example uses a sample date and schedule. Check the school’s announcements for confirmed details.","themeIdea":"Black ink, ivory paper and a crimson rose","ink":"#21181a","paper":"#faf7ef","accent":"#951328","featuredEvent":"stop-1","events":[{"id":"stop-1","title":"Red carpet & portraits","date":"2027-06-18","start":"18:00","end":"19:00","category":"Arrival","location":"Sample venue · To be confirmed","description":"Get your ticket ready and meet your friends by the photo backdrop."},{"id":"stop-2","title":"Dinner","date":"2027-06-18","start":"19:00","end":"20:15","category":"Food","location":"Sample venue · To be confirmed","description":"Find your table. Check ingredients with the catering team."},{"id":"stop-3","title":"Cover shoot","date":"2027-06-18","start":"20:15","end":"20:30","category":"Photos","location":"Sample venue · To be confirmed","description":"Meet at the photo wall for an optional group portrait."},{"id":"stop-4","title":"Dance floor opens","date":"2027-06-18","start":"20:30","end":"22:45","category":"Music","location":"Sample venue · To be confirmed","description":"Join the dance floor or find a quiet place to catch up."},{"id":"stop-5","title":"Last dance & pickup","date":"2027-06-18","start":"22:45","end":"23:00","category":"Departure","location":"Sample venue · To be confirmed","description":"Collect your things and check your agreed pickup point."}],"checklist":[{"id":"task-1","label":"Save your ticket on your own phone"},{"id":"task-2","label":"Confirm the date, venue and guest policy with the organizer"},{"id":"task-3","label":"Confirm your ride and pickup spot"}],"resources":[{"label":"Northern Student Activities Council","url":"https://www.instagram.com/sacnss/"},{"label":"School announcements","url":"https://schoolweb.tdsb.on.ca/northernss/"}]};
 const byId=id=>document.getElementById(id);
 const template=sample.events;
+byId('return-guide').hidden=location.hash!=='#from-guide';
 const chosen=new Set();
 const tones={
   red:['#f9f6ee','#181515','#a80e25','none'],

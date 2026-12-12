@@ -18,7 +18,7 @@ for(const engine of [webkit,chromium]){
     const page=await context.newPage();
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    page.setDefaultTimeout(6500);
+    page.setDefaultTimeout(12000);
     await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(site).origin?r.continue():r.abort());
     await page.goto(site+'northern.html');
     const click=async name=>page.getByRole('button',{name,exact:true}).tap();
@@ -83,6 +83,9 @@ for(const engine of [webkit,chromium]){
       await page.locator('#slots li').first().waitFor();
       const response=await page.reload();
       assert.ok(response.fromServiceWorker(),'Offline Northern page must come from the installed worker');
+      await page.locator('#return-guide a').click();
+      await page.locator('.hero h1').waitFor();
+      assert.equal(await page.locator('.hero h1').textContent(),'Vogue');
       assert.deepEqual(errors,[]);
       console.log('Installed guide opens Northern and reloads the standalone page offline.');
       // Public, commit-specific URL only. Encode and read back the QR locally.

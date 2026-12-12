@@ -241,7 +241,7 @@ function home() {
   return [
     roomNotes(),
     campus.id==='northern-vogue-sample' && campus.demo && library.samplesIncluded &&
-      h('aside',{class:'rr-concept'},link('./northern.html','Try the magazine cover and practice pass',icon('arrow'))),
+      h('aside',{class:'rr-concept'},link('./northern.html#from-guide','Try the magazine cover and practice pass',icon('arrow'))),
     h('section', { class: 'hero' },
       h('div', { class: 'hero-copy' },
         h('p', { class: 'eyebrow' }, icon('spark'), campus.edition),

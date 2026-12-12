@@ -18,6 +18,10 @@ app="$RUNNER_TEMP/derived/Build/Products/Debug-iphonesimulator/App.app"
 bundle="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")"
 test -s "$app/public/campus.json"
 test -s "$app/public/tickets.js"
+if grep -q '"demo":true' "$app/public/campus.json"; then
+  test -s "$app/public/northern.html"
+  echo 'Northern sample included in the iPhone bundle'
+fi
 xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" "$app"
 pid="$(xcrun simctl launch "$device" "$bundle" | awk 'END {print $NF}')"
@@ -36,7 +40,7 @@ let image = URL(fileURLWithPath: CommandLine.arguments[1])
 try VNImageRequestHandler(url: image, options: [:]).perform([request])
 let words = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
     .joined(separator: " ").lowercased()
-let nav = ["schedule", "tickets", "my plan", "guide", "guides"]
+let nav = ["schedule", "tickets", "my plan", "guide"]
 if nav.filter({ words.contains($0) }).count < 2 { exit(1) }
 print("iPhone Simulator rendered guide navigation")
 SWIFT
