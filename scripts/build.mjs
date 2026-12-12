@@ -13,7 +13,7 @@ const errors = validateCampus(campus);
 // Examples ship with demo builds only. A school shipping a live edition gets its own guide.
 const examples = [];
 if (campus.demo) {
-  for (const file of ['york-university', 'cedar-college', 'high-school', 'northfield-university']) {
+  for (const file of ['prom', 'york-university', 'graduation', 'community', 'cedar-college', 'high-school', 'northfield-university']) {
     const sample = JSON.parse(await readFile(new URL('../examples/' + file + '.json', import.meta.url), 'utf8'));
     if (sample.id === campus.id) continue;
     errors.push(...validateCampus(sample).map(message => file + ': ' + message));
@@ -33,18 +33,18 @@ if (errors.length) {
   await writeFile(join(outputDir, 'campus.json'), JSON.stringify(publicEdition(campus)));
   await writeFile(join(outputDir, 'editions.json'), JSON.stringify(examples.map(publicEdition)));
   const html = (await readFile(join(outputDir, 'index.html'), 'utf8'))
-    .replace('content="WeekZer0"', 'content="' + encode(campus.appName) + '"')
-    .replace('<title>WeekZer0 · Orientation guide</title>', '<title>' + encode(campus.appName) + ' · Orientation guide</title>');
+    .replace('content="RallyRibbon"', 'content="' + encode(campus.appName) + '"')
+    .replace('<title>RallyRibbon · Event guide</title>', '<title>' + encode(campus.appName) + ' · Event guide</title>');
   await writeFile(join(outputDir, 'index.html'), html);
 
   const manifest = {
     id: './', start_url: './', scope: './', display: 'standalone',
     name: campus.appName + ' · ' + campus.school, short_name: campus.appName,
-    description: campus.intro, background_color: '#f8f6f0', theme_color: '#f8f6f0',
-    icons: [192, 512].map(size => ({
+    description: campus.intro, background_color: campus.paper || '#faf7ff', theme_color: campus.paper || '#faf7ff',
+    icons: [{ src:'./assets/ribbon.svg', type:'image/svg+xml', sizes:'any', purpose:'any' }, ...[192, 512].map(size => ({
       src: './assets/icon-' + size + '.png', type: 'image/png', sizes: size + 'x' + size,
       purpose: size === 512 ? 'any maskable' : 'any',
-    })),
+    }))],
   };
   await writeFile(join(outputDir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
   const files = (await readdir(outputDir, { recursive: true, withFileTypes: true }))
@@ -58,5 +58,5 @@ if (errors.length) {
     'const files = ' + JSON.stringify(files) + ';\n' + worker);
   console.log('Built ' + campus.school + ' with ' + campus.events.length + ' events.');
 } else {
-  console.log('Campus configuration is valid.');
+  console.log('Guide configuration is valid.');
 }

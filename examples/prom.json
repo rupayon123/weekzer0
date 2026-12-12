@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "prom-sample-2027",
+  "kind": "school",
+  "format": "prom",
+  "appName": "RallyRibbon",
+  "school": "Juniper High School",
+  "edition": "Prom",
+  "venue": "Orchid Hall",
+  "demo": true,
+  "timeZone": "America/Toronto",
+  "startDate": "2027-06-18",
+  "endDate": "2027-06-18",
+  "welcome": "Midnight Bloom",
+  "intro": "Meet by the photo arch, find your table and dance until the last song. One ticket covers the evening.",
+  "themeIdea": "After midnight",
+  "ink": "#201831",
+  "paper": "#faf7ff",
+  "accent": "#36245f",
+  "featuredEvent": "stop-1",
+  "events": [
+    {
+      "id": "stop-1",
+      "title": "Doors & portraits",
+      "date": "2027-06-18",
+      "start": "18:00",
+      "end": "19:00",
+      "category": "Arrival",
+      "location": "Orchid Hall",
+      "description": "Have your ticket ready. Meet your friends by the photo arch."
+    },
+    {
+      "id": "stop-2",
+      "title": "Dinner",
+      "date": "2027-06-18",
+      "start": "19:00",
+      "end": "20:15",
+      "category": "Food",
+      "location": "Orchid Hall",
+      "description": "Find your table and ask the catering team about ingredients before choosing a meal."
+    },
+    {
+      "id": "stop-3",
+      "title": "Class photo",
+      "date": "2027-06-18",
+      "start": "20:15",
+      "end": "20:30",
+      "category": "Photos",
+      "location": "Orchid Hall",
+      "description": "Meet at the front of the dance floor. You can skip the photo."
+    },
+    {
+      "id": "stop-4",
+      "title": "Dance floor opens",
+      "date": "2027-06-18",
+      "start": "20:30",
+      "end": "22:45",
+      "category": "Music",
+      "location": "Orchid Hall",
+      "description": "Join the DJ or take a break in the lounge."
+    },
+    {
+      "id": "stop-5",
+      "title": "Last dance & pickup",
+      "date": "2027-06-18",
+      "start": "22:45",
+      "end": "23:00",
+      "category": "Departure",
+      "location": "Orchid Hall",
+      "description": "Collect your belongings and meet your ride at the main entrance."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "task-1",
+      "label": "Save your ticket on your own phone"
+    },
+    {
+      "id": "task-2",
+      "label": "Check the dress code and guest rules"
+    },
+    {
+      "id": "task-3",
+      "label": "Confirm your ride and pickup spot"
+    }
+  ],
+  "resources": []
+}

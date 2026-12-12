@@ -1,10 +1,10 @@
-# WeekZer0 manual review handoff
+# RallyRibbon manual review handoff
 
 Use two fictional school editions with distinct edition IDs. Give both editions an event and a checklist item with matching IDs so the review can catch state leaking across schools.
 
 ## Create and update a school edition
 
-1. In **School setup**, enter a school name, edition dates, campus time zone, an event, and a checklist item. Use **Preview edition** to confirm the schedule and campus details, then **Download campus.json**. Import the exported file and confirm it restores the same edition.
+1. In **Guide setup**, enter a school name, edition dates, campus time zone, an event, and a checklist item. Use **Preview edition** to confirm the schedule and campus details, then **Download campus.json**. Import the exported file and confirm it restores the same edition.
 2. Save the event and finish the checklist item in the first edition. Open the second edition in the same browser profile and confirm both items start untouched. Return to the first edition and confirm its progress is intact.
 3. Change the first edition’s event venue and directions while keeping the edition and event IDs. Make the update available in the review environment. Confirm **Schedule**, event details, and **My plan** show the new venue and that the student’s bookmark and checklist progress carry forward.
 

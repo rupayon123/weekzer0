@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "graduation-sample-2027",
+  "kind": "school",
+  "format": "graduation",
+  "appName": "RallyRibbon",
+  "school": "Juniper High School",
+  "edition": "Graduation",
+  "venue": "Civic Auditorium",
+  "demo": true,
+  "timeZone": "America/Toronto",
+  "startDate": "2027-06-25",
+  "endDate": "2027-06-25",
+  "welcome": "Caps in the Air",
+  "intro": "Find your seat, celebrate the graduating class and stay for photos after the ceremony.",
+  "themeIdea": "Blue hour",
+  "ink": "#151f3f",
+  "paper": "#f5f7ff",
+  "accent": "#233d93",
+  "featuredEvent": "stop-1",
+  "events": [
+    {
+      "id": "stop-1",
+      "title": "Doors open",
+      "date": "2027-06-25",
+      "start": "14:00",
+      "end": "14:30",
+      "category": "Arrival",
+      "location": "Civic Auditorium",
+      "description": "Check your ticket and find your seat."
+    },
+    {
+      "id": "stop-2",
+      "title": "Procession",
+      "date": "2027-06-25",
+      "start": "14:30",
+      "end": "14:45",
+      "category": "Ceremony",
+      "location": "Civic Auditorium",
+      "description": "Please keep the aisles open."
+    },
+    {
+      "id": "stop-3",
+      "title": "Presentation of diplomas",
+      "date": "2027-06-25",
+      "start": "14:45",
+      "end": "16:00",
+      "category": "Ceremony",
+      "location": "Civic Auditorium",
+      "description": "Celebrate the graduating class."
+    },
+    {
+      "id": "stop-4",
+      "title": "Family photos",
+      "date": "2027-06-25",
+      "start": "16:00",
+      "end": "16:30",
+      "category": "Photos",
+      "location": "Civic Auditorium",
+      "description": "Meet by the front steps for photos."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "task-1",
+      "label": "Keep your guest ticket handy"
+    },
+    {
+      "id": "task-2",
+      "label": "Check accessible seating options"
+    },
+    {
+      "id": "task-3",
+      "label": "Pick a meeting point for after the ceremony"
+    }
+  ],
+  "resources": []
+}

@@ -1,4 +1,4 @@
-# WeekZer0 accessibility and device plan
+# RallyRibbon accessibility and device plan
 
 **Status: Pending.** Every item below is a future manual check.
 

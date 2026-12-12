@@ -10,7 +10,8 @@ const sample = await school('examples/northfield-university.json');
 test('active edition and bundled examples are valid and safe to distribute', async () => {
   const { publicEdition, eventRevision } = await import('../public/model.js');
   for (const path of ['public/campus.json', 'examples/high-school.json', 'examples/york-university.json',
-    'examples/cedar-college.json', 'examples/northfield-university.json']) {
+    'examples/cedar-college.json', 'examples/northfield-university.json', 'examples/prom.json',
+    'examples/graduation.json', 'examples/community.json']) {
     const guide = await school(path);
     assert.deepEqual(validateCampus(guide), [], path);
     const clean = publicEdition(guide);

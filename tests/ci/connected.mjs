@@ -50,15 +50,15 @@ try {
     const p=await newPage();
     await p.goto(origin+'/#desk');
     await p.locator('input[type=password]').evaluate((input,token)=>{input.value=token;},secret);
-    await button(p,'Connect school desk').click();
-    await button(p,'Disconnect school desk').waitFor();
+    await button(p,'Connect shared desk').click();
+    await button(p,'Disconnect shared desk').waitFor();
     return p;
   };
   const hostPage=await staff(admin);
   await hostPage.getByLabel('Event name',{exact:true}).fill('Club demo');
   await hostPage.getByLabel('Meeting point',{exact:true}).fill('Sample hall');
   await hostPage.getByLabel('Number of places').fill('1');
-  await button(hostPage,'Create school event').click();
+  await button(hostPage,'Create shared event').click();
   await hostPage.locator('summary').filter({hasText:'Share the registration link'}).click();
   const url=await hostPage.getByLabel('Event link',{exact:true}).inputValue();
   assert.ok(url.startsWith(origin+'/#join/'));
@@ -77,7 +77,7 @@ try {
   await other.goto(url);
   await other.getByText('This event is full.',{exact:true}).waitFor();
   const door=await staff(gate);
-  assert.equal(await button(door,'Create school event').count(),0);
+  assert.equal(await button(door,'Create shared event').count(),0);
   await button(door,'Open check-in').click();
   for(const [page,state] of [[door,'success'],[hostPage,'duplicate']]){
     const input=page.getByLabel('Ticket code',{exact:true});

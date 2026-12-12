@@ -5,11 +5,11 @@ import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
-const base = process.env.WEEKZER0_BASE ?? '/';
+const base = process.env.RALLYRIBBON_BASE ?? process.env.WEEKZER0_BASE ?? '/';
 if (!/^\/(?:[a-z0-9-]+\/)*$/.test(base)) throw new Error('The base path must start and end with /.');
 
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
-  '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp' };
+  '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
 
 createServer(async (request, response) => {
   try {

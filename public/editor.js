@@ -1,8 +1,10 @@
 import { element as h, icon, link } from './elements.js';
-import { validateCampus } from './model.js';
+import { occasions, colours } from './occasion.js';
+import { validateCampus, matchesAdmission } from './model.js';
 
-const kinds = [['school', 'High school'], ['college', 'College'], ['university', 'University']];
+const kinds = [['group','Club or community'],['personal','Private host'], ['school', 'High school'], ['college', 'College'], ['university', 'University']];
 const palettes = [
+  ...colours.map(s=>[s.title,s.accent,s.ink,s.paper]),
   ['Campus blue', '#2459c4', '#172348', '#f5f7ff'],
   ['Forest green', '#317454', '#18372c', '#f5f8ef'],
   ['Maroon and gold', '#d89b2c', '#451a2c', '#fff8ea'],
@@ -10,16 +12,18 @@ const palettes = [
 const defaultAccent = palettes[0][1];
 const imageTypes = 'image/png,image/jpeg,image/webp';
 const images = [
-  ['logo', 'School logo', 320, 320, 160_000, 'image/webp'],
+  ['logo', 'Event logo', 320, 320, 160_000, 'image/webp'],
   ['cover', 'Cover photo', 1280, 800, 640_000, 'image/jpeg'],
 ];
 const inlineImage = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
 
 const schoolFields = [
-  ['school', 'School name', 'text', true, 80], ['kind', 'Institution type', 'select'],
+  ['school', 'Host, group or school', 'text', true, 80], ['kind', 'Host type', 'select'],
   ['startDate', 'First date', 'date', true], ['endDate', 'Last date', 'date', true],
-  ['edition', 'Edition label', 'text', true, 70], ['timeZone', 'Campus time zone', 'text', true, 160],
-  ['welcome', 'Welcome headline', 'text', true, 90], ['intro', 'Introduction', 'textarea', true, 250],
+  ['edition', 'Guide label', 'text', true, 70], ['timeZone', 'Local time zone', 'text', true, 160],
+  ['format','Occasion','select'], ['venue','Admission venue','text',false,100],
+  ['entryLink','Whole-event registration link (HTTPS)','url',false,1200],
+  ['welcome', 'Event name or welcome headline', 'text', true, 90], ['intro', 'Introduction', 'textarea', true, 250],
   ['appName', 'App name', 'text', true, 36], ['id', 'Edition ID', 'text', true, 64],
   ['featuredEvent', 'Featured event ID', 'text', false, 64],
 ];
@@ -37,7 +41,7 @@ const lists = {
       ['title', 'Event name', 'text', true, 100], ['id', 'Event ID', 'text', true, 64],
       ['date', 'Date', 'date', true], ['category', 'Category', 'text', true, 45],
       ['start', 'Start time', 'time', true], ['end', 'End time', 'time', true],
-      ['campus', 'Campus', 'text', false, 70], ['audience', 'Student group', 'text', false, 70],
+      ['campus', 'Site or campus', 'text', false, 70], ['audience', 'Audience', 'text', false, 70],
       ['location', 'Venue or meeting point', 'text', true, 100],
       ['directions', 'Directions link (HTTPS)', 'url'],
       ['description', 'Description', 'textarea', true, 1200],
@@ -50,18 +54,18 @@ const lists = {
     fields: [['label', 'Task', 'text', true, 120], ['id', 'Task ID', 'text', true, 64]],
   },
   resources: {
-    title: 'Campus resources', item: 'resource', limit: 30,
+    title: 'Useful links', item: 'resource', limit: 30,
     fields: [['label', 'Link label', 'text', true, 120], ['url', 'Link (HTTPS)', 'url', true]],
   },
 };
 const venueFields = [
   ['previousLocation', 'Previous venue', 'text', false, 100],
-  ['changeNote', 'Venue change note for students', 'textarea', false, 240],
+  ['changeNote', 'Venue change note for guests', 'textarea', false, 240],
 ];
 
 function blankEdition() {
   return {
-    version: 1, demo: false, accent: defaultAccent, edition: 'Orientation',
+    version: 1, demo: false, accent: defaultAccent, edition: 'Event guide', appName: 'RallyRibbon',
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
     events: [], checklist: [], resources: [],
   };
@@ -178,11 +182,11 @@ export function editor(initial, showPreview, { examples = [], native = false } =
       const attributes = required ? { required: '' } : {};
       if (limit) attributes.maxlength = String(limit);
       const control = kind === 'textarea' ? h('textarea', { ...attributes, rows: '3' })
-        : kind === 'select' ? h('select', attributes, h('option', { value: '' }, 'Choose a type'),
-          ...kinds.map(([value, caption]) => h('option', { value }, caption)))
+        : kind === 'select' ? h('select', attributes, h('option', { value: '' }, key==='format'?'Multi-day or separate events':'Choose a type'),
+          ...(key==='format'?occasions.map(t=>[t.format,t.label]):kinds).map(([value, caption]) => h('option', { value }, caption)))
         : h('input', { ...attributes, type: kind });
       if (key === 'ink' || key === 'paper') control.placeholder = '#123456';
-      if (key === 'themeIdea') control.placeholder = 'Examples: school colours, campus traditions or a welcome-week theme';
+      if (key === 'themeIdea') control.placeholder = 'For example, a midnight garden with pink ribbons';
       control.value = data[key] ?? '';
       controls[key] = control;
       return h('label', { class: kind === 'textarea' ? 'wide' : '' }, label + (required ? '' : ' (optional)'), control);
@@ -261,7 +265,7 @@ export function editor(initial, showPreview, { examples = [], native = false } =
     const note = h('p', { class: 'quiet editor-venue-notice', role: 'status' });
     const detail = h('details', { class: 'editor-venue-update' },
       h('summary', {}, 'Last-minute venue change'),
-      h('p', { class: 'quiet' }, 'Enter the new venue above. Add the former venue and a note so students know where to go.'),
+      h('p', { class: 'quiet' }, 'Enter the new venue above. Add the former venue and a note so guests know where to go.'),
       updates.grid);
     detail.open = Boolean(item.previousLocation || item.changeNote);
     const venue = controls.location;
@@ -366,9 +370,9 @@ export function editor(initial, showPreview, { examples = [], native = false } =
     }
 
     body.replaceChildren(
-      h('section', { class: 'editor-panel' }, h('h2', {}, 'School and dates'),
-        h('p', { class: 'quiet' }, 'Start with a name and orientation dates. Edit the suggested app name, headline and ID to suit your school. Use lowercase letters, numbers and hyphens for IDs.'),
-        school.grid, h('label', { class: 'checkbox' }, demo, 'Mark this edition as a fictional demo')),
+      h('section', { class: 'editor-panel' }, h('h2', {}, 'Host and dates'),
+        h('p', { class: 'quiet' }, 'Choose an occasion and admission venue for one pass covering every activity on a single day. Leave the occasion blank for a multi-day guide or individual event tickets. Keep the same guide ID when making updates.'),
+        school.grid, h('label', { class: 'checkbox' }, demo, 'Mark this guide as a fictional sample')),
       h('section', { class: 'editor-panel editor-brand' }, h('h2', {}, 'Make it yours'),
         h('p', { class: 'quiet' }, 'Jot down a theme idea, choose a palette and adjust its colours. Use six-digit hex colours for text and background.'),
         h('label', { class: 'editor-preset' }, 'Palette preset', preset), branding.grid,
@@ -380,10 +384,19 @@ export function editor(initial, showPreview, { examples = [], native = false } =
   }
 
   root.addListing=(entry,registration)=>{
-    if(pendingImages) throw Error('Finish uploading school artwork first.');
+    if(pendingImages) throw Error('Finish uploading artwork first.');
     const data=readForm();
     if(data.timeZone!==entry.timeZone || data.school!==entry.school)
-      throw Error('Choose the matching school and time zone in School setup before adding this listing.');
+      throw Error('Choose the matching host and time zone in Guide setup first.');
+    if (matchesAdmission(data,entry)) {
+      if (!registration) throw Error('Your guide already includes the whole event. Issue individual tickets at this desk.');
+      if (data.entryLink && data.entryLink!==registration && !confirm('Replace the whole-event registration link?')) return false;
+      data.entryLink=registration;
+      populate(data);dirty=true;saveDraft();
+      message('Registration added to the guide. Anyone with the link can request a ticket.');
+      return true;
+    }
+    if(data.format) throw Error('This ticket does not match the host, name, venue, date and hours of this occasion. Check the guide before linking.');
     const previous=data.events.find(item=>['title','date','start','end','location'].every(k=>entry[k]===item[k]));
     if(previous && !registration) throw Error('This event is already in the draft.');
     if(previous?.registration && previous.registration!==registration &&
@@ -407,7 +420,7 @@ export function editor(initial, showPreview, { examples = [], native = false } =
     }
     const data = readForm();
     const errors = validateCampus(data);
-    if (errors.length) message('Review the school edition before continuing.', errors);
+    if (errors.length) message('Review the guide before continuing.', errors);
     else {
       const normalized=value=>value?.trim().toLowerCase().replace(/\s+/g,' ')||'';
       const first=data.events.find((entry,i)=>data.events.some((other,j)=>j>i && entry.date===other.date &&
@@ -439,7 +452,7 @@ export function editor(initial, showPreview, { examples = [], native = false } =
       const data = JSON.parse(await selected.text());
       const errors = validateCampus(data);
       if (errors.length) message('The file could not be imported.', errors);
-      else replaceEdition(data, 'School edition imported.');
+      else replaceEdition(data, 'Guide imported.');
     } catch (error) {
       message('The file could not be imported.', [error.message]);
     } finally {
@@ -478,10 +491,11 @@ export function editor(initial, showPreview, { examples = [], native = false } =
   dirty = Boolean(draft);
   if (dirty) draftStatus.textContent = 'Draft restored from this browser.';
 
-  const starters = [button('Start a blank edition', () => replaceEdition(blankEdition(), 'Blank edition ready. Enter your school name to begin.'), 'button primary')];
+  root.startOccasion = data => replaceEdition(data,'Your event is ready to edit. Review the schedule and choose Preview edition to save this guide.');
+  const starters = [link('#create','Plan a single event',icon('arrow')),button('Start a blank guide', () => replaceEdition(blankEdition(), 'Blank guide ready. Enter the host name to begin.'), 'button primary')];
   if (examples.length) {
     const sample = h('select', {}, h('option', { value: '' }, 'Choose an example'),
-      ...examples.map((edition, index) => h('option', { value: String(index) }, edition.school)));
+      ...examples.map((edition, index) => h('option', { value: String(index) }, edition.format?edition.welcome+' · '+edition.edition:edition.school)));
     const loadSample = button('Load example', () => {
       replaceEdition(examples[Number(sample.value)], 'Example loaded into the editor.');
     });
@@ -490,16 +504,16 @@ export function editor(initial, showPreview, { examples = [], native = false } =
     starters.push(h('label', {}, 'Example edition', sample), loadSample);
   }
   root.append(
-    h('div', { class: 'page-heading' }, h('h1', { tabindex: '-1' }, 'Create a school edition'),
-      h('p', {}, 'Build an orientation guide for your high school, college or university.')),
-    h('section', { class: 'editor-panel editor-start' }, h('h2', {}, 'Start or continue an edition'),
+    h('div', { class: 'page-heading' }, h('h1', { tabindex: '-1' }, 'Guide setup'),
+      h('p', {}, 'Set up a single gathering or a schedule for a club, school, college or university.')),
+    h('section', { class: 'editor-panel editor-start' }, h('h2', {}, 'Choose a starting point'),
       h('div', { class: 'editor-start-options' }, starters,
         h('label', { class: 'import-control' }, 'Import an existing campus.json', file)),
       draftStatus),
     notice, form,
     h('div', { class: 'publish-help' }, h('h2', {}, 'Use your guide'),
       h('p', {}, 'Preview the edition and choose Save to this device. Check the sample label before sharing it.'),
-      !native && h('p', {}, 'Download campus.json to share approved public details. Others can import it under Schools. Leave student details, passwords and private links out.')));
+      !native && h('p', {}, 'Download campus.json to share approved public details. Others can import it under Guides. Leave personal details, passwords and private links out.')));
   form.append(body, h('div', { class: 'editor-actions' },
     button('Preview edition', () => process(showPreview), 'button primary'),
     !native && button('Download campus.json', () => process(download))));

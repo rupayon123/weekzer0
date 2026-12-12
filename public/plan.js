@@ -53,7 +53,7 @@ export function taskForm(campus,state,save,edit) {
     return h('label',{},title,field);
   };
   const message=h('p',{role:'status'});
-  const form=h('form',{class:'personal-form'},input('title','Class or activity','text'),input('location','Room or meeting point','text'),
+  const form=h('form',{class:'personal-form'},input('title','Activity name','text'),input('location','Room or meeting point','text'),
     input('date','Day','date',campus.startDate),input('start','Starts','time','09:00'),input('end','Ends','time','10:00'),
     h('button',{type:'submit',class:'button primary'},edit?'Save changes':'Add to plan'),message);
   form.addEventListener('submit',e=>{

@@ -1,6 +1,9 @@
-import { element as h, icon } from './elements.js';
+import { occasionArt } from './occasion.js';
+import { element as h } from './elements.js';
 
 const kindColors = {
+  group: '#075353',
+  personal: '#771f49',
   school: '#2141f1',
   college: '#006964',
   university: '#4c328c',
@@ -71,6 +74,8 @@ export function applyIdentity(campus) {
     surfaces.every(surface => contrast(value, surface) >= 3));
 
   root.dataset.campusKind = kind;
+  root.dataset.occasion = campus.format || '';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',paper);
   const tokens = { ink, paper, pale, brand, muted, accent, mark, control, highlight };
   for (const [name, value] of Object.entries(tokens)) {
     root.style.setProperty('--identity-' + name, value);
@@ -83,7 +88,7 @@ function artSource(value, limit) {
 }
 
 export function logoMark(campus) {
-  const spark = icon('spark');
+  const spark = h('img',{src:'./assets/ribbon.svg',alt:'',width:44,height:44});
   const mark = h('span', { class: 'mark identity-mark', 'aria-hidden': 'true' }, spark);
   const source = artSource(campus.logo, 160000);
   if (source) {
@@ -109,6 +114,11 @@ export function coverArt(campus) {
 
   function defaultArt() {
     cover.classList.remove('has-cover');
+    if (campus.format || ['group','personal'].includes(campus.kind)) {
+      cover.classList.add('occasion-cover');
+      cover.replaceChildren(h('img',{src:occasionArt(campus.format||'community'),alt:'',width:'600',height:'520',fetchpriority:'high'}));
+      return;
+    }
     cover.replaceChildren(
       h('img', { src: './assets/campus.webp', alt: '', width: '1200', height: '800', fetchpriority: 'high' }),
       h('span', { class: 'sticker' }),

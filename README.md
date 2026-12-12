@@ -1,21 +1,34 @@
-# WeekZer0
+# RallyRibbon
 
-[Product tour](docs/TOUR.md) · [Set up your school](docs/PUBLISH.md) · [Event desk](docs/TICKETS.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+**Plan an event. Share the invitation. Run the door.**
 
-A school event guide for a browser, iPhone or Android phone. Choose **Schools** to switch between a York University example, a college, a high school and a second university. All events and meeting points in these examples are fictional. York University and Lassonde have not issued or endorsed these sample schedules.
+[Invitation studio](docs/Studio.html) · [Product tour](docs/TOUR.md) · [Event desk](docs/TICKETS.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-**Pilot branch.** The code includes the guide, phone apps, check-in desk and an optional ticket service. This version is awaiting automated and device testing. No live school issuer or Wallet account is connected.
+![Fictional Midnight Bloom prom invitation for Juniper High School](docs/Prom.svg)
 
-## Pick a starting point
+RallyRibbon is an open-source event guide for the web, iPhone and Android. The pilot opens on **Midnight Bloom**, a fictional prom. Start a graduation, wedding, party, meetup or community event in the invitation studio. Choose **Guides** for York University, a college, a high school and more. The York and Lassonde samples have no institutional affiliation or endorsement.
+
+**Pilot status** — The source is ready for review. The new web and phone flows, issuer, Wallet signing and crowd capacity await verification. No live issuer or Wallet account is connected.
+
+## Start with an invitation
+
+Download [Studio.html](docs/Studio.html) using GitHub’s **Download raw file** control and open the file in your browser. Everything in the portable designer stays on your device. Use public event details only. Choose a palette, change the hours and check the suggested running order. Save an invitation page, print it to PDF or download a guide file for the full app. A printed invitation carries no admission code.
+
+## In the app
 
 | I want to… | Start here |
 | --- | --- |
-| Organize orientation or an open house | **Schools → Set up your school → Start a blank edition**. Choose the school type, dates, theme, colours and approved images. Preview and save on this device. The website can export a school file. |
-| Plan my day | Bookmark activities in **Schedule** and enter personal classes in **My plan**. Check for conflicts or room changes. **Got it** dismisses that version of a change. |
-| Learn to make an app | **Guide → Create a project**. Enter a checklist and choose a palette. Save an HTML site and an Expo App.js starter on the web, or copy the source from a phone. Do not include private details. |
-| Generate tickets | **Tickets → Event desk** or open a scheduled event and choose **Create tickets for this event**. Set the time, location and capacity. Choose a device desk or connect a school issuer first. |
-| Receive a ticket | Open your invitation, or paste the pass under **My tickets**. Save it on a personal device. A connected issuer can offer Apple Wallet and Google Wallet. |
-| Check students in | Open the correct desk and scan a ticket, enter its number or use a keyboard scanner. A duplicate shows the time of the first admission. |
+| Plan prom | **Plan an event → Prom → Edit full guide**. Review the proposed schedule and pickup instructions, then **Preview edition → Save to this device**. Choose **Set up admission** on Home for one ticket covering the evening. |
+| Host a one-day gathering | **Plan an event**. Pick the closest starting point and change the event name, host, venue, date, time zone, message and colours. Use the full editor for artwork and individual activities. |
+| Organize orientation or a festival | **Guides → Open guide editor → Start a blank guide**. Use separate activities across one or more days. Upload approved art, add a checklist and export your guide. |
+| Open someone’s guide | **Guides → Open a guide file**. Choose the organizer’s reviewed JSON file. Each guide keeps its own schedule and bookmarks. |
+| Plan my day | Save activities in **Schedule**, add your own in **My plan** and look for conflicts or venue changes. |
+| Learn to make an app | **Guide → Create a project**. Save a checklist website and an Expo starter on the web or copy the code from a phone. |
+| Run the door | **Tickets → Event desk**. Issue a separate pass per guest. Scan the QR or enter its number. A duplicate should show the first admission time. |
+
+### Booking and privacy
+
+Anyone with a public registration link can request a ticket. For an invitation-only school dance, keep distribution with the organizer, issue each pass privately and check eligibility separately. The desk confirms possession of a ticket. A guest list, plus-one approval, payment processing and identity verification are outside this version. See [prom setup](docs/TOUR.md) and [ticketing limits](docs/TICKETS.md).
 
 ## Choose how many devices control the door
 
@@ -31,7 +44,7 @@ These limits refer to the event form and data model. They provide no estimate of
 
 For the local web guide, use Node.js 22 or newer. When ready, run `npm run build` and then `npm start` from this folder. The server listens at `http://127.0.0.1:4173`. Use a secure origin for camera access and offline web installation. The website embeds its QR libraries locally. No package installation is required for the static site.
 
-For a public edition, replace the sample with a reviewed school file and turn off the demo flag. A live build excludes the sample directory from the generated list. Serve only `dist/`. The source folder, credentials, database and issuer are private. The release workflows are manual. A separate branch is reserved for hosted tests. Publishing this pilot branch does not start them.
+For a public edition, replace the sample with a reviewed guide file and turn off the demo flag. A live build excludes the sample directory from the generated list. Serve only `dist/`. The source folder, credentials, database and issuer are private. The release workflows are manual. A separate branch is reserved for hosted tests. Publishing this pilot branch does not start them.
 
 For the phone apps, use the [native guide](docs/MOBILE.md). For shared registration add a dedicated Node.js 24+ issuer and configure [the server](issuer/SERVER.md) and [Wallet](issuer/WALLETS.md). The shared issuer has its own dependencies under `issuer/`. The two public URLs in `public/service.js` start empty. Keep all signing material and staff credentials off the site.
 
@@ -40,10 +53,14 @@ For the phone apps, use the [native guide](docs/MOBILE.md). For shared registrat
 - [Ticketing and check-in](docs/TICKETS.md)
 - [Hosting, load distribution and limits](ops/DEPLOYMENT.md)
 - [Product comparison and free tools](docs/COMPARISON.md)
-- [School edition instructions](docs/PUBLISH.md)
+- [Host a custom guide](docs/PUBLISH.md)
 - [Future accessibility checks](docs/ACCESSIBILITY-PLAN.md) and [future device handoff](docs/HANDOFF.md)
 - [MIT licence](LICENSE) and [third-party notices](public/vendor/NOTICE.txt)
 
 ## Remote testing
 
 [GitHub-hosted test plan and capacity criteria](docs/REMOTE-TESTS.md) covers the website, phone apps, signing and ticket service. Treat a specific successful run and its concurrency report as evidence. The source alone establishes no measured capacity.
+
+## Compatibility
+
+The repository name, pilot branch, app IDs, database and browser storage keys, `WZ1` QR format and `WZ_*` configuration keys stay compatible with the WeekZer0 pilot. The `school` field means the public host or group name. Keep existing guide IDs and event IDs when distributing revisions.

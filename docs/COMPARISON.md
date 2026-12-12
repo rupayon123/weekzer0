@@ -1,15 +1,15 @@
-# What WeekZer0 adds for schools
+# What RallyRibbon adds for schools
 
 Research reviewed December 12, 2026. These comparisons describe published features and the current local source. No comparative performance trials or usability studies have run.
 
-| Existing option | Useful precedent | WeekZer0 decision |
+| Existing option | Useful precedent | RallyRibbon decision |
 | --- | --- | --- |
 | [Luma check-in](https://help.luma.com/p/check-in), [Wallet](https://help.luma.com/p/mobile-wallet-passes) and [hardware readers](https://help.luma.com/p/hardware-scanners) | QR entry, Apple and Google passes, staff roles and express scanning are already established. | Link entry to the student's own school schedule. Warn about conflicts when opening the invitation, keep the QR on the phone and show room changes in the plan. |
 | [Eventbrite Organizer](https://www.eventbrite.com/features/check-in-app/) | Organizers can scan and manage attendee check-in from mobile devices. | Let clubs issue individual passes on a single device, while larger school events use a shared desk. The small-event route requires no attendee account. |
 | [pretixSCAN](https://docs.pretix.eu/guides/pretixscan/android/) | Offline order synchronization is an established feature for organizers who need disconnected scanners. | Keep offline admission to one authority. A shared desk requires an online confirmation, which avoids independent offline approvals of the same ticket. Consider pretix when multi-device offline sync is essential. |
-| [Hi.Events](https://github.com/HiEventsDev/Hi.Events) | A self-hosted event and ticketing platform with broader event management. | Keep WeekZer0 centered on class timetables, school setup, accessibility notes, personal choices and student project creation. |
+| [Hi.Events](https://github.com/HiEventsDev/Hi.Events) | A self-hosted event and ticketing platform with broader event management. | Keep RallyRibbon centered on class timetables, school setup, accessibility notes, personal choices and student project creation. |
 
-For a school deciding between these options, the clearest reason to choose WeekZer0 is that a student can keep a timetable, discover a conflict before registering, bring a ticket and find a changed room in one guide. For an event that requires a named guest list, paid checkout, mature support or proven throughput, assess an established service before committing.
+For a school deciding between these options, the clearest reason to choose RallyRibbon is that a student can keep a timetable, discover a conflict before registering, bring a ticket and find a changed room in one guide. For an event that requires a named guest list, paid checkout, mature support or proven throughput, assess an established service before committing.
 
 ## Free and open-source building blocks
 

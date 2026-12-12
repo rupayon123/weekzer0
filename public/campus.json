@@ -1,70 +1,88 @@
 {
-  "version": 1, "kind": "university", "id": "york-demo-2027",
-  "appName": "WeekZer0", "school": "York University", "edition": "Lassonde • Sample week",
-  "timeZone": "America/Toronto", "demo": true,
-  "startDate": "2027-09-07", "endDate": "2027-09-10",
-  "welcome": "Find your crew at York.",
-  "intro": "Try a first week at Lassonde. Save a tour, join a build session and plan your way home. These events and rooms are fictional.",
-  "themeIdea": "A campus poster in red and cream, with a pocket timetable for the first week.",
-  "accent": "#ce1837", "ink": "#211823", "paper": "#fff8f2",
-  "featuredEvent": "opening",
+  "version": 1,
+  "id": "prom-sample-2027",
+  "kind": "school",
+  "format": "prom",
+  "appName": "RallyRibbon",
+  "school": "Juniper High School",
+  "edition": "Prom",
+  "venue": "Orchid Hall",
+  "demo": true,
+  "timeZone": "America/Toronto",
+  "startDate": "2027-06-18",
+  "endDate": "2027-06-18",
+  "welcome": "Midnight Bloom",
+  "intro": "Meet by the photo arch, find your table and dance until the last song. One ticket covers the evening.",
+  "themeIdea": "After midnight",
+  "ink": "#201831",
+  "paper": "#faf7ff",
+  "accent": "#36245f",
+  "featuredEvent": "stop-1",
   "events": [
     {
-      "id": "opening", "title": "Lassonde welcome circle", "date": "2027-09-07", "start": "09:30", "end": "10:15",
-      "category": "Welcome", "campus": "Keele", "location": "Comet Commons",
-      "description": "Meet a few other first years over a quick sketch challenge. Come on your own or bring a friend.",
-      "accessibility": "A seated version of the challenge is available."
+      "id": "stop-1",
+      "title": "Doors & portraits",
+      "date": "2027-06-18",
+      "start": "18:00",
+      "end": "19:00",
+      "category": "Arrival",
+      "location": "Orchid Hall",
+      "description": "Have your ticket ready. Meet your friends by the photo arch."
     },
     {
-      "id": "tour", "title": "Walk your first day", "date": "2027-09-07", "start": "10:30", "end": "11:30",
-      "category": "Campus tours", "campus": "Keele", "location": "Atlas Hall lobby",
-      "previousLocation": "South lawn", "changeNote": "Rain plan in effect. The tour starts inside by the blue banner.",
-      "description": "Find a study spot, the project rooms and a quiet place for a break.",
-      "accessibility": "Choose the short indoor loop at the meeting point."
+      "id": "stop-2",
+      "title": "Dinner",
+      "date": "2027-06-18",
+      "start": "19:00",
+      "end": "20:15",
+      "category": "Food",
+      "location": "Orchid Hall",
+      "description": "Find your table and ask the catering team about ingredients before choosing a meal."
     },
     {
-      "id": "commute", "title": "First week for commuters", "date": "2027-09-07", "start": "11:00", "end": "11:45",
-      "category": "Social", "campus": "Keele", "location": "Comet Commons", "audience": "Commuters",
-      "description": "Build a day plan around your trip and compare ideas for time between classes."
+      "id": "stop-3",
+      "title": "Class photo",
+      "date": "2027-06-18",
+      "start": "20:15",
+      "end": "20:30",
+      "category": "Photos",
+      "location": "Orchid Hall",
+      "description": "Meet at the front of the dance floor. You can skip the photo."
     },
     {
-      "id": "lunch", "title": "Lunch with the design teams", "date": "2027-09-07", "start": "12:30", "end": "13:30",
-      "category": "Social", "campus": "Keele", "location": "Prototype Court",
-      "description": "Bring lunch and meet the teams that build things together after class."
+      "id": "stop-4",
+      "title": "Dance floor opens",
+      "date": "2027-06-18",
+      "start": "20:30",
+      "end": "22:45",
+      "category": "Music",
+      "location": "Orchid Hall",
+      "description": "Join the DJ or take a break in the lounge."
     },
     {
-      "id": "build", "title": "Build a bridge from paper", "date": "2027-09-08", "start": "10:00", "end": "11:30",
-      "category": "Workshop", "campus": "Keele", "location": "Studio 08",
-      "description": "See how far one sheet can stretch. Choose a fold, build a span and compare designs."
-    },
-    {
-      "id": "mentor", "title": "Ask an upper year", "date": "2027-09-08", "start": "13:00", "end": "14:00",
-      "category": "Academic", "campus": "Keele", "location": "Atlas Hall 12",
-      "description": "Bring questions about tutorials, finding a study group or choosing electives."
-    },
-    {
-      "id": "makers", "title": "Ship a tiny website", "date": "2027-09-09", "start": "11:00", "end": "12:30",
-      "category": "Workshop", "campus": "Keele", "location": "Studio 08",
-      "description": "Open Create in the guide. Turn a project into a checklist page and save your own copy."
-    },
-    {
-      "id": "clubs", "title": "Clubs on the court", "date": "2027-09-09", "start": "14:30", "end": "16:00",
-      "category": "Social", "campus": "Keele", "location": "Prototype Court",
-      "description": "Try a small design challenge or join a drop-in board game."
-    },
-    {
-      "id": "showcase", "title": "First-week showcase", "date": "2027-09-10", "start": "15:00", "end": "16:30",
-      "category": "Social", "campus": "Keele", "location": "Comet Commons",
-      "description": "See the paper bridges, student websites and sketches made during the week."
+      "id": "stop-5",
+      "title": "Last dance & pickup",
+      "date": "2027-06-18",
+      "start": "22:45",
+      "end": "23:00",
+      "category": "Departure",
+      "location": "Orchid Hall",
+      "description": "Collect your belongings and meet your ride at the main entrance."
     }
   ],
   "checklist": [
-    { "id": "plan", "label": "Save two events to My plan" },
-    { "id": "room", "label": "Check the meeting point for the tour" },
-    { "id": "home", "label": "Plan the trip home" }
+    {
+      "id": "task-1",
+      "label": "Save your ticket on your own phone"
+    },
+    {
+      "id": "task-2",
+      "label": "Check the dress code and guest rules"
+    },
+    {
+      "id": "task-3",
+      "label": "Confirm your ride and pickup spot"
+    }
   ],
-  "resources": [
-    { "label": "York University", "url": "https://www.yorku.ca/" },
-    { "label": "Lassonde School of Engineering", "url": "https://lassonde.yorku.ca/" }
-  ]
+  "resources": []
 }

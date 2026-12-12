@@ -4,7 +4,8 @@ import { ticketView } from './tickets.js';
 import { maker } from './maker.js';
 import { openLibrary } from './library.js';
 import { changes, changed, movement, planState, taskForm } from './plan.js';
-import { dateLabel, dateRange, filterEvents, findOverlap, orderedEvents, timeLabel, validateCampus } from './model.js';
+import { eventStudio } from './occasion.js';
+import { admissionFor, matchesAdmission, dateLabel, dateRange, filterEvents, findOverlap, orderedEvents, timeLabel, validateCampus } from './model.js';
 import { element as h, icon, link } from './elements.js';
 import { editor } from './editor.js';
 
@@ -20,7 +21,8 @@ let library;
 let desk;
 let seed;
 let makerView;
-const extras = { schools: 'Schools', setup: 'School setup', make: 'Create', desk: 'Event desk', join: 'Event invitation', stub: 'Ticket', pass: 'Ticket' };
+let studio;
+const extras = { schools: 'Event guides', create: 'Plan an event', setup: 'Guide setup', make: 'Create', desk: 'Event desk', join: 'Event invitation', stub: 'Ticket', pass: 'Ticket' };
 let campus;
 let preview = false;
 let opener;
@@ -36,6 +38,7 @@ const sectionHeading = (title, intro) => h('div', { class: 'page-heading' },
   h('h1', { tabindex: '-1' }, title), intro && h('p', {}, intro));
 function selectGuide(item) {
   preview = false;
+  studio = undefined;
   official = campus = item;
   state = readState();
   clearFilters();
@@ -54,12 +57,18 @@ function planEvents() {
   return orderedEvents([...campus.events.filter(item => state.saved.has(item.id)), ...state.own]);
 }
 function clash(event) {
+  if(matchesAdmission(campus,event)) return '';
   if(event.timeZone!==campus.timeZone) return 'This ticket is in '+event.timeZone+'. Your plan uses '+campus.timeZone+'.';
   const other=planEvents().find(item=>item.date===event.date && item.start<event.end && item.end>event.start &&
     item.id!=='personal:'+event.id && !(item.title===event.title && item.start===event.start && item.end===event.end && item.location===event.location));
   return other ? 'Overlaps with '+other.title+' at '+timeLabel(other.start)+'. You can still get the ticket.' : '';
 }
 function addTicket(event) {
+  if(matchesAdmission(campus,event)) {
+    for(const item of campus.events)state.saved.add(item.id);
+    persist();
+    return;
+  }
   if (event.timeZone !== campus.timeZone) throw Error('The event uses a different time zone. Keep it in My tickets.');
   const existing = campus.events.find(item => ['title','date','start','end','location'].every(key => event[key] === item[key]));
   if (existing) {state.saved.add(existing.id);persist();return;}
@@ -142,26 +151,29 @@ function renderChrome() {
       if (route === id || (id === 'tickets' && ['desk','join','pass','stub'].includes(route))) item.setAttribute('aria-current', 'page');
       return item;
     }));
-  const schools = link('#schools', icon('settings'), h('span', {}, 'Schools'));
+  const schools = link('#schools', icon('settings'), h('span', {}, 'Guides'));
   schools.className = 'setup-link';
-  if (route === 'schools' || route === 'setup') schools.setAttribute('aria-current','page');
+  if (route === 'schools' || route === 'setup' || route === 'create') schools.setAttribute('aria-current','page');
   header.replaceChildren(h('div', { class: 'shell topbar' }, brand, nav, schools));
   if (preview) {
     const status=h('span',{role:'status'});
-    header.append(h('div', {class:'preview-bar'}, 'Previewing '+campus.school,
+    header.append(h('div', {class:'preview-bar'}, 'Previewing '+(campus.format?campus.welcome:campus.school),
       action('Back to editor',()=>go('setup'),'text-button'),
       action('Save to this device',()=>{
         try {const item=library.add(campus); if(item) selectGuide(item);}
         catch(error){status.textContent=error.message;}
       },'button outline'),status));
   }
-  if (campus.demo) header.append(h('div',{class:'sample-note'},'Sample schedule · Fictional events',link('#schools','Switch schools')));
+  if (campus.demo && ['home','schedule','saved','guide'].includes(route)) {
+    header.append(h('div',{class:'sample-note'},'Fictional sample',link('#schools','Explore guides'),
+      link('#create','Plan your own event',icon('arrow'))));
+  }
   const offline=h('div',{class:'offline-note',role:'status',id:'connection-note'},'Offline · Check with your organizer for recent changes.');
   offline.hidden=navigator.onLine;
   header.append(offline);
   footer.replaceChildren(h('div', {class:'shell bottom'},
-    h('span', {}, campus.school + ' · WeekZer0'), link('#make','Create a project'), link('#desk','Event desk'),
-    link('#setup', 'School setup', icon('arrow-up'))));
+    h('span', {}, campus.school + ' · RallyRibbon'), link('#make','Create a project'), link('#desk','Event desk'),
+    link('#setup', 'Guide setup', icon('arrow-up'))));
 }
 
 function checklist() {
@@ -192,7 +204,7 @@ function checklist() {
 
 function eventArt(category) {
   const type = new Map([
-    ['Welcome', 'speaker'], ['Campus tours', 'route'], ['Social', 'headphones'], ['Academic', 'books'],
+    ['Music','headphones'], ['Arrival','flag'], ['Photos','spark'], ['Departure','route'], ['Welcome', 'speaker'], ['Campus tours', 'route'], ['Social', 'headphones'], ['Academic', 'books'],
   ]).get(category) ?? 'spark';
   return h('span', { class: 'event-art art-' + type, 'aria-hidden': 'true' }, icon(type));
 }
@@ -211,11 +223,20 @@ function row(event, showEndTime = false, overlap) {
     own ? action('Edit', e=>editPersonal(event,e.currentTarget),'text-button') : saveButton(event));
 }
 
+function admitButton(label) {
+  return action(label,()=>{
+    seed=admissionFor(campus);
+    if(dialog.open) dialog.close();
+    go('desk');
+  },'button outline');
+}
+
 function home() {
+  const entry=admissionFor(campus);
   const agenda = orderedEvents(campus.events);
-  const firstDay = agenda.filter(event => event.date === agenda[0]?.date).slice(0, 3);
-  const spotlight = agenda.find(event => event.id === campus.featuredEvent) ?? agenda[0];
-  const schedule = link('#schedule', 'Find an event', icon('arrow'));
+  const firstDay = agenda.filter(event => event.date === agenda[0]?.date).slice(0, entry ? agenda.length : 3);
+  const spotlight = entry ? null : agenda.find(event => event.id === campus.featuredEvent) ?? agenda[0];
+  const schedule = link('#schedule', entry ? 'See schedule' : 'Find an event', icon('arrow'));
   schedule.className = 'button primary';
   return [
     roomNotes(),
@@ -224,14 +245,21 @@ function home() {
         h('p', { class: 'eyebrow' }, icon('spark'), campus.edition),
         h('h1', { tabindex: '-1' }, campus.welcome),
         h('p', { class: 'hero-intro' }, campus.intro),
-        h('div', { class: 'hero-actions' }, schedule, link('#tickets','My tickets',icon('flag'))),
-        h('p', { class: 'week-dates' }, icon('calendar'), dateRange(campus.startDate, campus.endDate))),
+        h('div', { class: 'hero-actions' }, schedule, !preview && link('#tickets','My tickets',icon('flag'))),
+        h('p', { class: 'week-dates' }, icon('calendar'), dateRange(campus.startDate, campus.endDate)),
+        entry && h('p',{class:'rr-place'},icon('pin'),entry.location+' · '+timeLabel(entry.start)+' – '+timeLabel(entry.end))),
       coverArt(campus)),
-    h('div',{class:'quick-tools'},link('#desk',icon('flag'),'Create an event or check in'),
-      link('#setup',icon('settings'),'Set up your school'),link('#make',icon('spark'),'Create a project')),
+    entry && h('section',{class:'rr-entry'},h('div',{},
+      h('strong',{},campus.format==='prom'?'One ticket for the evening':'Admission'),
+      h('p',{},campus.demo?'Sample only. An invitation is separate from an entry pass.':
+        campus.entryLink?'Use the registration link to request your pass.':'Check with your host for entry arrangements.')),
+      !preview && campus.entryLink && registrationLink(campus.entryLink),
+      !preview && admitButton('Set up admission')),
+    !preview && h('div',{class:'quick-tools'},link('#create',icon('spark'),'Plan an event'),
+      link('#desk',icon('flag'),'Event desk'),link('#setup',icon('settings'),'Edit guide')),
     h('div', { class: 'home-lower' },
       h('section', { class: 'agenda', 'aria-labelledby': 'agenda-title' },
-        h('div', { class: 'section-head' }, h('h2', { id: 'agenda-title' }, 'Week highlights'), link('#schedule', 'Full schedule', icon('arrow'))),
+        h('div', { class: 'section-head' }, h('h2', { id: 'agenda-title' }, entry?'Event schedule':'Highlights'), link('#schedule', 'Full schedule', icon('arrow'))),
         spotlight && h('div', { class: 'featured' }, h('div', { class: 'featured-icon' }, icon('flag')),
           h('div', {}, h('p', { class: 'event-category' }, 'Featured event'),
             action(spotlight.title, e => openDetails(spotlight, e.currentTarget), 'event-title'),
@@ -239,7 +267,7 @@ function home() {
           saveButton(spotlight)),
         firstDay.length
           ? h('ul', { class: 'event-list' }, ...firstDay.filter(event => event.id !== spotlight?.id).map(event => row(event)))
-          : h('p', { class: 'empty' }, 'The schedule will appear here when your school adds events.')),
+          : h('p', { class: 'empty' }, 'The schedule will appear when your host adds events.')),
       checklist()),
   ];
 }
@@ -272,12 +300,13 @@ function itinerary() {
         ' · ', timeLabel(event.start)), h('strong', {}, event.title),
         overlap && h('span', { class: 'overlap' }, 'Overlaps with ' + overlap.title));
     })) : h('div', { class: 'empty-plan' }, ticket,
-      h('strong', {}, 'Make the week yours'),
+      h('strong', {}, 'Make your plan'),
       h('p', {}, 'Bookmark an event to add it to your plan on this device.')),
     events.length > 4 && link('#saved', 'See all ' + events.length + ' events'));
 }
 
 function schedule() {
+  const entry=admissionFor(campus);
   const list = h('div', { class: 'schedule-results' });
   const count = h('p', { class: 'quiet', role: 'status' });
   const controls = h('div', { class: 'filters' });
@@ -288,7 +317,7 @@ function schedule() {
     filters.query = search.value;
     update();
   });
-  const searchBox = h('div', { class: 'schedule-search', role: 'search', 'aria-label': 'Orientation schedule' },
+  const searchBox = h('div', { class: 'schedule-search', role: 'search', 'aria-label': 'Event schedule' },
     h('label', { for: 'schedule-search', class: 'sr-only' }, 'Search events'),
     h('div', { class: 'search-field' }, icon('search'), search));
   const dates = [...new Set(orderedEvents(campus.events).map(event => event.date))];
@@ -321,7 +350,7 @@ function schedule() {
       dateLabel(value, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })])));
   }
   controls.append(field('category', 'Categories', values('category')));
-  if (values('campus').length > 1) controls.append(field('campus', 'Campuses', values('campus')));
+  if (values('campus').length > 1) controls.append(field('campus', 'Sites', values('campus')));
   const groups = values('audience').filter(([value]) => value !== 'Everyone');
   if (groups.length) controls.append(field('audience', 'Groups', groups));
 
@@ -369,7 +398,8 @@ function schedule() {
     h('div', { class: 'banner-copy' },
       h('div', { class: 'eyebrow' }, icon('spark'), campus.edition),
       h('h1', { tabindex: '-1' }, 'What’s ', h('em', {}, 'on')),
-      h('p', {}, icon('calendar'), dateRange(campus.startDate, campus.endDate))),
+      h('p', {}, icon('calendar'), dateRange(campus.startDate, campus.endDate)),
+        entry && h('p',{class:'rr-place'},icon('pin'),entry.location+' · '+timeLabel(entry.start)+' – '+timeLabel(entry.end))),
     coverArt(campus));
   return [heading, roomNotes(), h('div', { class: 'planner' },
     h('div', { class: 'agenda' }, days.childElementCount ? days : null,
@@ -385,7 +415,7 @@ function editPersonal(item,trigger) {
     dialog.close();
     render(true);
   };
-  dialog.replaceChildren(h('div',{class:'detail-top'},h('h2',{id:'detail-title'},item?'Edit activity':'Add a class or activity'),
+  dialog.replaceChildren(h('div',{class:'detail-top'},h('h2',{id:'detail-title'},item?'Edit activity':'Add an activity'),
     action('Cancel',()=>dialog.close(),'text-button')),taskForm(campus,state,updated=>{
       personalChange(updated); finish(false);
     },item));
@@ -396,13 +426,13 @@ function editPersonal(item,trigger) {
 
 function saved() {
   const events = planEvents();
-  return [sectionHeading('My plan', 'Classes, tickets and saved events on this device · '+campus.timeZone),
-    h('div',{class:'school-tools'},action('Add a class or activity', e=>editPersonal(null,e.currentTarget),'button primary'),
+  return [sectionHeading('My plan', 'Activities, tickets and saved events on this device · '+campus.timeZone),
+    h('div',{class:'school-tools'},action('Add an activity', e=>editPersonal(null,e.currentTarget),'button primary'),
       link('#tickets','My tickets',icon('arrow'))),
     roomNotes(true),
     events.length ? h('div',{class:'personal-timeline'}, ...eventDays(events, true))
-      : h('div', { class: 'empty' }, icon('bookmark'), h('h2', {}, 'Your first day is open'),
-        h('p', {}, 'Add a class or bookmark an event to start planning.'), link('#schedule', 'Browse the schedule', icon('arrow')))];
+      : h('div', { class: 'empty' }, icon('bookmark'), h('h2', {}, 'Your plan is open'),
+        h('p', {}, 'Add your own activity or save one from the schedule.'), link('#schedule', 'Browse the schedule', icon('arrow')))];
 }
 
 function guide() {
@@ -412,8 +442,8 @@ function guide() {
     const prior = locations.get(key);
     if (!prior || (!prior.directions && event.directions)) locations.set(key, event);
   }
-  return [sectionHeading('School guide', 'Find where events take place and get ready for the week.'),
-    h('div',{class:'quick-tools'},link('#schools','Change school'),link('#make','Create a project'),link('#desk','Event desk'),link('#setup','School setup')),
+  return [sectionHeading('Event guide', 'Check locations and get ready before you go.'),
+    h('div',{class:'quick-tools'},link('#schools','Switch guides'),link('#make','Create a project'),link('#desk','Event desk'),link('#setup','Guide setup')),
     h('div', { class: 'guide-layout' },
       h('section', { class: 'map-panel' }, h('h2', {}, 'Event locations'),
         locations.size ? h('ul', { class: 'location-list' }, ...[...locations.values()].map(event =>
@@ -421,7 +451,7 @@ function guide() {
             event.directions && link(event.directions, 'Directions', icon('arrow-up'))))) : h('p', {}, 'Locations will appear when the schedule is published.')),
       checklist()),
     campus.resources.length > 0 && h('section', { class: 'map-panel resource-panel' },
-      h('h2', {}, 'Student resources'), h('ul', { class: 'location-list' },
+      h('h2', {}, 'Useful links'), h('ul', { class: 'location-list' },
         ...campus.resources.map(resource => h('li', {}, link(resource.url, resource.label, icon('arrow-up')))))),
     !native && h('section', { class: 'map-panel resource-panel' }, h('h2', {}, 'Install the guide'),
       h('p', {}, 'On iPhone, open Safari, tap Share, then Add to Home Screen. On Android, open the Chrome menu and choose Install app or Add to Home screen.'))];
@@ -431,7 +461,7 @@ function registrationLink(url) {
   const target=new URL(url);
   const here=new URL(guideURL || location.href);
   if(target.origin===here.origin && target.pathname===here.pathname && /^#join\/[a-f0-9]{32}$/.test(target.hash)) {
-    return action('Get a ticket',()=>{dialog.close();location.hash=target.hash;},'button primary');
+    return action('Get a ticket',()=>{if(dialog.open)dialog.close();location.hash=target.hash;},'button primary');
   }
   return link(url,'Register',icon('arrow-up'));
 }
@@ -456,9 +486,10 @@ function openDetails(event, control) {
   h('div', { class: 'detail-actions' }, saveButton(event, false),
     event.directions && link(event.directions, 'Get directions', icon('arrow-up')),
     event.registration && registrationLink(event.registration)),
-    !preview && action('Create tickets for this event',()=>{
+    !preview && !campus.format && action('Create tickets for this event',()=>{
       seed=event;dialog.close();go('desk');
-    },'text-button'));
+    },'text-button'),
+    campus.format && h('p',{class:'quiet'},'Part of '+campus.welcome+'. Check the event guide for admission details.'));
   dialog.querySelector('.close-button').setAttribute('aria-label', 'Close event details');
   dialog.showModal();
   dialog.querySelector('h2').focus();
@@ -500,7 +531,7 @@ function render(focusHeading = false) {
   desk?.dispose();
   desk = null;
   const route = active();
-  if (preview && ['schools','setup','tickets','join','desk','stub','pass','make'].includes(route)) {
+  if (preview && ['schools','setup','create','tickets','join','desk','stub','pass','make'].includes(route)) {
     preview = false;
     campus = official;
     state = readState();
@@ -508,7 +539,12 @@ function render(focusHeading = false) {
   }
   renderChrome();
   let content;
-  if (route === 'setup') {
+  if (route === 'create') {
+    studio ??= eventStudio({native,initial:campus.format,onEdit:data=>{
+      if(getEditor().startOccasion(data)) go('setup');
+    }});
+    content=[studio];
+  } else if (route === 'setup') {
     getEditor();
     content = [editorView];
   } else if (route==='schools') content=[library.page(selectGuide)];
@@ -520,7 +556,7 @@ function render(focusHeading = false) {
   } else content = ({ home, schedule, saved, guide })[route]?.() ?? home();
   main.className = 'shell ' + (route === 'home' ? 'home-page' : 'inner-page');
   main.replaceChildren(...content.filter(Boolean));
-  document.title = (route === 'home' ? campus.school : extras[route] ?? views[route][0]) + ' · ' + campus.appName;
+  document.title = (route === 'home' ? (campus.format?campus.welcome:campus.school) : extras[route] ?? views[route][0]) + ' · ' + campus.appName;
   if (focusHeading) {
     main.querySelector('h1')?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -530,7 +566,7 @@ function render(focusHeading = false) {
 async function start() {
   try {
     const response = await fetch('./campus.json', { cache: 'no-cache' });
-    if (!response.ok) throw new Error('School data could not be downloaded.');
+    if (!response.ok) throw new Error('Guide data could not be downloaded.');
     official = await response.json();
     const errors = validateCampus(official);
     if (errors.length) throw new Error(errors[0]);

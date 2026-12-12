@@ -1,6 +1,6 @@
 # Event passes for Apple Wallet and Google Wallet
 
-The separate WeekZer0 issuer signs optional event passes in Node.js 24 or newer. It uses the event’s school, title, venue and time. Both passes contain the same opaque ticket QR payload as the browser ticket, in the form `WZ1:<code>`. Passes contain no attendee names or student details. Anyone with the code can present it, so attendees should keep the ticket, pass and Google Save link private.
+The separate RallyRibbon issuer signs optional event passes in Node.js 24 or newer. It uses the event’s school, title, venue and time. Both passes contain the same opaque ticket QR payload as the browser ticket, in the form `WZ1:<code>`. Passes contain no attendee names or student details. Anyone with the code can present it, so attendees should keep the ticket, pass and Google Save link private.
 
 The core ticket and check-in flow can run independently of Wallet setup. Configure either provider on the issuer when your school has the required account. Store signing material outside the repository and outside the public site. Set these values in the issuer’s process environment through your host’s secret configuration.
 
@@ -22,14 +22,14 @@ Set `WZ_ORIGIN` to the exact public HTTPS origin that presents the ticket, such 
 | `WZ_APPLE_SIGNER_CERT_FILE` | Path to the Pass Type ID PEM certificate |
 | `WZ_APPLE_SIGNER_KEY_FILE` | Path to its PEM private key |
 | `WZ_APPLE_SIGNER_KEY_PASSPHRASE` | Optional passphrase for an encrypted PEM key |
-| `WZ_APPLE_ICON_FILE` | Optional path to an approved school PNG icon. The bundled WeekZer0 icon is the default. |
+| `WZ_APPLE_ICON_FILE` | Optional path to an approved school PNG icon. The bundled RallyRibbon icon is the default. |
 
 The issuer uses `passkit-generator` to return a signed `.pkpass` file. Serve it with the `application/vnd.apple.pkpass` media type. Apple account eligibility and certificate availability apply even when distributing through a website.
 
 ## Google Wallet
 
 1. Create a Google Wallet issuer in the school’s account. Add the signing service account to that issuer with permission to manage passes.
-2. Give the WeekZer0 issuer access to the service-account JSON containing the RSA signing key.
+2. Give the RallyRibbon issuer access to the service-account JSON containing the RSA signing key.
 3. Set the following issuer values.
 
 | Environment variable | Value |

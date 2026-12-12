@@ -1,18 +1,18 @@
-# Publish your school's guide
+# Publish your event guide
 
-You can share reviewed school files locally or host this edition on school infrastructure. The optional GitHub Pages route needs an account and a public schedule. Add only information you intend to share with anyone who visits the guide.
+You can share reviewed guide files locally or host the guide on your own infrastructure. For one-day events start with the [invitation studio](TOUR.md). The optional GitHub Pages route needs an account and a public schedule. Add only information you intend to share with anyone who visits the guide.
 
 ## 1. Prepare your edition
 
-1. Open **Schools → Set up your school** in this local edition. Choose **Start a blank edition**.
-2. Change the app name, school name, edition label, welcome text, dates, colour, and campus time zone. An edition ID such as `my-college-winter-2027` keeps student saves unique. Keep the same ID when updating that edition.
+1. Open **Guides → Open guide editor** in this local edition. Choose **Start a blank guide**.
+2. Change the app name, host name, guide label, welcome text, dates, colour, and campus time zone. An edition ID such as `my-college-winter-2027` keeps student saves unique. Keep the same ID when updating that edition.
 3. Replace the sample events, checklist, and links. Use one event record per session. Enter times in the campus time zone, use unique stable event IDs, and use the same event ID in **Featured event ID** if you want that event highlighted. Optional campus and group fields create filters when suitable. An event with a blank group or **Everyone** appears when a student filters to their group.
 4. Add directions, accessibility details, and registration URLs where relevant. Use HTTPS links. A hybrid or virtual session can use the venue field and a public joining or registration link.
-5. Turn off **Mark this edition as a fictional demo** when all sample content has been replaced. Use **Preview edition**, check the student views, then exit preview and **Download campus.json**. Keep a copy of the file for later updates.
+5. Turn off **Mark this guide as a fictional sample** when all sample content has been replaced. Use **Preview edition**, check the student views, then exit preview and **Download campus.json**. Keep a copy of the file for later updates.
 
 ## 2. Copy the project
 
-1. For an approved public release, use a school-controlled repository containing this reviewed version. The older upstream template does not contain this local work. Keep keys, databases, personal data and private school assets out of the repository.
+1. For an approved public release, use a school-controlled repository containing this reviewed version. Keep the original license and notices. Keep keys, databases, personal data and private school assets out of the repository.
 2. In the new repository, open **public → campus.json**, click the pencil icon, and replace the contents with the text from the downloaded file. Commit to the default branch. Alternatively, upload the downloaded file into the `public` folder with the exact name `campus.json`.
 3. Under **Settings → Pages**, choose **GitHub Actions** as the source. If the site has a custom domain, the repository owner can configure it separately.
 4. Open **Actions → Publish guide → Run workflow**, choose the default branch, and run it. Open the completed deployment link shown in the run or on the Pages settings screen. For a project site it usually looks like `https://YOUR-ACCOUNT.github.io/YOUR-REPOSITORY/`.
@@ -32,6 +32,6 @@ Replace `public/assets/campus.webp` with a campus photograph you may publish. Ke
 
 ## Download instead of copying on GitHub
 
-Unzip this local WeekZer0 source package and replace `public/campus.json`. Install [Node.js](https://nodejs.org/), run `npm run check` and `npm run build`, then upload the contents of `dist/` to any HTTPS static host. Preview locally with `npm start`. You can preserve the source in any Git host or in a school-managed fileshare.
+Unzip this local RallyRibbon source package and replace `public/campus.json`. Install [Node.js](https://nodejs.org/), run `npm run check` and `npm run build`, then upload the contents of `dist/` to any HTTPS static host. Preview locally with `npm start`. You can preserve the source in any Git host or in a school-managed fileshare.
 
 [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) · [Using a GitHub template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)

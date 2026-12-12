@@ -1,22 +1,25 @@
-# A first week with WeekZer0
+# A first event with RallyRibbon
 
-**Pilot goal** — A student can find a room change, build a conflict-aware plan and carry an entry ticket without sharing a name or email. A school can create its own edition and admit an attendee once, even if two desks scan the same ticket.
+![Sample prom invitation](Prom.svg)
 
-[Download the illustrated walkthrough](https://raw.githubusercontent.com/rupayon123/weekzer0/pilot/weekzer0-school-guide/docs/Tour.html) and open it in a browser. The walkthrough is static. Its screens illustrate the source and use fictional examples.
+## Start with prom
 
-## What to try when the pilot is ready
+1. In the [standalone studio](Studio.html), choose **Download raw file** on GitHub and open the HTML file. In the full app choose **Plan an event → Prom**.
+2. Replace the fictional details with the approved public event name, host, date, time zone, venue and hours. Events in the studio finish on the same calendar day. Confirm the exact pickup point with the host. The studio proposes times for arrival, dinner, the group photo, dancing and pickup.
+3. Choose a palette. The sample label starts on. Remove it only after replacing the examples. **Save invitation** creates a page with the invitation alone. **Print invitation** can make a PDF. No one is admitted by showing this invitation.
+4. **Save guide file** downloads `campus.json`. Import it via **Guides → Open a guide file**. In the full app, **Edit full guide** also lets you edit individual activities, add an approved cover, write the guest policy and update the checklist. Preview and save the guide on your device. Keep the file for later revisions.
+5. From the saved guide’s Home choose **Set up admission**. The event desk takes the event name, venue, first start time and last finish time from that guide. Confirm the capacity before creating a desk. A single QR covers the evening. No pass is issued just by editing a guide.
+6. For a private dance, issue individual tickets from a controlled device. Check the guest policy separately. Keep student names, ticket numbers, door credentials and private links out of any public file. For a public gathering, a connected organizer can add a registration link to the matching guide draft. That link can be forwarded.
+7. The original device can admit its own tickets offline. Multiple doors require a connected issuer. A duplicate should show the first admission time. A change to the saved schedule does not update previously issued passes. Tell guests directly.
 
-| Start here | Do this | Expected result |
-| --- | --- | --- |
-| Home | Look for the tour at York. Select **Got it**. | The move from South lawn to Atlas Hall lobby stays in event details after the notice closes. |
-| Schedule | Save the tour and First week for commuters. | **My plan** shows where the activities overlap. |
-| My plan | Add a class. Reopen the guide after the first online visit. | Personal items stay on that device. An offline copy shows the last downloaded schedule. |
-| Schools | Switch to Maple Heights High School, then back to York. | Each school has its own bookmarks and personal timetable. |
-| School setup | Choose a blank edition and enter a school, dates, colours, theme and logo. | Preview the edition, save it locally or export your school file in the browser. |
-| Tickets | Create a one-place device event and issue a ticket. | The original device accepts the first scan. A repeat should show the original admission time. |
-| Guide | Choose **Create a project** and enter a short checklist. | Download a small website and an Expo app starter on the web. |
+## Other ways to use it
 
-A device desk works on one device. Shared doors need a connected issuer. Apple and Google signing require school credentials. [See operational limits](TICKETS.md).
+- **Guides → York University → Open guide** opens the fictional orientation week. Compare the updated meeting point for the tour with its old venue. Save the tour and commuter meetup to see the 30-minute clash.
+- **Guides → Open guide editor → Start a blank guide** starts a festival, campus or school guide. Leave the occasion blank for separate event tickets and multi-day schedules.
+- **Plan an event** also offers graduation, party, wedding, meetup and community templates.
+- **Guide → Create a project** lets beginners make a checklist site and Expo starter.
+
+The [illustrated tour](Tour.html) is a separate offline overview. Download the raw file and open it locally. All examples are fictional.
 
 ## Release criteria
 

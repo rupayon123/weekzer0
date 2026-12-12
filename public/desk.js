@@ -43,7 +43,7 @@ export async function request(action, body = {}, token) {
     return result;
   } catch (err) {
     if (err.name === 'AbortError' || err instanceof TypeError || err instanceof SyntaxError)
-      throw Error('No reply from the school. Check the connection and confirm the last action before retrying.');
+      throw Error('No reply from the issuer. Check the connection and confirm the last action before retrying.');
     throw err;
   } finally { clearTimeout(timeout); }
 }
@@ -51,7 +51,7 @@ export async function request(action, body = {}, token) {
 export function eventFields(input, maxPlaces=2000) {
   const { id, school, title, date, start, end, timeZone, location, capacity } = input;
   for (const [text, size] of [[school,80],[title,100],[location,100],[timeZone,80]]) {
-    if (typeof text !== 'string' || !text.trim() || text.length > size) throw Error('Check the school, title, location and time zone.');
+    if (typeof text !== 'string' || !text.trim() || text.length > size) throw Error('Check the host, title, location and time zone.');
   }
   const time = /^([01]\d|2[0-3]):[0-5]\d$/;
   if (!/^\d{4}-\d\d-\d\d$/.test(date) || isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0,10) !== date ||
@@ -121,7 +121,7 @@ export const issueLocal = id => operation('events',id,(record,store) => {
 });
 export const localCheck = (id,code) => operation('events',id,(record,store) => {
   if (!record || !hex.test(code) || !Object.hasOwn(record.entries,code))
-    throw Error('Ticket doesn’t match this event. Check the school and date.');
+    throw Error('Ticket doesn’t match this event. Check the host and date.');
   const already = Boolean(record.entries[code]);
   if (!already) {
     record.entries[code] = new Date().toISOString();

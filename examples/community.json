@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "community-sample-2027",
+  "kind": "group",
+  "format": "community",
+  "appName": "RallyRibbon",
+  "school": "Neighbourhood Arts Club",
+  "edition": "Community",
+  "venue": "Elm Park Pavilion",
+  "demo": true,
+  "timeZone": "America/Toronto",
+  "startDate": "2027-08-07",
+  "endDate": "2027-08-07",
+  "welcome": "Makers in the Park",
+  "intro": "Visit the makers’ tables, learn something new and catch a set by a local band.",
+  "themeIdea": "Deep sea",
+  "ink": "#072f35",
+  "paper": "#f3fbf9",
+  "accent": "#075353",
+  "featuredEvent": "stop-1",
+  "events": [
+    {
+      "id": "stop-1",
+      "title": "Market opens",
+      "date": "2027-08-07",
+      "start": "11:00",
+      "end": "12:00",
+      "category": "Arrival",
+      "location": "Elm Park Pavilion",
+      "description": "Stop by the welcome table for a map."
+    },
+    {
+      "id": "stop-2",
+      "title": "Print workshop",
+      "date": "2027-08-07",
+      "start": "12:00",
+      "end": "13:30",
+      "category": "Workshop",
+      "location": "Elm Park Pavilion",
+      "description": "Make a print with a local artist."
+    },
+    {
+      "id": "stop-3",
+      "title": "Outdoor concert",
+      "date": "2027-08-07",
+      "start": "13:30",
+      "end": "14:30",
+      "category": "Music",
+      "location": "Elm Park Pavilion",
+      "description": "Find a spot for the afternoon set."
+    },
+    {
+      "id": "stop-4",
+      "title": "Community showcase",
+      "date": "2027-08-07",
+      "start": "14:30",
+      "end": "15:00",
+      "category": "Social",
+      "location": "Elm Park Pavilion",
+      "description": "See what everyone made and meet the organizers."
+    }
+  ],
+  "checklist": [
+    {
+      "id": "task-1",
+      "label": "Check the weather plan"
+    },
+    {
+      "id": "task-2",
+      "label": "Bring a water bottle"
+    },
+    {
+      "id": "task-3",
+      "label": "Check the route to the pavilion"
+    }
+  ],
+  "resources": []
+}

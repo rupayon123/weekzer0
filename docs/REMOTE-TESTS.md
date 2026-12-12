@@ -1,4 +1,4 @@
-# Remote checks for WeekZer0
+# Remote checks for RallyRibbon
 
 The local source includes [the Actions workflow](../.github/workflows/remote-tests.yml). Preparing this file does not start a run. GitHub requires the source and workflow on the remote repository. In a public repository a push to `ci/weekzer0-remote` triggers the full suite. The manual trigger becomes available when the workflow is on the default branch. The pilot branch and pull requests do not trigger the suite. These checks have read-only repository access. They never deploy, submit to app stores, use school signing keys or contact a live registration service.
 
@@ -8,7 +8,7 @@ The workflow uses standard Linux and macOS runners and skips private repositorie
 
 | Job | Required evidence |
 | --- | --- |
-| Website | Passing schedule and data tests. Chromium opens the built guide, changes school and restarts offline. A local HTTPS bridge exercises the issuer, printed and decoded QR values, capacity, different staff roles and duplicate entry. |
+| Website | Passing schedule and data tests. Chromium opens the prom sample, checks the admission hours and studio export, switches to the York guide and restarts offline. A local HTTPS bridge exercises the issuer, printed and decoded QR values, capacity, different staff roles and duplicate entry. |
 | Ticket integrity | Two SQLite issuer processes compete for the last place and scan the same ticket. Synthetic key pairs verify Google JWT and Apple CMS signatures. No provider account is contacted. |
 | Concurrency | Separate PostgreSQL contract tests, then two issuer processes and one fresh database. Check the job summary, every WZ_METRIC record and the final WZ_LEDGER line. |
 | Android | Debug build, unit and instrumented tests, app launch and visible navigation in the emulator. |

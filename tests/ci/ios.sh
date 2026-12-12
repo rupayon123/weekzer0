@@ -36,7 +36,7 @@ let image = URL(fileURLWithPath: CommandLine.arguments[1])
 try VNImageRequestHandler(url: image, options: [:]).perform([request])
 let words = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
     .joined(separator: " ").lowercased()
-let nav = ["schedule", "tickets", "my plan", "guide", "schools"]
+let nav = ["schedule", "tickets", "my plan", "guide", "guides"]
 if nav.filter({ words.contains($0) }).count < 2 { exit(1) }
 print("iPhone Simulator rendered guide navigation")
 SWIFT

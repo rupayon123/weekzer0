@@ -1,6 +1,6 @@
-# Contributing to WeekZer0
+# Contributing to RallyRibbon
 
-WeekZer0 helps students plan their day and schools run events. Contributions from first-time developers, students, organizers and accessibility reviewers are welcome. The project's original source is available under the [MIT license](LICENSE). The npm packages remain marked private to prevent accidental registry publication. You may fork, adapt and redistribute the source under its license.
+RallyRibbon helps people plan events and share a schedule, from a prom to a community festival. Contributions from first-time developers, students, organizers and accessibility reviewers are welcome. The project's original source is available under the [MIT license](LICENSE). The npm packages remain marked private to prevent accidental registry publication. You may fork, adapt and redistribute the source under its license.
 
 ## Start small
 
@@ -8,6 +8,10 @@ WeekZer0 helps students plan their day and schools run events. Contributions fro
 - Help someone using a keyboard, screen reader or smaller phone find a room change.
 - Improve the language on a ticket or explain a confusing step in the [tour](docs/TOUR.md).
 - For ticketing changes, use local sample data and document the effect on retries, capacity and duplicate scans.
+
+## Changing the invitation studio
+
+The app uses `public/occasion.js` and `public/occasion.css`. Keep the invitation separate from registration and individual admission codes. The portable [studio](docs/Studio.html) contains those sources, the public model, element helpers and embedded artwork. Keep both versions in sync. Use fictional hosts and locations for examples.
 
 ## Prepare a change
 

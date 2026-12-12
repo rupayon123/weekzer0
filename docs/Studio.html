@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RallyRibbon · Invitation studio</title>
+<style id="rr-style">/* RallyRibbon brand and invitation studio */
+:root[data-campus-kind] .identity-mark:not(.has-logo){background:transparent;transform:none}
+.identity-mark:not(.has-logo) img{height:100%;object-fit:contain}
+.wordmark{font-style:normal;letter-spacing:-.055em}
+.sample-note a{gap:6px}
+.poster-photo.occasion-cover::before{display:none}
+.poster-photo.occasion-cover img,.hero .poster-photo.occasion-cover img{clip-path:none;object-fit:contain;object-position:center center;filter:none}
+:root[data-occasion]:not([data-occasion=""]) :is(.hero,.schedule-banner){
+  background-image:radial-gradient(ellipse at 95% 0%,#ffa3e131,transparent 55%),linear-gradient(35deg,#03001c33,transparent 60%);
+}
+:root[data-occasion="prom"] .hero h1,:root[data-occasion="wedding"] .hero h1{
+  font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.06em;font-style:italic;
+}
+:root[data-occasion]:not([data-occasion=""]) .hero .primary{background:#fff;color:#29194a}
+:root[data-occasion]:not([data-occasion=""]) .hero .primary:hover{background:#ffe7ef}
+.rr-place{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-weight:550;font-size:.95rem}
+.rr-entry{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap;background:var(--white,#fff);
+  border-radius:16px;border:1px solid var(--line);margin-top:18px;padding:17px 22px}
+.rr-entry div{flex:1 1 16rem}
+.rr-entry p{margin:3px 0 0;font-size:.91rem;color:var(--muted)}
+.rr-entry a{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.rr-entry strong{font-size:1.12rem}
+.rr-studio{--rr-dark:#271943;--rr-dim:#5d526d;--rr-line:#ddd6e5;--rr-white:#fff;--rr-pink:#ffc5db;
+  font:400 1rem/1.5 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere;color:var(--rr-dark)}
+.rr-studio *{box-sizing:border-box}
+.rr-studio :is(h1,h2,p,ol){margin:0}
+.rr-studio :is(button,input,textarea){font:inherit;color:inherit}
+.rr-studio :is(button,input,textarea):focus-visible{outline:3px solid #334ce3;outline-offset:4px;box-shadow:0 0 0 3px #fff}
+.rr-studio .rr-cap{font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+.rr-heading{padding-top:6px}
+.rr-heading .rr-cap{color:#8b2754}
+.rr-heading h1{font:800 clamp(2rem,4.5vw,3.9rem)/1.06 system-ui,sans-serif;letter-spacing:-.065em;margin:6px 0 10px}
+.rr-heading p:last-child,.rr-help{color:var(--rr-dim)}
+.rr-formats,.rr-swatches,.rr-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.rr-formats{margin:21px 0 24px}
+.rr-studio .rr-button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;min-height:45px;padding:10px 18px;font-size:.91rem;font-weight:700;
+  border:1px solid #b6abc5;background:var(--rr-white);border-radius:99px;line-height:1.25}
+.rr-studio .rr-button:hover{border-color:var(--rr-dark);background:#faf3ff}
+.rr-studio .rr-button[aria-pressed=true],.rr-studio .rr-primary{background:var(--rr-dark);color:white;border-color:var(--rr-dark)}
+.rr-studio .rr-primary:hover{background:#59327a}
+.rr-studio .rr-formats .rr-button[aria-pressed=true]::before{content:'✦';font-size:1.08rem;color:var(--rr-pink)}
+.rr-columns{display:grid;align-items:start;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(22px,4vw,58px)}
+.rr-inputs,.rr-schedule{background:var(--rr-white);border-radius:20px;border:1px solid var(--rr-line);padding:clamp(18px,2.4vw,31px);min-width:0}
+.rr-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}
+.rr-fields label,.rr-check,.rr-label{display:block;font-size:.86rem;font-weight:700}
+.rr-wide{grid-column:1/-1}
+.rr-studio .rr-fields :is(input,textarea){display:block;background:#fdfbff;border:1px solid #9589aa;border-radius:9px;
+  width:100%;min-width:0;max-width:100%;padding:10px;margin-top:5px;min-height:46px;font-size:1rem;font-weight:450;line-height:1.35}
+.rr-fields textarea{resize:vertical}
+.rr-studio .rr-label{margin:18px 0 9px}
+.rr-swatches .rr-button{font-size:.81rem;padding:7px 12px}
+.rr-swatches span{display:block;width:23px;height:23px;border-radius:50%;border:1px solid #fff7}
+.rr-studio .rr-swatches [aria-pressed=true]{box-shadow:inset 0 0 0 2px #40285d;color:#271943;background:#f4eefa}
+.rr-check{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:44px}
+.rr-check input{width:20px;height:20px;margin:0;accent-color:var(--rr-dark)}
+.rr-help,.rr-hint{font-size:.83rem;line-height:1.55}
+.rr-studio .rr-hint:not(:empty){margin-top:9px;color:#75204c;font-weight:700}
+.rr-studio .rr-actions{margin:18px 0 12px}
+.rr-actions .rr-button{border-radius:11px;min-height:48px}
+.rr-preview{min-width:0}
+.rr-proof{background:var(--rr-paper);border-radius:22px;box-shadow:0 12px 32px #36175016;overflow:hidden}
+.rr-poster{text-align:center;background:radial-gradient(ellipse at 70% 8%,#fff1,transparent 70%),var(--rr-accent);
+  color:white;padding:24px 20px 28px;position:relative}
+.rr-poster::before{content:'';position:absolute;inset:9px;border:1px solid var(--rr-foil);opacity:.55;border-radius:15px 15px 3px 3px;pointer-events:none}
+.rr-proof-art{display:block;margin:0 auto 4px;width:100%;height:clamp(155px,18vw,240px);object-fit:contain}
+.rr-poster .rr-cap{color:var(--rr-foil)}
+.rr-poster h2{font:italic 400 clamp(2.5rem,5vw,4rem)/1 Georgia,'Times New Roman',serif;letter-spacing:-.064em;text-wrap:balance;
+  margin:6px auto 16px;color:var(--rr-ribbon);max-width:17ch}
+.rr-poster .rr-when{font-weight:700;margin-bottom:3px}
+.rr-stub{padding:21px 26px;text-align:center;color:var(--rr-ink);position:relative;border:1px solid #39214426;
+  border-top:2px dashed #5c456c50;border-radius:0 0 22px 22px;white-space:pre-line}
+.rr-stub::before,.rr-stub::after{content:'';width:26px;height:26px;border-radius:50%;position:absolute;top:-14px;background:var(--paper,#faf7ff)}
+.rr-stub::before{left:-13px}.rr-stub::after{right:-13px}
+.rr-stub small{display:block;margin-top:12px;font:700 .7rem/1.7 ui-monospace,monospace;letter-spacing:.045em}
+.rr-schedule{margin-top:20px;padding-block:18px 9px}
+.rr-schedule h2{font:750 1.22rem/1.2 system-ui,sans-serif;letter-spacing:-.04em;margin-bottom:12px}
+.rr-run{padding:0;list-style:none}
+.rr-run li{display:grid;grid-template-columns:6rem minmax(0,1fr);row-gap:8px;padding:10px 0;border-top:1px solid #e4dcea;font-weight:650}
+.rr-run time{font-size:.9rem;font-weight:550;color:var(--rr-dim);font-variant-numeric:tabular-nums}
+@media(max-width:800px){
+  .rr-columns{grid-template-columns:1fr}
+  .rr-studio .rr-formats{gap:7px}
+  .rr-formats .rr-button{padding:9px 12px}
+  .rr-proof-art{height:146px}
+  .rr-preview{display:contents}
+  .rr-proof{grid-row:1}
+  .rr-inputs{grid-row:2}
+  .rr-schedule{margin-top:0;grid-row:3}
+  .rr-poster{padding:19px 17px 24px}
+  .rr-stub{padding:16px 19px}
+}
+@media(max-width:670px){
+  .hero .poster-photo.occasion-cover{height:clamp(145px,49vw,230px)}
+  .rr-entry{padding:16px}
+  .setup-link{white-space:nowrap}
+}
+@media(max-width:470px){
+  .rr-fields{grid-template-columns:minmax(0,1fr)}
+  .rr-studio .rr-actions .rr-button{flex:1 1 100%}
+  .rr-formats .rr-button{font-size:.85rem}
+  .rr-poster h2{font-size:2.55rem}
+}
+@media print{
+  body:has(.rr-studio){background:white;padding:0}
+  body:has(.rr-studio) :is(header,footer,.skip,#fresh-version,.rr-heading,.rr-formats,.rr-inputs,.rr-schedule,.rr-credit){display:none!important}
+  body:has(.rr-studio) :is(main,.rr-columns,.rr-preview){display:block;margin:0 auto;width:100%;padding:0}
+  .rr-proof{max-width:122mm;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid;box-shadow:none}
+  .rr-proof-art{height:48mm}
+  .rr-poster h2{font-size:34pt}
+}
+</style>
+<style>
+body{background:#faf7ff;color:#271943;margin:0;font:1rem/1.5 system-ui,sans-serif}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,header div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #dcd0e6;margin-bottom:26px}
+header div{font-size:1.46rem;font-weight:850;letter-spacing:-.055em}
+header svg{width:42px;height:42px}
+header p{font-size:.8rem;font-weight:670;margin:0}
+header p:before{content:"";display:inline-block;border:2px solid #136558;width:7px;height:7px;border-radius:50%;margin-right:7px}
+footer{font-size:.86rem;color:#5e526f;margin-top:32px;padding:18px 0 38px;border-top:1px solid #dcd0e6}
+</style>
+</head>
+<body>
+<header><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="17" fill="#281748"/><path fill="#fc72a8" d="M13 48 23 14h12L25 48l-7-4-5 4Z"/><path d="M23 14h15c18 0 15 24-2 24h-7l3-10h6c5 0 6-5 1-5H20Z" fill="#ffe9b6"/><path d="m29 38 3-10 20 22H39Z" fill="#ff9ac2"/><path d="M48 6q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7Z" fill="white"/></svg>RallyRibbon</div><p>Offline studio · No account</p></header>
+<main><noscript>Open this file in a browser with JavaScript enabled to customize your invitation. All changes stay on this device.</noscript></main>
+<footer>RallyRibbon · Open source under MIT. The starting details are fictional. This file creates invitations and guide files. Ticket issuing and check-in are separate tools in the full app.</footer>
+<script>
+'use strict';
+function element(tag, properties = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(properties)) {
+    if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  node.append(...children.flat(Infinity).filter(value => value !== null && value !== undefined && value !== false));
+  return node;
+}
+
+function link(url, ...caption) {
+  const props = { href: url };
+  if (/^https:\/\//i.test(url)) {
+    props.target = '_blank';
+    props.rel = 'noopener noreferrer';
+  }
+  return element('a', props, ...caption);
+}
+
+const paths = {
+  speaker: 'M3 9h5l11-5v15L8 14H3ZM8 9v5m-3 0 2 6h4l-2-5m13-5v3',
+  route: 'M5 5h3a3 3 0 0 1 0 6H6a4 4 0 0 0 0 8h9m6-11c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 8 0M17 8h.01M2 5h.1M18 19h3',
+  headphones: 'M3 13v-2a9 9 0 0 1 18 0v2M3 13l4-1 2 8-4 1-2-8m18 0-4-1-2 8 4 1 2-8',
+  books: 'M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2ZM12 6v15M6 8l3 1m-3 3 3 1m6-4 3-1',
+  spark: 'M12 2v20M2 12h20M5 5l14 14m0-14L5 19',
+  home: 'm3 10 9-7 9 7v10H3z M9 20v-6h6v6',
+  calendar: 'M7 3v4m10-4v4M4 9h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
+  bookmark: 'M6 4h12v17l-6-4-6 4z',
+  search: 'M16 16l4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
+  bookmarked: 'M6 4h12v17l-6-4-6 4z',
+  map: 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15',
+  settings: 'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4',
+  arrow: 'M4 12h15m-6-6 6 6-6 6',
+  'arrow-up': 'M6 18 18 6M8 6h10v10',
+  pin: 'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM14 10a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z',
+  clipboard: 'M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3m-6-2h6v4H9zm-1 11 3 3 5-6',
+  flag: 'M5 22V3m0 2c4-5 10 4 15 0v10c-5 4-11-5-15 0',
+  close: 'm6 6 12 12M6 18 18 6',
+};
+
+function icon(name) {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(namespace, 'svg');
+  const path = document.createElementNS(namespace, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.setAttribute('fill', name === 'bookmarked' ? 'currentColor' : 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.75');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  path.setAttribute('d', paths[name]);
+  svg.append(path);
+  return svg;
+}
+
+const h=element;
+const text = (value, limit = 160) =>
+  typeof value === 'string' && value.trim() === value && value.length > 0 && value.length <= limit;
+const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 64;
+const date = value => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value);
+  return !Number.isNaN(+parsed) && parsed.toISOString().slice(0, 10) === value;
+};
+const time = value => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+const https = value => {
+  if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return !!url.hostname && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+};
+const record = value => value && typeof value === 'object' && !Array.isArray(value);
+const hexColour = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+const rasterDataUrl = (value, limit) => {
+  if (!text(value, limit)) return false;
+  const match = /^data:image\/(?:png|jpeg|webp);base64,([A-Za-z0-9+/]+)(={0,2})$/i.exec(value);
+  if (!match) return false;
+  const [, payload, padding] = match;
+  return padding ? payload.length % 4 === 4 - padding.length : payload.length % 4 !== 1;
+};
+
+function validateCampus(campus) {
+  if (!record(campus)) return ['Guide data must be a JSON object.'];
+  const errors = [];
+  const check = (condition, message) => { if (!condition) errors.push(message); };
+  check(campus.version === 1, 'Use guide file version 1.');
+  check(slug(campus.id), 'Edition ID must use lowercase letters, numbers and hyphens.');
+  for (const [key, label, limit] of [
+    ['appName', 'App name', 36], ['school', 'Host name', 80], ['edition', 'Edition label', 70], ['welcome', 'Welcome headline', 90], ['intro', 'Introduction', 250],
+  ]) check(text(campus[key], limit), label + ' is required (up to ' + limit + ' characters).');
+  check(typeof campus.demo === 'boolean', 'Choose whether this is a demo edition.');
+  check(hexColour(campus.accent), 'Use a six-digit hex accent colour.');
+  check(campus.kind === undefined || ['school', 'college', 'university', 'group', 'personal'].includes(campus.kind),
+    'Choose a host type from the list.');
+  check(campus.format === undefined || ['prom','graduation','community','party','wedding','meetup'].includes(campus.format),
+    'Choose an occasion from the list.');
+  check(campus.venue === undefined || text(campus.venue,100), 'Use a venue of up to 100 characters.');
+  check(campus.entryLink === undefined || (https(campus.entryLink) && Boolean(campus.format)), 'Use a valid HTTPS registration link for a single occasion.');
+  if (campus.format) {
+    check(campus.startDate === campus.endDate && Boolean(campus.events?.length) && text(campus.venue,100),
+      'An occasion needs a venue, a single date and at least one activity. Clear the occasion type for a multi-day guide.');
+  }
+  check(campus.themeIdea === undefined || text(campus.themeIdea, 240),
+    'Use 1–240 characters for the theme idea.');
+  for (const key of ['ink', 'paper']) {
+    check(campus[key] === undefined || hexColour(campus[key]), 'Use a six-digit hex colour for ' + key + '.');
+  }
+  for (const [key, limit] of [['logo', 160_000], ['cover', 640_000]]) {
+    check(campus[key] === undefined || rasterDataUrl(campus[key], limit),
+      'Use an inline PNG, JPEG or WebP for ' + key + ' (up to ' + limit + ' characters).');
+  }
+  try {
+    if (!text(campus.timeZone)) throw new Error();
+    new Intl.DateTimeFormat('en', { timeZone: campus.timeZone });
+  } catch {
+    errors.push('Enter a valid time zone such as America/Toronto.');
+  }
+  check(date(campus.startDate) && date(campus.endDate) && campus.startDate <= campus.endDate,
+    'Enter a valid first and last date in order.');
+
+  const eventIds = new Set();
+  check(Array.isArray(campus.events) && campus.events.length <= 500, 'Use an events list with at most 500 entries.');
+  if (Array.isArray(campus.events)) campus.events.forEach((event, index) => {
+    const label = 'Event ' + (index + 1);
+    if (!record(event)) { errors.push(label + ' must be an object.'); return; }
+    const checkEvent = (condition, message) => check(condition, label + ': ' + message);
+    checkEvent(slug(event.id) && !eventIds.has(event.id), 'Use a unique lowercase event ID.');
+    eventIds.add(event.id);
+    for (const [key, limit] of [['title', 100], ['category', 45], ['location', 100], ['description', 1200]]) {
+      checkEvent(text(event[key], limit), key + ' is required (up to ' + limit + ' characters).');
+    }
+    checkEvent(date(event.date) && event.date >= campus.startDate && event.date <= campus.endDate,
+      'The date must fall within the guide dates.');
+    checkEvent(time(event.start) && time(event.end) && event.end > event.start, 'Use an end time after the start time.');
+    for (const [key, limit] of [
+      ['campus', 70], ['audience', 70], ['accessibility', 350], ['previousLocation', 100], ['changeNote', 240],
+    ]) {
+      checkEvent(event[key] === undefined || text(event[key], limit), key + ' must be 1–' + limit + ' characters.');
+    }
+    for (const key of ['directions', 'registration']) {
+      checkEvent(event[key] === undefined || https(event[key]), key + ' must use a valid HTTPS link.');
+    }
+  });
+  check(campus.featuredEvent === undefined || eventIds.has(campus.featuredEvent), 'The featured event must be in the schedule.');
+
+  for (const key of ['checklist', 'resources']) {
+    const ids = new Set();
+    const entries = campus[key];
+    check(Array.isArray(entries) && entries.length <= 30, 'Use a ' + key + ' list with at most 30 entries.');
+    if (!Array.isArray(entries)) continue;
+    entries.forEach((item, index) => {
+      const label = key + ' entry ' + (index + 1);
+      if (!record(item)) { errors.push(label + ' must be an object.'); return; }
+      check(text(item.label, 120), label + ' needs a label.');
+      if (key === 'checklist') {
+        check(slug(item.id) && !ids.has(item.id), label + ' needs a unique lowercase ID.');
+        ids.add(item.id);
+      } else {
+        check(https(item.url), label + ' needs a valid HTTPS link.');
+      }
+    });
+  }
+  return errors;
+}
+
+// The door opens at the first activity and closes after the last. Keep admission
+// out of the activity list so guests never see a conflict with their own pass.
+function admissionFor(guide) {
+  if (!guide.format || !guide.venue || !guide.events.length || guide.startDate !== guide.endDate) return null;
+  return {
+    school: guide.school, title: guide.welcome, location: guide.venue, date: guide.startDate,
+    timeZone: guide.timeZone, start: guide.events.map(item=>item.start).sort()[0],
+    end: guide.events.map(item=>item.end).sort().at(-1),
+  };
+}
+
+function matchesAdmission(guide, ticket) {
+  const admission=admissionFor(guide);
+  return Boolean(admission && Object.keys(admission).every(key=>admission[key]===ticket[key]));
+}
+
+function eventRevision(event) {
+  return JSON.stringify([
+    event.date, event.start, event.end, event.location, event.directions,
+    event.previousLocation, event.changeNote, event.campus,
+  ]);
+}
+
+function orderedEvents(events) {
+  return [...events].sort((a, b) =>
+    a.date.localeCompare(b.date) || a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+}
+
+function filterEvents(events, filters, savedIds = new Set()) {
+  const plan = filters.available ? events.filter(event => savedIds.has(event.id)) : [];
+  const terms = searchText(filters.query ?? '').split(/\s+/).filter(Boolean);
+  return orderedEvents(events).filter(event =>
+    (!filters.date || event.date === filters.date) &&
+    (!filters.category || event.category === filters.category) &&
+    (!filters.campus || event.campus === filters.campus) &&
+    (!filters.audience || event.audience === filters.audience || !event.audience || event.audience === 'Everyone') &&
+    (!terms.length || matchesSearch(event, terms)) &&
+    (!plan.length || savedIds.has(event.id) || !findOverlap(event, plan)));
+}
+
+function searchText(value) {
+  return value.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase();
+}
+
+function matchesSearch(event, terms) {
+  const searchable = searchText([event.title, event.category, event.location, event.campus, event.audience].join(' '));
+  return terms.every(term => searchable.includes(term));
+}
+
+const dateLabel = (value, options) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', ...options }).format(new Date(value + 'T12:00:00Z'));
+
+const timeLabel = value =>
+  new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', hour: 'numeric', minute: '2-digit' })
+    .format(new Date('2000-01-01T' + value + ':00Z'));
+
+const dateRange = (start, end) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })
+    .formatRange(new Date(start + 'T12:00:00Z'), new Date(end + 'T12:00:00Z'));
+
+// Validated editions use zero-padded local times and same-day events.
+function findOverlap(event, candidates) {
+  return candidates.find(other => other.id !== event.id && other.date === event.date &&
+    other.start < event.end && event.start < other.end);
+}
+
+// Export only fields used by the public guide. Extra properties from an imported
+// source must never travel into a public build, device library or cached bundle.
+function publicEdition(source) {
+  const keep=(record,keys)=>Object.fromEntries(keys.filter(key=>Object.hasOwn(record,key)).map(key=>[key,record[key]]));
+  return {
+    ...keep(source,['version','id','kind','appName','school','edition','demo','timeZone','startDate','endDate',
+      'welcome','intro','accent','ink','paper','themeIdea','logo','cover','featuredEvent','format','venue','entryLink']),
+    events:source.events.map(event=>keep(event,['id','title','date','start','end','category','campus','audience',
+      'location','description','accessibility','directions','registration','previousLocation','changeNote'])),
+    checklist:source.checklist.map(task=>keep(task,['id','label'])),
+    resources:source.resources.map(resource=>keep(resource,['label','url'])),
+  };
+}
+
+const occasions = [
+  {
+    "format": "prom",
+    "kind": "school",
+    "label": "Prom",
+    "title": "Midnight Bloom",
+    "host": "Juniper High School",
+    "venue": "Orchid Hall",
+    "date": "2027-06-18",
+    "start": "18:00",
+    "end": "23:00",
+    "intro": "Meet by the photo arch, find your table and dance until the last song. One ticket covers the evening.",
+    "theme": 0,
+    "items": [
+      [
+        "Doors & portraits",
+        "Arrival",
+        "Have your ticket ready. Meet your friends by the photo arch.",
+        0
+      ],
+      [
+        "Dinner",
+        "Food",
+        "Find your table and ask the catering team about ingredients before choosing a meal.",
+        60
+      ],
+      [
+        "Class photo",
+        "Photos",
+        "Meet at the front of the dance floor. You can skip the photo.",
+        135
+      ],
+      [
+        "Dance floor opens",
+        "Music",
+        "Join the DJ or take a break in the lounge.",
+        150
+      ],
+      [
+        "Last dance & pickup",
+        "Departure",
+        "Collect your belongings and meet your ride at the main entrance.",
+        285
+      ]
+    ],
+    "tasks": [
+      "Save your ticket on your own phone",
+      "Check the dress code and guest rules",
+      "Confirm your ride and pickup spot"
+    ]
+  },
+  {
+    "format": "graduation",
+    "kind": "school",
+    "label": "Graduation",
+    "title": "Caps in the Air",
+    "host": "Juniper High School",
+    "venue": "Civic Auditorium",
+    "date": "2027-06-25",
+    "start": "14:00",
+    "end": "16:30",
+    "intro": "Find your seat, celebrate the graduating class and stay for photos after the ceremony.",
+    "theme": 3,
+    "items": [
+      [
+        "Doors open",
+        "Arrival",
+        "Check your ticket and find your seat.",
+        0
+      ],
+      [
+        "Procession",
+        "Ceremony",
+        "Please keep the aisles open.",
+        30
+      ],
+      [
+        "Presentation of diplomas",
+        "Ceremony",
+        "Celebrate the graduating class.",
+        45
+      ],
+      [
+        "Family photos",
+        "Photos",
+        "Meet by the front steps for photos.",
+        120
+      ]
+    ],
+    "tasks": [
+      "Keep your guest ticket handy",
+      "Check accessible seating options",
+      "Pick a meeting point for after the ceremony"
+    ]
+  },
+  {
+    "format": "party",
+    "kind": "personal",
+    "label": "Party",
+    "title": "Disco Picnic",
+    "host": "The Friday Club",
+    "venue": "Meadow Pavilion",
+    "date": "2027-07-10",
+    "start": "16:00",
+    "end": "20:00",
+    "intro": "A picnic with a little disco. Bring a blanket and a song for the playlist.",
+    "theme": 1,
+    "items": [
+      [
+        "Welcome picnic",
+        "Arrival",
+        "Pick a picnic spot and say hello.",
+        0
+      ],
+      [
+        "Games on the lawn",
+        "Games",
+        "Join a team or cheer from the sidelines.",
+        45
+      ],
+      [
+        "Cake & music",
+        "Social",
+        "Meet by the picnic tables.",
+        120
+      ],
+      [
+        "Sunset dance",
+        "Music",
+        "Pick a last song for the playlist.",
+        165
+      ]
+    ],
+    "tasks": [
+      "Check the weather",
+      "Bring a picnic blanket",
+      "Plan the trip home"
+    ]
+  },
+  {
+    "format": "community",
+    "kind": "group",
+    "label": "Community",
+    "title": "Makers in the Park",
+    "host": "Neighbourhood Arts Club",
+    "venue": "Elm Park Pavilion",
+    "date": "2027-08-07",
+    "start": "11:00",
+    "end": "15:00",
+    "intro": "Visit the makers’ tables, learn something new and catch a set by a local band.",
+    "theme": 2,
+    "items": [
+      [
+        "Market opens",
+        "Arrival",
+        "Stop by the welcome table for a map.",
+        0
+      ],
+      [
+        "Print workshop",
+        "Workshop",
+        "Make a print with a local artist.",
+        60
+      ],
+      [
+        "Outdoor concert",
+        "Music",
+        "Find a spot for the afternoon set.",
+        150
+      ],
+      [
+        "Community showcase",
+        "Social",
+        "See what everyone made and meet the organizers.",
+        210
+      ]
+    ],
+    "tasks": [
+      "Check the weather plan",
+      "Bring a water bottle",
+      "Check the route to the pavilion"
+    ]
+  },
+  {
+    "format": "wedding",
+    "kind": "personal",
+    "label": "Wedding",
+    "title": "Our Garden Wedding",
+    "host": "The wedding party",
+    "venue": "Willow House",
+    "date": "2027-08-14",
+    "start": "15:00",
+    "end": "22:00",
+    "intro": "Join us for a garden ceremony, followed by dinner and dancing.",
+    "theme": 1,
+    "items": [
+      [
+        "Guests arrive",
+        "Arrival",
+        "Find a seat for the ceremony.",
+        0
+      ],
+      [
+        "Garden ceremony",
+        "Ceremony",
+        "Please put phones away for the ceremony.",
+        30
+      ],
+      [
+        "Portraits & refreshments",
+        "Photos",
+        "Meet by the garden doors.",
+        75
+      ],
+      [
+        "Dinner & toasts",
+        "Dinner",
+        "Join us at the reception tables.",
+        150
+      ],
+      [
+        "Dancing",
+        "Music",
+        "Celebrate on the dance floor.",
+        270
+      ]
+    ],
+    "tasks": [
+      "Confirm your RSVP with the hosts",
+      "Check the dress code",
+      "Arrange your trip home"
+    ]
+  },
+  {
+    "format": "meetup",
+    "kind": "group",
+    "label": "Meetup",
+    "title": "Show & Tell",
+    "host": "Open Studio Club",
+    "venue": "Studio Nine",
+    "date": "2027-04-15",
+    "start": "18:00",
+    "end": "20:00",
+    "intro": "Bring a work in progress, see a few demos and meet your next collaborator.",
+    "theme": 3,
+    "items": [
+      [
+        "Say hello",
+        "Arrival",
+        "Meet the hosts at the entrance.",
+        0
+      ],
+      [
+        "Lightning demos",
+        "Talks",
+        "Hear a few short project updates.",
+        20
+      ],
+      [
+        "Open tables",
+        "Social",
+        "Meet other makers and swap ideas.",
+        80
+      ]
+    ],
+    "tasks": [
+      "Check the location",
+      "Prepare a demo if presenting",
+      "Save your ticket if required"
+    ]
+  }
+];
+const colours = [
+  {
+    "title": "After midnight",
+    "accent": "#36245f",
+    "ink": "#201831",
+    "paper": "#faf7ff",
+    "ribbon": "#ffacd6",
+    "foil": "#ffd89c"
+  },
+  {
+    "title": "Rose velvet",
+    "accent": "#771f49",
+    "ink": "#351525",
+    "paper": "#fff6f6",
+    "ribbon": "#ffbea5",
+    "foil": "#ffdc99"
+  },
+  {
+    "title": "Deep sea",
+    "accent": "#075353",
+    "ink": "#072f35",
+    "paper": "#f3fbf9",
+    "ribbon": "#89edcf",
+    "foil": "#ffe0a2"
+  },
+  {
+    "title": "Blue hour",
+    "accent": "#233d93",
+    "ink": "#151f3f",
+    "paper": "#f5f7ff",
+    "ribbon": "#a5dcff",
+    "foil": "#ffe680"
+  }
+];
+
+// Original vector artwork. Only built-in templates can choose these assets.
+const illustrations = {
+  "graduation": "<path d=\"M81 426C120 392 178 382 183 441s-61 24-42-35S256 337 276 356\" fill=\"none\" stroke=\"#ff81b9\" stroke-width=\"22\"/>\n<g transform=\"translate(293 227) rotate(-12)\">\n<path d=\"M-128 4v108Q0 180 128 112V4Z\" fill=\"#92bcff\"/><path d=\"M-128 4v108Q-75 82 45 94L128 4Z\" fill=\"#627dd7\"/>\n<path d=\"m-230 0 230-121L231 0 0 104Z\" fill=\"#b2deff\"/><path d=\"M-230-9 0-135 231-9 0 87Z\" fill=\"#efd8ff\"/>\n<path d=\"M0-19 161 45V179\" fill=\"none\" stroke=\"#e9934a\" stroke-width=\"11\"/><circle cy=\"-19\" r=\"18\" fill=\"#ffc772\"/>\n<path d=\"M139 255Q134 165 161 160t24 95Z\" fill=\"#ffe391\"/><path d=\"M143 190H181\" stroke=\"#fd9d6f\" stroke-width=\"11\"/>\n</g><g transform=\"translate(100 380) rotate(-24)\"><rect width=\"235\" height=\"61\" rx=\"18\" fill=\"#fff3ce\"/><ellipse rx=\"16\" ry=\"30\" cx=\"230\" cy=\"31\" fill=\"#d59254\"/><path d=\"M99 0V62H134V0Z\" fill=\"#fb609b\"/><path d=\"m114 14-45-36 39 3 10 29 48-35 6 39-53 8Z\" fill=\"#ff9fbf\"/></g>",
+  "wedding": "<defs><g id=\"petal\"><path d=\"M0 5C-44-24-66-101-29-117C-4-130 20-121 33-99C47-69 21-27 0 5\" fill=\"#ffb6cc\"/><path d=\"M0-7C13-31 19-48 17-79C4-68-8-36 0-7\" fill=\"#de638e\"/></g>\n<g id=\"bloom\"><use href=\"#petal\" transform=\"rotate(0)\"/><use href=\"#petal\" transform=\"rotate(51.42857142857143)\"/><use href=\"#petal\" transform=\"rotate(102.85714285714286)\"/><use href=\"#petal\" transform=\"rotate(154.28571428571428)\"/><use href=\"#petal\" transform=\"rotate(205.71428571428572)\"/><use href=\"#petal\" transform=\"rotate(257.14285714285717)\"/><use href=\"#petal\" transform=\"rotate(308.57142857142856)\"/><circle r=\"33\" fill=\"#ffda8c\"/><circle r=\"17\" fill=\"#ff9669\"/></g></defs><g stroke=\"#ffda95\" fill=\"none\"><circle cx=\"237\" cy=\"257\" r=\"143\" stroke-width=\"23\"/><circle cx=\"371\" cy=\"257\" r=\"143\" stroke-width=\"23\"/><circle cx=\"237\" cy=\"257\" r=\"143\" stroke=\"#fff0bd\" stroke-width=\"4\"/></g>\n<path d=\"M207 374Q96 390 70 322Q152 319 207 374M345 123Q399 29 494 40Q464 108 345 123\" fill=\"#94d9b8\"/><use href=\"#bloom\" transform=\"translate(400 130) scale(.55)\"/><use href=\"#bloom\" transform=\"translate(239 376) scale(.76)\"/><use href=\"#bloom\" transform=\"translate(329 420) scale(.39)\"/>",
+  "community": "<defs><g id=\"petal\"><path d=\"M0 5C-44-24-66-101-29-117C-4-130 20-121 33-99C47-69 21-27 0 5\" fill=\"#ffb6cc\"/><path d=\"M0-7C13-31 19-48 17-79C4-68-8-36 0-7\" fill=\"#de638e\"/></g>\n<g id=\"bloom\"><use href=\"#petal\" transform=\"rotate(0)\"/><use href=\"#petal\" transform=\"rotate(51.42857142857143)\"/><use href=\"#petal\" transform=\"rotate(102.85714285714286)\"/><use href=\"#petal\" transform=\"rotate(154.28571428571428)\"/><use href=\"#petal\" transform=\"rotate(205.71428571428572)\"/><use href=\"#petal\" transform=\"rotate(257.14285714285717)\"/><use href=\"#petal\" transform=\"rotate(308.57142857142856)\"/><circle r=\"33\" fill=\"#ffda8c\"/><circle r=\"17\" fill=\"#ff9669\"/></g></defs><circle cx=\"308\" cy=\"215\" r=\"122\" fill=\"#ffce79\"/><path d=\"M54 366C103 162 253 221 320 279T557 332Q313 526 54 366\" fill=\"#7de2b7\"/><path d=\"M71 382Q288 427 363 304T554 342Q324 550 71 382Z\" fill=\"#4bb6a3\"/><path d=\"M261 460Q405 365 277 342T308 292Q252 308 335 332T374 451Z\" fill=\"#fff2bc\"/><use href=\"#bloom\" transform=\"translate(144 333) scale(.68)\"/><use href=\"#bloom\" transform=\"translate(477 324) scale(.5)\"/>",
+  "meetup": "<g transform=\"translate(105 70) rotate(7)\"><path d=\"M0 64Q0 0 64 0h201Q329 0 329 64v76q0 63-64 63H110l-77 65v-73Q0 184 0 140Z\" fill=\"#ffdc98\"/><g fill=\"#512c62\"><circle cx=\"81\" cy=\"98\" r=\"18\"/><circle cx=\"157\" cy=\"98\" r=\"18\"/><circle cx=\"233\" cy=\"98\" r=\"18\"/></g></g><g transform=\"translate(178 244) rotate(-7)\"><path d=\"M0 64Q0 0 64 0h201Q329 0 329 64v76q0 63-64 63v61l-78-61H64Q0 203 0 140Z\" fill=\"#f4b1e4\"/><path d=\"m114 103 35 35 76-83\" fill=\"none\" stroke=\"#512c62\" stroke-width=\"22\" stroke-linecap=\"round\"/></g>"
+};
+function occasionArt(format, fallback='./assets/midnight.svg') {
+  if(!Object.hasOwn(illustrations,format))return fallback;
+  const drawing='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520"><defs><g id="shine"><path d="M0-26Q2-2 20 0 2 2 0 26-2 2-20 0-2-2 0-26" fill="#ffeeb9"/></g></defs>'+
+    illustrations[format]+'<use href="#shine" x="68" y="152"/><use href="#shine" x="507" y="76"/>'+
+    '<use href="#shine" x="531" y="413"/><use href="#shine" x="251" y="49"/>'+
+    '<circle fill="#ffe9c2" cx="103" cy="92" r="6"/><circle fill="#ffe9c2" cx="553" cy="230" r="7"/></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(drawing);
+}
+
+const minutes = value => Number(value.slice(0,2))*60 + Number(value.slice(3,5));
+const clock = minute => [Math.floor(minute/60),minute%60].map(n=>String(n).padStart(2,'0')).join(':');
+
+// Keep the proposed running order proportional when the host changes the hours.
+// Boundaries are shared by adjacent activities, never rounded independently.
+function planOccasion(template, data, id) {
+  const {date, start, end, host, venue, title, timeZone, note} = data;
+  const opening=minutes(start), duration=minutes(end)-opening;
+  if (!Number.isInteger(duration) || duration<template.items.length*5) {
+    throw Error('Choose a same-day end time at least '+template.items.length*5+' minutes after the start.');
+  }
+  const span=minutes(template.end)-minutes(template.start);
+  const boundaries=[opening];
+  for (let index=1; index<template.items.length; index++) {
+    const latest=opening+duration-(template.items.length-index)*5;
+    const suggested=opening+5*Math.round((template.items[index][3]/span)*duration/5);
+    boundaries.push(Math.min(latest,Math.max(boundaries.at(-1)+5,suggested)));
+  }
+  boundaries.push(opening+duration);
+  const {accent,ink,paper,title:themeIdea}=colours[Number(data.palette)];
+  const guide={
+    version:1,id,kind:template.kind,format:template.format,appName:'RallyRibbon',
+    school:host,edition:template.label,venue,demo:data.sample,timeZone,startDate:date,endDate:date,
+    welcome:title,intro:note,themeIdea,ink,paper,accent,featuredEvent:'stop-1',
+    events:template.items.map(([title,category,description],index)=>({
+      id:'stop-'+(index+1),title,date,start:clock(boundaries[index]),end:clock(boundaries[index+1]),
+      location:venue,category,description,
+    })),
+    checklist:template.tasks.map((label,index)=>({id:'task-'+(index+1),label})),resources:[],
+  };
+  const errors=validateCampus(guide);
+  if(errors.length) throw Error(errors[0]);
+  return guide;
+}
+
+function eventStudio({onEdit,native=false,art='./assets/midnight.svg',initial='prom',inviteCSS}={}) {
+  const root=h('section',{class:'rr-studio'});
+  const fields={};
+  const inputs=h('form',{class:'rr-inputs',autocomplete:'off'});
+  const examples=h('div',{class:'rr-formats',role:'group','aria-label':'Occasion'});
+  const hints=h('p',{class:'rr-hint',role:'status',tabindex:'-1'});
+  const preview=h('div',{class:'rr-proof'});
+  const timeline=h('ol',{class:'rr-run'});
+  const state=new Map();
+  let current;
+  let guide;
+  const btn=(label,click,style='')=>h('button',{type:'button',class:'rr-button '+style,onclick:click},label);
+  const themes=h('div',{class:'rr-swatches',role:'group','aria-label':'Colour palette'});
+  const sample=h('input',{type:'checkbox'});
+  const field=(key,caption,type='text',max=100,full=false)=>{
+    const node=h(type==='textarea'?'textarea':'input',{...(type==='textarea'?{rows:3}:{type}),
+      required:'',maxlength:max,...(type==='date'?{min:'1000-01-01',max:'9999-12-31'}:{})});
+    fields[key]=node;
+    return h('label',{class:full?'rr-wide':''},caption,node);
+  };
+  function values() {
+    return {...Object.fromEntries(Object.entries(fields).map(([key,value])=>[key,value.value.trim()])),
+      palette: Number(themes.dataset.palette),sample:sample.checked};
+  }
+  const announce=(message,focus=false)=>{
+    hints.textContent=message;
+    if(focus)hints.focus();
+  };
+  function update(){
+    const data=values();
+    const style=colours[data.palette];
+    for(const [index,button] of [...themes.children].entries()) button.setAttribute('aria-pressed',String(index===data.palette));
+    for(const button of examples.children)button.setAttribute('aria-pressed',String(button.dataset.format===current.format));
+    for(const key of ['accent','ink','paper','foil','ribbon'])preview.style.setProperty('--rr-'+key,style[key]);
+    const date=/^\d{4}-\d{2}-\d{2}$/.test(data.date)?dateLabel(data.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'Set a date';
+    const hours=data.start && data.end?timeLabel(data.start)+' – '+timeLabel(data.end):'Set the hours';
+    preview.replaceChildren(
+      h('div',{class:'rr-poster'},
+        h('div',{class:'rr-cap'},data.host||'Host'),
+        h('img',{src:occasionArt(current.format,art),alt:'',class:'rr-proof-art'}),
+        h('p',{class:'rr-cap'},current.label),h('h2',{},data.title||'Your event'),
+        h('p',{class:'rr-when'},date),h('p',{},hours+' · '+(data.venue||'Venue'))),
+      h('div',{class:'rr-stub'},h('p',{},data.note),
+        h('small',{},data.timeZone,h('br'),data.sample?'SAMPLE INVITATION':'INVITATION','  /  NO ADMISSION CODE')));
+    guide=null;
+    timeline.replaceChildren();
+    try{
+      guide=planOccasion(current,data,state.get(current.format).id);
+      for(const item of guide.events)timeline.append(h('li',{},h('time',{},timeLabel(item.start)),item.title));
+      announce('');
+    }catch(error){announce(error.message);}
+  }
+  function choose(template){
+    if(current)state.get(current.format).data=values();
+    current=template;
+    if(!state.has(template.format)){
+      const suffix=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
+      state.set(template.format,{id:template.format+'-'+suffix,data:{
+        ...template,note:template.intro,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',
+        palette:template.theme,sample:true,
+      }});
+    }
+    const data=state.get(template.format).data;
+    for(const [key,field] of Object.entries(fields))field.value=data[key];
+    themes.dataset.palette=String(data.palette);
+    sample.checked=data.sample;
+    update();
+  }
+  function use(callback){
+    if(!inputs.reportValidity())return;
+    update();
+    if(!guide){hints.focus();return;}
+    try{callback(guide);}catch(error){announce(error.message,true);}
+  }
+  function saveFile(name,content,type){
+    const url=URL.createObjectURL(new Blob([content],{type}));
+    const a=h('a',{href:url,download:name});
+    inputs.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  function download(item){
+    saveFile('campus.json',JSON.stringify(item,null,2)+'\n','application/json');
+    announce('Guide file prepared. In RallyRibbon choose Guides → Open a guide file.',true);
+  }
+  async function invitation() {
+    // Serialize a copy of the invitation only. Inputs stay text nodes and never enter markup.
+    const copy=preview.cloneNode(true);
+    const get=async path=>{
+      const response=await fetch(path);
+      if(!response.ok)throw Error('Missing design asset');
+      return response.text();
+    };
+    try{
+      const css=inviteCSS||await get('./occasion.css');
+      if(!copy.querySelector('img').getAttribute('src').startsWith('data:')) copy.querySelector('img').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(await get(art));
+      const html='<!doctype html><html lang="en"><head><meta charset="utf-8">'+
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'+
+        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'">'+
+        '<title>RallyRibbon invitation</title><style>'+css+
+        'body{background:#faf7ff;margin:0;padding:7vw 4vw}main{margin:auto;max-width:510px}</style></head>'+
+        '<body><main class="rr-studio">'+copy.outerHTML+'</main></body></html>';
+      saveFile('invitation.html',html,'text/html;charset=utf-8');
+      announce('Invitation prepared. It contains only the invitation design and public event details.',true);
+    }catch{announce('The invitation could not be saved. Use Print invitation to save a PDF instead.',true);}
+  }
+  for(const option of occasions){
+    const button=btn(option.label,()=>choose(option));
+    button.dataset.format=option.format;
+    examples.append(button);
+  }
+  for(const [index,tone] of colours.entries()){
+    const button=btn(tone.title,()=>{themes.dataset.palette=String(index);update();});
+    const chip=h('span',{'aria-hidden':'true'});
+    chip.style.background='linear-gradient(125deg,'+tone.accent+' 55%,'+tone.ribbon+' 55%)';
+    button.prepend(chip);
+    themes.append(button);
+  }
+  inputs.append(h('div',{class:'rr-fields'},
+    field('title','Event name','text',90,true),field('host','Host or group','text',80),field('venue','Venue'),
+    field('date','Date','date'),field('timeZone','Time zone','text',80),
+    field('start','Doors open','time'),field('end','Ends the same day','time'),
+    field('note','Invitation message','textarea',250,true)),
+    h('p',{class:'rr-label'},'Colour palette'),themes,
+    h('label',{class:'rr-check'},sample,'Keep the sample label'),
+    h('p',{class:'rr-help'},'Use public details only. Review the times, venue and message before sharing. No guest list is needed.'),
+    hints,
+    h('div',{class:'rr-actions'},
+      onEdit && btn('Edit full guide',()=>use(onEdit),'rr-primary'),
+      !native && btn('Save invitation',()=>use(invitation),onEdit?'':'rr-primary'),
+      !native && btn('Print invitation',()=>use(()=>window.print())),
+      !native && btn('Save guide file',()=>use(download))),
+    !onEdit && h('p',{class:'rr-help'},'Save the invitation as a web page or print it to a PDF. The guide file includes your schedule and checklist for RallyRibbon. Save before closing this page.'),
+    onEdit && h('p',{class:'rr-help'},'Continue in the editor to change activities, add your logo or cover photo and save on this device.'));
+  inputs.addEventListener('submit',e=>e.preventDefault());
+  inputs.addEventListener('input',update);
+  inputs.addEventListener('change',update);
+  root.append(h('div',{class:'rr-heading'},h('p',{class:'rr-cap'},'Invitation studio'),
+    h('h1',{tabindex:'-1'},'Plan an event'),h('p',{},'Choose an occasion. See your invitation and schedule change as you type.')),
+    examples,h('div',{class:'rr-columns'},inputs,
+      h('div',{class:'rr-preview'},preview,h('section',{class:'rr-schedule'},h('h2',{},'Suggested schedule'),timeline))));
+  choose(occasions.find(t=>t.format===initial)??occasions[0]);
+  return root;
+}
+
+document.querySelector('main').append(eventStudio({inviteCSS:document.querySelector('#rr-style').textContent,art:"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20520%22%20fill%3D%22none%22%3E%0A%3Cdefs%3E%0A%3CradialGradient%20id%3D%22glow%22%3E%3Cstop%20stop-color%3D%22%23d0a9ff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0a9ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22orb%22%20cx%3D%22.3%22%20cy%3D%22.23%22%20r%3D%22.79%22%3E%3Cstop%20stop-color%3D%22%23fff9e1%22%2F%3E%3Cstop%20offset%3D%22.24%22%20stop-color%3D%22%23ffcfea%22%2F%3E%3Cstop%20offset%3D%22.49%22%20stop-color%3D%22%23e6adfa%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%238a66be%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235d3c92%22%2F%3E%3C%2FradialGradient%3E%0A%3ClinearGradient%20id%3D%22silk%22%20x2%3D%221%22%20y2%3D%22.35%22%3E%3Cstop%20stop-color%3D%22%23ff94ba%22%2F%3E%3Cstop%20offset%3D%22.29%22%20stop-color%3D%22%23ffd4df%22%2F%3E%3Cstop%20offset%3D%22.54%22%20stop-color%3D%22%23ff609a%22%2F%3E%3Cstop%20offset%3D%22.84%22%20stop-color%3D%22%23ffb2cb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fe80bb%22%2F%3E%3C%2FlinearGradient%3E%0A%3CclipPath%20id%3D%22round%22%3E%3Ccircle%20r%3D%22160%22%2F%3E%3C%2FclipPath%3E%0A%3Cpath%20id%3D%22star%22%20d%3D%22M0-34Q2-3%2024%200%202%203%200%2034-2%203-24%200-2-3%200-34%22%20fill%3D%22currentColor%22%2F%3E%0A%3Cpath%20id%3D%22burst%22%20d%3D%22M0-46V46M-46%200H46M-24-24l48%2048M24-24l-48%2048%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%0A%3C%2Fdefs%3E%0A%3Ccircle%20cx%3D%22310%22%20cy%3D%22251%22%20r%3D%22258%22%20fill%3D%22url(%23glow)%22%2F%3E%0A%3Cg%20transform%3D%22translate(316%20267)%20rotate(-24)%22%3E%3Cellipse%20rx%3D%22286%22%20ry%3D%22122%22%20stroke%3D%22%23ffd98a%22%20stroke-width%3D%221.2%22%2F%3E%3Cellipse%20rx%3D%22295%22%20ry%3D%22127%22%20stroke%3D%22%23fff0c6%22%20stroke-dasharray%3D%222%207%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M310%200v86%22%20stroke%3D%22%23ffe3a0%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22294%22%20y%3D%2276%22%20width%3D%2232%22%20height%3D%2225%22%20rx%3D%226%22%20fill%3D%22%23ffdc92%22%2F%3E%0A%3Cpath%20d%3D%22M32%20229Q94%20232%20139%20158T228%2082L212%20117Q164%20116%20133%20187T31%20264Z%22%20fill%3D%22url(%23silk)%22%2F%3E%0A%3Cpath%20d%3D%22M211%20117Q283%20132%20337%20204L350%20165Q235%2069%20228%2082Z%22%20fill%3D%22%23c44586%22%2F%3E%0A%3Cg%20transform%3D%22translate(310%20251)%20rotate(13)%22%20clip-path%3D%22url(%23round)%22%3E%0A%3Ccircle%20r%3D%22160%22%20fill%3D%22url(%23orb)%22%2F%3E%0A%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%20-30.7%20-156.8%20-31.2%20-156.9Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%20-29.3%20-156.7%20-30.7%20-156.8Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%20-27.0%20-156.5%20-29.3%20-156.7Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%20-23.9%20-156.4%20-27.0%20-156.5Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%20-20.1%20-156.3%20-23.9%20-156.4Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%20-15.6%20-156.2%20-20.1%20-156.3Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%20-10.7%20-156.2%20-15.6%20-156.2Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%20-5.4%20-156.1%20-10.7%20-156.2Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%200.0%20-156.1%20-5.4%20-156.1Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%205.4%20-156.1%200.0%20-156.1Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%2010.7%20-156.2%205.4%20-156.1Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%2015.6%20-156.2%2010.7%20-156.2Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%2020.1%20-156.3%2015.6%20-156.2Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%2023.9%20-156.4%2020.1%20-156.3Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%2027.0%20-156.5%2023.9%20-156.4Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%2029.3%20-156.7%2027.0%20-156.5Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%2030.7%20-156.8%2029.3%20-156.7Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-160.0L0.0%20-160.0%2031.2%20-156.9%2030.7%20-156.8Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-31.2%20-156.9L-30.7%20-156.8%20-60.3%20-147.3%20-61.2%20-147.8Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-30.7%20-156.8L-29.3%20-156.7%20-57.5%20-146.8%20-60.3%20-147.3Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-29.3%20-156.7L-27.0%20-156.5%20-53.0%20-146.3%20-57.5%20-146.8Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-27.0%20-156.5L-23.9%20-156.4%20-46.9%20-145.8%20-53.0%20-146.3Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-23.9%20-156.4L-20.1%20-156.3%20-39.4%20-145.5%20-46.9%20-145.8Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-20.1%20-156.3L-15.6%20-156.2%20-30.6%20-145.2%20-39.4%20-145.5Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15.6%20-156.2L-10.7%20-156.2%20-20.9%20-144.9%20-30.6%20-145.2Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-10.7%20-156.2L-5.4%20-156.1%20-10.6%20-144.8%20-20.9%20-144.9Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-5.4%20-156.1L0.0%20-156.1%200.0%20-144.7%20-10.6%20-144.8Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-156.1L5.4%20-156.1%2010.6%20-144.8%200.0%20-144.7Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M5.4%20-156.1L10.7%20-156.2%2020.9%20-144.9%2010.6%20-144.8Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M10.7%20-156.2L15.6%20-156.2%2030.6%20-145.2%2020.9%20-144.9Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M15.6%20-156.2L20.1%20-156.3%2039.4%20-145.5%2030.6%20-145.2Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M20.1%20-156.3L23.9%20-156.4%2046.9%20-145.8%2039.4%20-145.5Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M23.9%20-156.4L27.0%20-156.5%2053.0%20-146.3%2046.9%20-145.8Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M27.0%20-156.5L29.3%20-156.7%2057.5%20-146.8%2053.0%20-146.3Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M29.3%20-156.7L30.7%20-156.8%2060.3%20-147.3%2057.5%20-146.8Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M30.7%20-156.8L31.2%20-156.9%2061.2%20-147.8%2060.3%20-147.3Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-61.2%20-147.8L-60.3%20-147.3%20-87.5%20-131.9%20-88.9%20-133.0Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-60.3%20-147.3L-57.5%20-146.8%20-83.5%20-130.8%20-87.5%20-131.9Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-57.5%20-146.8L-53.0%20-146.3%20-77.0%20-129.8%20-83.5%20-130.8Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-53.0%20-146.3L-46.9%20-145.8%20-68.1%20-128.9%20-77.0%20-129.8Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-46.9%20-145.8L-39.4%20-145.5%20-57.1%20-128.1%20-68.1%20-128.9Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-39.4%20-145.5L-30.6%20-145.2%20-44.4%20-127.4%20-57.1%20-128.1Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-30.6%20-145.2L-20.9%20-144.9%20-30.4%20-126.9%20-44.4%20-127.4Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-20.9%20-144.9L-10.6%20-144.8%20-15.4%20-126.7%20-30.4%20-126.9Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-10.6%20-144.8L0.0%20-144.7%200.0%20-126.6%20-15.4%20-126.7Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-144.7L10.6%20-144.8%2015.4%20-126.7%200.0%20-126.6Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M10.6%20-144.8L20.9%20-144.9%2030.4%20-126.9%2015.4%20-126.7Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M20.9%20-144.9L30.6%20-145.2%2044.4%20-127.4%2030.4%20-126.9Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M30.6%20-145.2L39.4%20-145.5%2057.1%20-128.1%2044.4%20-127.4Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M39.4%20-145.5L46.9%20-145.8%2068.1%20-128.9%2057.1%20-128.1Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M46.9%20-145.8L53.0%20-146.3%2077.0%20-129.8%2068.1%20-128.9Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M53.0%20-146.3L57.5%20-146.8%2083.5%20-130.8%2077.0%20-129.8Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M57.5%20-146.8L60.3%20-147.3%2087.5%20-131.9%2083.5%20-130.8Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M60.3%20-147.3L61.2%20-147.8%2088.9%20-133.0%2087.5%20-131.9Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-88.9%20-133.0L-87.5%20-131.9%20-111.4%20-111.3%20-113.1%20-113.1Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-87.5%20-131.9L-83.5%20-130.8%20-106.3%20-109.5%20-111.4%20-111.3Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-83.5%20-130.8L-77.0%20-129.8%20-98.0%20-107.9%20-106.3%20-109.5Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-77.0%20-129.8L-68.1%20-128.9%20-86.7%20-106.4%20-98.0%20-107.9Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-68.1%20-128.9L-57.1%20-128.1%20-72.7%20-105.1%20-86.7%20-106.4Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-57.1%20-128.1L-44.4%20-127.4%20-56.6%20-104.0%20-72.7%20-105.1Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-44.4%20-127.4L-30.4%20-126.9%20-38.7%20-103.3%20-56.6%20-104.0Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-30.4%20-126.9L-15.4%20-126.7%20-19.6%20-102.8%20-38.7%20-103.3Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15.4%20-126.7L0.0%20-126.6%200.0%20-102.6%20-19.6%20-102.8Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-126.6L15.4%20-126.7%2019.6%20-102.8%200.0%20-102.6Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M15.4%20-126.7L30.4%20-126.9%2038.7%20-103.3%2019.6%20-102.8Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M30.4%20-126.9L44.4%20-127.4%2056.6%20-104.0%2038.7%20-103.3Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M44.4%20-127.4L57.1%20-128.1%2072.7%20-105.1%2056.6%20-104.0Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M57.1%20-128.1L68.1%20-128.9%2086.7%20-106.4%2072.7%20-105.1Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M68.1%20-128.9L77.0%20-129.8%2098.0%20-107.9%2086.7%20-106.4Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M77.0%20-129.8L83.5%20-130.8%20106.3%20-109.5%2098.0%20-107.9Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M83.5%20-130.8L87.5%20-131.9%20111.4%20-111.3%20106.3%20-109.5Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M87.5%20-131.9L88.9%20-133.0%20113.1%20-113.1%20111.4%20-111.3Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-113.1%20-113.1L-111.4%20-111.3%20-131.0%20-86.4%20-133.0%20-88.9Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-111.4%20-111.3L-106.3%20-109.5%20-125.0%20-83.9%20-131.0%20-86.4Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-106.3%20-109.5L-98.0%20-107.9%20-115.2%20-81.6%20-125.0%20-83.9Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-98.0%20-107.9L-86.7%20-106.4%20-101.9%20-79.6%20-115.2%20-81.6Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-86.7%20-106.4L-72.7%20-105.1%20-85.5%20-77.8%20-101.9%20-79.6Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-72.7%20-105.1L-56.6%20-104.0%20-66.5%20-76.3%20-85.5%20-77.8Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-56.6%20-104.0L-38.7%20-103.3%20-45.5%20-75.2%20-66.5%20-76.3Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-38.7%20-103.3L-19.6%20-102.8%20-23.1%20-74.6%20-45.5%20-75.2Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-19.6%20-102.8L0.0%20-102.6%200.0%20-74.4%20-23.1%20-74.6Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-102.6L19.6%20-102.8%2023.1%20-74.6%200.0%20-74.4Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M19.6%20-102.8L38.7%20-103.3%2045.5%20-75.2%2023.1%20-74.6Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M38.7%20-103.3L56.6%20-104.0%2066.5%20-76.3%2045.5%20-75.2Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M56.6%20-104.0L72.7%20-105.1%2085.5%20-77.8%2066.5%20-76.3Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M72.7%20-105.1L86.7%20-106.4%20101.9%20-79.6%2085.5%20-77.8Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M86.7%20-106.4L98.0%20-107.9%20115.2%20-81.6%20101.9%20-79.6Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M98.0%20-107.9L106.3%20-109.5%20125.0%20-83.9%20115.2%20-81.6Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M106.3%20-109.5L111.4%20-111.3%20131.0%20-86.4%20125.0%20-83.9Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M111.4%20-111.3L113.1%20-113.1%20133.0%20-88.9%20131.0%20-86.4Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-133.0%20-88.9L-131.0%20-86.4%20-145.6%20-58.1%20-147.8%20-61.2Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-131.0%20-86.4L-125.0%20-83.9%20-138.9%20-55.1%20-145.6%20-58.1Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-125.0%20-83.9L-115.2%20-81.6%20-128.0%20-52.3%20-138.9%20-55.1Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-115.2%20-81.6L-101.9%20-79.6%20-113.2%20-49.7%20-128.0%20-52.3Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-101.9%20-79.6L-85.5%20-77.8%20-95.0%20-47.5%20-113.2%20-49.7Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-85.5%20-77.8L-66.5%20-76.3%20-73.9%20-45.7%20-95.0%20-47.5Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-66.5%20-76.3L-45.5%20-75.2%20-50.6%20-44.4%20-73.9%20-45.7Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-45.5%20-75.2L-23.1%20-74.6%20-25.7%20-43.6%20-50.6%20-44.4Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-23.1%20-74.6L0.0%20-74.4%200.0%20-43.3%20-25.7%20-43.6Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-74.4L23.1%20-74.6%2025.7%20-43.6%200.0%20-43.3Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M23.1%20-74.6L45.5%20-75.2%2050.6%20-44.4%2025.7%20-43.6Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M45.5%20-75.2L66.5%20-76.3%2073.9%20-45.7%2050.6%20-44.4Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M66.5%20-76.3L85.5%20-77.8%2095.0%20-47.5%2073.9%20-45.7Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M85.5%20-77.8L101.9%20-79.6%20113.2%20-49.7%2095.0%20-47.5Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M101.9%20-79.6L115.2%20-81.6%20128.0%20-52.3%20113.2%20-49.7Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M115.2%20-81.6L125.0%20-83.9%20138.9%20-55.1%20128.0%20-52.3Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M125.0%20-83.9L131.0%20-86.4%20145.6%20-58.1%20138.9%20-55.1Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M131.0%20-86.4L133.0%20-88.9%20147.8%20-61.2%20145.6%20-58.1Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-147.8%20-61.2L-145.6%20-58.1%20-154.5%20-27.7%20-156.9%20-31.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-145.6%20-58.1L-138.9%20-55.1%20-147.5%20-24.3%20-154.5%20-27.7Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-138.9%20-55.1L-128.0%20-52.3%20-135.9%20-21.1%20-147.5%20-24.3Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-128.0%20-52.3L-113.2%20-49.7%20-120.2%20-18.2%20-135.9%20-21.1Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-113.2%20-49.7L-95.0%20-47.5%20-100.9%20-15.7%20-120.2%20-18.2Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-95.0%20-47.5L-73.9%20-45.7%20-78.5%20-13.7%20-100.9%20-15.7Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-73.9%20-45.7L-50.6%20-44.4%20-53.7%20-12.2%20-78.5%20-13.7Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-50.6%20-44.4L-25.7%20-43.6%20-27.2%20-11.3%20-53.7%20-12.2Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-25.7%20-43.6L0.0%20-43.3%200.0%20-11.0%20-27.2%20-11.3Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-43.3L25.7%20-43.6%2027.2%20-11.3%200.0%20-11.0Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M25.7%20-43.6L50.6%20-44.4%2053.7%20-12.2%2027.2%20-11.3Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M50.6%20-44.4L73.9%20-45.7%2078.5%20-13.7%2053.7%20-12.2Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M73.9%20-45.7L95.0%20-47.5%20100.9%20-15.7%2078.5%20-13.7Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M95.0%20-47.5L113.2%20-49.7%20120.2%20-18.2%20100.9%20-15.7Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M113.2%20-49.7L128.0%20-52.3%20135.9%20-21.1%20120.2%20-18.2Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M128.0%20-52.3L138.9%20-55.1%20147.5%20-24.3%20135.9%20-21.1Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M138.9%20-55.1L145.6%20-58.1%20154.5%20-27.7%20147.5%20-24.3Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M145.6%20-58.1L147.8%20-61.2%20156.9%20-31.2%20154.5%20-27.7Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-156.9%20-31.2L-154.5%20-27.7%20-157.6%203.6%20-160.0%200.0Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-154.5%20-27.7L-147.5%20-24.3%20-150.4%207.2%20-157.6%203.6Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-147.5%20-24.3L-135.9%20-21.1%20-138.6%2010.5%20-150.4%207.2Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-135.9%20-21.1L-120.2%20-18.2%20-122.6%2013.5%20-138.6%2010.5Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-120.2%20-18.2L-100.9%20-15.7%20-102.8%2016.1%20-122.6%2013.5Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-100.9%20-15.7L-78.5%20-13.7%20-80.0%2018.2%20-102.8%2016.1Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-78.5%20-13.7L-53.7%20-12.2%20-54.7%2019.7%20-80.0%2018.2Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-53.7%20-12.2L-27.2%20-11.3%20-27.8%2020.7%20-54.7%2019.7Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-27.2%20-11.3L0.0%20-11.0%200.0%2021.0%20-27.8%2020.7Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20-11.0L27.2%20-11.3%2027.8%2020.7%200.0%2021.0Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M27.2%20-11.3L53.7%20-12.2%2054.7%2019.7%2027.8%2020.7Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M53.7%20-12.2L78.5%20-13.7%2080.0%2018.2%2054.7%2019.7Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M78.5%20-13.7L100.9%20-15.7%20102.8%2016.1%2080.0%2018.2Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M100.9%20-15.7L120.2%20-18.2%20122.6%2013.5%20102.8%2016.1Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M120.2%20-18.2L135.9%20-21.1%20138.6%2010.5%20122.6%2013.5Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M135.9%20-21.1L147.5%20-24.3%20150.4%207.2%20138.6%2010.5Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M147.5%20-24.3L154.5%20-27.7%20157.6%203.6%20150.4%207.2Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M154.5%20-27.7L156.9%20-31.2%20160.0%200.0%20157.6%203.6Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-160.0%200.0L-157.6%203.6%20-154.5%2034.7%20-156.9%2031.2Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-157.6%203.6L-150.4%207.2%20-147.5%2038.1%20-154.5%2034.7Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-150.4%207.2L-138.6%2010.5%20-135.9%2041.3%20-147.5%2038.1Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-138.6%2010.5L-122.6%2013.5%20-120.2%2044.2%20-135.9%2041.3Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-122.6%2013.5L-102.8%2016.1%20-100.9%2046.7%20-120.2%2044.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-102.8%2016.1L-80.0%2018.2%20-78.5%2048.7%20-100.9%2046.7Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-80.0%2018.2L-54.7%2019.7%20-53.7%2050.2%20-78.5%2048.7Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-54.7%2019.7L-27.8%2020.7%20-27.2%2051.1%20-53.7%2050.2Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-27.8%2020.7L0.0%2021.0%200.0%2051.4%20-27.2%2051.1Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%2021.0L27.8%2020.7%2027.2%2051.1%200.0%2051.4Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M27.8%2020.7L54.7%2019.7%2053.7%2050.2%2027.2%2051.1Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M54.7%2019.7L80.0%2018.2%2078.5%2048.7%2053.7%2050.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M80.0%2018.2L102.8%2016.1%20100.9%2046.7%2078.5%2048.7Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M102.8%2016.1L122.6%2013.5%20120.2%2044.2%20100.9%2046.7Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M122.6%2013.5L138.6%2010.5%20135.9%2041.3%20120.2%2044.2Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M138.6%2010.5L150.4%207.2%20147.5%2038.1%20135.9%2041.3Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M150.4%207.2L157.6%203.6%20154.5%2034.7%20147.5%2038.1Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M157.6%203.6L160.0%200.0%20156.9%2031.2%20154.5%2034.7Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-156.9%2031.2L-154.5%2034.7%20-145.6%2064.3%20-147.8%2061.2Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-154.5%2034.7L-147.5%2038.1%20-138.9%2067.4%20-145.6%2064.3Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-147.5%2038.1L-135.9%2041.3%20-128.0%2070.2%20-138.9%2067.4Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-135.9%2041.3L-120.2%2044.2%20-113.2%2072.8%20-128.0%2070.2Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-120.2%2044.2L-100.9%2046.7%20-95.0%2075.0%20-113.2%2072.8Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-100.9%2046.7L-78.5%2048.7%20-73.9%2076.8%20-95.0%2075.0Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-78.5%2048.7L-53.7%2050.2%20-50.6%2078.1%20-73.9%2076.8Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-53.7%2050.2L-27.2%2051.1%20-25.7%2078.9%20-50.6%2078.1Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-27.2%2051.1L0.0%2051.4%200.0%2079.2%20-25.7%2078.9Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%2051.4L27.2%2051.1%2025.7%2078.9%200.0%2079.2Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M27.2%2051.1L53.7%2050.2%2050.6%2078.1%2025.7%2078.9Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M53.7%2050.2L78.5%2048.7%2073.9%2076.8%2050.6%2078.1Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M78.5%2048.7L100.9%2046.7%2095.0%2075.0%2073.9%2076.8Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M100.9%2046.7L120.2%2044.2%20113.2%2072.8%2095.0%2075.0Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M120.2%2044.2L135.9%2041.3%20128.0%2070.2%20113.2%2072.8Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M135.9%2041.3L147.5%2038.1%20138.9%2067.4%20128.0%2070.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M147.5%2038.1L154.5%2034.7%20145.6%2064.3%20138.9%2067.4Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M154.5%2034.7L156.9%2031.2%20147.8%2061.2%20145.6%2064.3Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-147.8%2061.2L-145.6%2064.3%20-131.0%2091.4%20-133.0%2088.9Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-145.6%2064.3L-138.9%2067.4%20-125.0%2093.9%20-131.0%2091.4Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-138.9%2067.4L-128.0%2070.2%20-115.2%2096.2%20-125.0%2093.9Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-128.0%2070.2L-113.2%2072.8%20-101.9%2098.2%20-115.2%2096.2Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-113.2%2072.8L-95.0%2075.0%20-85.5%20100.0%20-101.9%2098.2Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-95.0%2075.0L-73.9%2076.8%20-66.5%20101.5%20-85.5%20100.0Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-73.9%2076.8L-50.6%2078.1%20-45.5%20102.5%20-66.5%20101.5Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-50.6%2078.1L-25.7%2078.9%20-23.1%20103.2%20-45.5%20102.5Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-25.7%2078.9L0.0%2079.2%200.0%20103.4%20-23.1%20103.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%2079.2L25.7%2078.9%2023.1%20103.2%200.0%20103.4Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M25.7%2078.9L50.6%2078.1%2045.5%20102.5%2023.1%20103.2Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M50.6%2078.1L73.9%2076.8%2066.5%20101.5%2045.5%20102.5Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M73.9%2076.8L95.0%2075.0%2085.5%20100.0%2066.5%20101.5Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M95.0%2075.0L113.2%2072.8%20101.9%2098.2%2085.5%20100.0Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M113.2%2072.8L128.0%2070.2%20115.2%2096.2%20101.9%2098.2Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M128.0%2070.2L138.9%2067.4%20125.0%2093.9%20115.2%2096.2Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M138.9%2067.4L145.6%2064.3%20131.0%2091.4%20125.0%2093.9Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M145.6%2064.3L147.8%2061.2%20133.0%2088.9%20131.0%2091.4Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-133.0%2088.9L-131.0%2091.4%20-111.4%20115.0%20-113.1%20113.1Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-131.0%2091.4L-125.0%2093.9%20-106.3%20116.7%20-111.4%20115.0Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-125.0%2093.9L-115.2%2096.2%20-98.0%20118.4%20-106.3%20116.7Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-115.2%2096.2L-101.9%2098.2%20-86.7%20119.9%20-98.0%20118.4Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-101.9%2098.2L-85.5%20100.0%20-72.7%20121.2%20-86.7%20119.9Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-85.5%20100.0L-66.5%20101.5%20-56.6%20122.2%20-72.7%20121.2Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-66.5%20101.5L-45.5%20102.5%20-38.7%20123.0%20-56.6%20122.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-45.5%20102.5L-23.1%20103.2%20-19.6%20123.5%20-38.7%20123.0Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-23.1%20103.2L0.0%20103.4%200.0%20123.6%20-19.6%20123.5Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20103.4L23.1%20103.2%2019.6%20123.5%200.0%20123.6Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M23.1%20103.2L45.5%20102.5%2038.7%20123.0%2019.6%20123.5Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M45.5%20102.5L66.5%20101.5%2056.6%20122.2%2038.7%20123.0Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M66.5%20101.5L85.5%20100.0%2072.7%20121.2%2056.6%20122.2Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M85.5%20100.0L101.9%2098.2%2086.7%20119.9%2072.7%20121.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M101.9%2098.2L115.2%2096.2%2098.0%20118.4%2086.7%20119.9Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M115.2%2096.2L125.0%2093.9%20106.3%20116.7%2098.0%20118.4Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M125.0%2093.9L131.0%2091.4%20111.4%20115.0%20106.3%20116.7Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M131.0%2091.4L133.0%2088.9%20113.1%20113.1%20111.4%20115.0Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-113.1%20113.1L-111.4%20115.0%20-87.5%20134.2%20-88.9%20133.0Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-111.4%20115.0L-106.3%20116.7%20-83.5%20135.3%20-87.5%20134.2Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-106.3%20116.7L-98.0%20118.4%20-77.0%20136.3%20-83.5%20135.3Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-98.0%20118.4L-86.7%20119.9%20-68.1%20137.2%20-77.0%20136.3Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-86.7%20119.9L-72.7%20121.2%20-57.1%20138.0%20-68.1%20137.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-72.7%20121.2L-56.6%20122.2%20-44.4%20138.6%20-57.1%20138.0Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-56.6%20122.2L-38.7%20123.0%20-30.4%20139.1%20-44.4%20138.6Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-38.7%20123.0L-19.6%20123.5%20-15.4%20139.4%20-30.4%20139.1Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-19.6%20123.5L0.0%20123.6%200.0%20139.5%20-15.4%20139.4Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20123.6L19.6%20123.5%2015.4%20139.4%200.0%20139.5Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M19.6%20123.5L38.7%20123.0%2030.4%20139.1%2015.4%20139.4Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M38.7%20123.0L56.6%20122.2%2044.4%20138.6%2030.4%20139.1Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M56.6%20122.2L72.7%20121.2%2057.1%20138.0%2044.4%20138.6Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M72.7%20121.2L86.7%20119.9%2068.1%20137.2%2057.1%20138.0Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M86.7%20119.9L98.0%20118.4%2077.0%20136.3%2068.1%20137.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M98.0%20118.4L106.3%20116.7%2083.5%20135.3%2077.0%20136.3Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M106.3%20116.7L111.4%20115.0%2087.5%20134.2%2083.5%20135.3Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M111.4%20115.0L113.1%20113.1%2088.9%20133.0%2087.5%20134.2Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-88.9%20133.0L-87.5%20134.2%20-60.3%20148.4%20-61.2%20147.8Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-87.5%20134.2L-83.5%20135.3%20-57.5%20148.9%20-60.3%20148.4Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-83.5%20135.3L-77.0%20136.3%20-53.0%20149.4%20-57.5%20148.9Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-77.0%20136.3L-68.1%20137.2%20-46.9%20149.8%20-53.0%20149.4Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-68.1%20137.2L-57.1%20138.0%20-39.4%20150.2%20-46.9%20149.8Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-57.1%20138.0L-44.4%20138.6%20-30.6%20150.5%20-39.4%20150.2Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-44.4%20138.6L-30.4%20139.1%20-20.9%20150.7%20-30.6%20150.5Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-30.4%20139.1L-15.4%20139.4%20-10.6%20150.8%20-20.9%20150.7Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15.4%20139.4L0.0%20139.5%200.0%20150.9%20-10.6%20150.8Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20139.5L15.4%20139.4%2010.6%20150.8%200.0%20150.9Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M15.4%20139.4L30.4%20139.1%2020.9%20150.7%2010.6%20150.8Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M30.4%20139.1L44.4%20138.6%2030.6%20150.5%2020.9%20150.7Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M44.4%20138.6L57.1%20138.0%2039.4%20150.2%2030.6%20150.5Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M57.1%20138.0L68.1%20137.2%2046.9%20149.8%2039.4%20150.2Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M68.1%20137.2L77.0%20136.3%2053.0%20149.4%2046.9%20149.8Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M77.0%20136.3L83.5%20135.3%2057.5%20148.9%2053.0%20149.4Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M83.5%20135.3L87.5%20134.2%2060.3%20148.4%2057.5%20148.9Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M87.5%20134.2L88.9%20133.0%2061.2%20147.8%2060.3%20148.4Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-61.2%20147.8L-60.3%20148.4%20-30.7%20157.1%20-31.2%20156.9Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-60.3%20148.4L-57.5%20148.9%20-29.3%20157.2%20-30.7%20157.1Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-57.5%20148.9L-53.0%20149.4%20-27.0%20157.3%20-29.3%20157.2Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-53.0%20149.4L-46.9%20149.8%20-23.9%20157.4%20-27.0%20157.3Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-46.9%20149.8L-39.4%20150.2%20-20.1%20157.5%20-23.9%20157.4Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-39.4%20150.2L-30.6%20150.5%20-15.6%20157.6%20-20.1%20157.5Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-30.6%20150.5L-20.9%20150.7%20-10.7%20157.7%20-15.6%20157.6Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-20.9%20150.7L-10.6%20150.8%20-5.4%20157.7%20-10.7%20157.7Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-10.6%20150.8L0.0%20150.9%200.0%20157.7%20-5.4%20157.7Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20150.9L10.6%20150.8%205.4%20157.7%200.0%20157.7Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M10.6%20150.8L20.9%20150.7%2010.7%20157.7%205.4%20157.7Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M20.9%20150.7L30.6%20150.5%2015.6%20157.6%2010.7%20157.7Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M30.6%20150.5L39.4%20150.2%2020.1%20157.5%2015.6%20157.6Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M39.4%20150.2L46.9%20149.8%2023.9%20157.4%2020.1%20157.5Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M46.9%20149.8L53.0%20149.4%2027.0%20157.3%2023.9%20157.4Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M53.0%20149.4L57.5%20148.9%2029.3%20157.2%2027.0%20157.3Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M57.5%20148.9L60.3%20148.4%2030.7%20157.1%2029.3%20157.2Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M60.3%20148.4L61.2%20147.8%2031.2%20156.9%2030.7%20157.1Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Cpath%20d%3D%22M-31.2%20156.9L-30.7%20157.1%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-30.7%20157.1L-29.3%20157.2%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-29.3%20157.2L-27.0%20157.3%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-27.0%20157.3L-23.9%20157.4%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-23.9%20157.4L-20.1%20157.5%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-20.1%20157.5L-15.6%20157.6%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-15.6%20157.6L-10.7%20157.7%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-10.7%20157.7L-5.4%20157.7%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M-5.4%20157.7L0.0%20157.7%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23fff2c7%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M0.0%20157.7L5.4%20157.7%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M5.4%20157.7L10.7%20157.7%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23fffdf5%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M10.7%20157.7L15.6%20157.6%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M15.6%20157.6L20.1%20157.5%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23ff90cb%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M20.1%20157.5L23.9%20157.4%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23fcf4ff%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M23.9%20157.4L27.0%20157.3%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%239684f4%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M27.0%20157.3L29.3%20157.2%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23df70b6%22%20fill-opacity%3D%22.07%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M29.3%20157.2L30.7%20157.1%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23501f81%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M30.7%20157.1L31.2%20156.9%200.0%20160.0%200.0%20160.0Z%22%20fill%3D%22%23edb8ff%22%20fill-opacity%3D%22.31%22%20stroke%3D%22%23392152%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.3%22%2F%3E%0A%3Ccircle%20r%3D%22159%22%20stroke%3D%22%23fbe2d9%22%20stroke-width%3D%223%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20color%3D%22%23fff3c8%22%3E%3Cuse%20href%3D%22%23star%22%20transform%3D%22translate(105%2C102)%20scale(1.18)%22%2F%3E%3Cuse%20href%3D%22%23star%22%20transform%3D%22translate(507%2C83)%20scale(.7)%22%2F%3E%3Cuse%20href%3D%22%23burst%22%20transform%3D%22translate(456%2C364)%20scale(.95)%22%2F%3E%3Cuse%20href%3D%22%23star%22%20transform%3D%22translate(502%2C380)%20scale(.42)%22%2F%3E%3Cuse%20href%3D%22%23burst%22%20transform%3D%22translate(98%20314)%20scale(.52)%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M568%20201Q467%20220%20407%20320C357%20406%20171%20471%20100%20438L126%20397C225%20430%20331%20373%20390%20288Q470%20180%20579%20156L552%20188Z%22%20fill%3D%22url(%23silk)%22%2F%3E%0A%3Cpath%20d%3D%22M126%20397C74%20376%2084%20448%20199%20450L180%20491C61%20470%2066%20356%20126%20397Z%22%20fill%3D%22%23c44288%22%2F%3E%0A%3Cpath%20d%3D%22M176%20491C247%20509%20312%20473%20329%20445L313%20481%20336%20476Q269%20545%20162%20487Z%22%20fill%3D%22url(%23silk)%22%2F%3E%0A%3Cg%20color%3D%22%23fff%22%3E%3Cuse%20href%3D%22%23star%22%20transform%3D%22translate(237%20172)%20scale(1.65)%22%2F%3E%3Cuse%20href%3D%22%23burst%22%20transform%3D%22translate(237%20172)%20rotate(23)%20scale(.78)%22%2F%3E%3Cuse%20href%3D%22%23star%22%20transform%3D%22translate(288%20139)%20scale(.55)%22%2F%3E%3Cuse%20href%3D%22%23star%22%20transform%3D%22translate(380%20245)%20scale(.9)%22%2F%3E%3Cuse%20href%3D%22%23star%22%20transform%3D%22translate(199%20334)%20scale(.51)%22%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23ffdab3%22%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2232%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%22159%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%22286%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22148%22%20cy%3D%22413%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22189%22%20cy%3D%2254%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22312%22%20cy%3D%22435%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22353%22%20cy%3D%2276%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22476%22%20cy%3D%22457%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22517%22%20cy%3D%2298%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22558%22%20cy%3D%22225%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%22352%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%22479%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22113%22%20cy%3D%22120%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%2215%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%2237%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22523%22%20cy%3D%22418%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%2259%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%22186%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%22313%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22119%22%20cy%3D%22440%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2281%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22283%22%20cy%3D%22462%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22447%22%20cy%3D%22484%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22488%22%20cy%3D%22125%22%20r%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"}));
+</script>
+</body></html>

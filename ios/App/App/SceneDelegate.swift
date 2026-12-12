@@ -55,7 +55,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 try files.createDirectory(at: folder, withIntermediateDirectories: true)
                 try folder.setResourceValues(options)
             } catch {
-                NSLog("WeekZer0 could not exclude a WebView storage directory from backup.")
+                NSLog("RallyRibbon could not exclude a WebView storage directory from backup.")
             }
         }
     }

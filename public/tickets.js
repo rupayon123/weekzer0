@@ -1,5 +1,5 @@
 import { element as h, icon, link } from './elements.js';
-import { timeLabel, dateLabel } from './model.js';
+import { timeLabel, dateLabel, matchesAdmission } from './model.js';
 import { checkInPanel } from './scan.js';
 import qrcode from './vendor/qrcode.js';
 import {
@@ -83,7 +83,7 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
     const {event,code,local,checkedAt} = pass;
     const forDesk = mode==='desk';
     const uri = forDesk ? (shareURL('stub/'+encodeStub(pass)) || '#stub/'+encodeStub(pass)) : '';
-    const card = h('article',{class:'admit-one'},h('header',{},h('span',{},local?'Device ticket':'School ticket'),
+    const card = h('article',{class:'admit-one'},h('header',{},h('span',{},local?'Device ticket':'Event ticket'),
       h('span',{},checkedAt?'Checked in':'Admit one')),info(event),
       h('div',{class:'perforation'},qr('WZ1:'+code,'Entry QR code. The same ticket number is printed below.'),
         h('code',{},code.replace(/.{4}(?=.)/g,' ')),h('small',{},'Show at the entrance · One use')));
@@ -92,10 +92,10 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
         'A copy or screenshot works at the door. Keep the number private. The desk confirms admission.'),
       actions(forDesk ? button('Back to desk',()=>openDesk(event.id,true),true)
         : button('Save on this device',async()=>{await storePass(pass);message('Saved in My tickets on this device.');},true),
-        !forDesk && button('Add to My plan',()=>{addToPlan(event); message('Added to My plan in '+campus.school+'.');}),
+        !forDesk && button(matchesAdmission(campus,event)?'Save full schedule':'Add to My plan',()=>{addToPlan(event); message('Added to My plan in '+campus.school+'.');}),
         !native && button('Print pass',()=>window.print()),copy(code,'Copy number')));
     if (forDesk && uri) extras.append(h('label',{},uri.startsWith('#')?'Private pass to paste in My tickets':'Private ticket link',h('input',{type:'text',readonly:'',value:uri,onfocus:e=>e.target.select()})),copy(uri,'Copy private pass'));
-    if (local) extras.append(small('This ticket is verified by its original device desk. Wallet passes require a connected school issuer.'));
+    if (local) extras.append(small('This ticket is verified by its original device desk. Wallet passes require a connected issuer.'));
     else {
       extras.append(button('Refresh ticket',async()=>{const fresh=await request('lookup',{code});await storePass(fresh);showPass(fresh);}));
       const delivery = h('div',{class:'wallet-delivery','aria-live':'polite'});
@@ -106,7 +106,7 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
         delivery.replaceChildren(small('Your signed pass is ready. Open it on the phone that will use it.'),anchor);
         anchor.focus();
       });
-      if (!pass.apple && !pass.google) extras.append(small('Your school has not enabled Wallet for this pass. The QR code is ready to use.'));
+      if (!pass.apple && !pass.google) extras.append(small('Your organizer has not enabled Wallet for this pass. The QR code is ready to use.'));
       extras.append(actions(pass.apple && wallet('apple','Add to Apple Wallet'),pass.google && wallet('google','Add to Google Wallet')),delivery);
     }
     if (!forDesk) extras.append(button('Remove saved copy',async()=>{
@@ -130,16 +130,16 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
         if(/^stub\/[a-zA-Z0-9_-]{1,5000}$/.test(fragment)) return showPass(decodeStub(fragment.slice(5)));
         if(/^join\/[0-9a-f]{32}$/.test(fragment)) return invite(fragment.slice(5));
         if(/^pass\/[0-9a-f]{32}$/.test(fragment)) return showPass(await request('lookup',{code:fragment.slice(5)}));
-        throw Error('Enter the full link from your school.');
+        throw Error('Enter the full link from your organizer.');
       }
-      if(!connected) throw Error('Paste a private device ticket link. School number lookup requires a connected issuer.');
+      if(!connected) throw Error('Paste a private device ticket link. Number lookup requires a connected issuer.');
       const number=value.toLowerCase().replace(/^wz1:/,'').replace(/[\s-]/g,'');
-      if (!/^[a-f0-9]{32}$/.test(number)) throw Error('Enter a school link or all 32 characters of your ticket number.');
+      if (!/^[a-f0-9]{32}$/.test(number)) throw Error('Enter an invitation link or all 32 characters of your ticket number.');
       showPass(await request('lookup',{code:number}));
     };
     const find = area(h('h2',{},'Have an invite?'),
-      small('Open the event link from your school to get a pass. A check-in QR code is for the door.'),
-      h('label',{},connected?'Invitation, private pass link or school ticket number':'Private pass link',code),
+      small('Open the event link from your organizer to get a pass. A check-in QR code is for the door.'),
+      h('label',{},connected?'Invitation, private pass link or ticket number':'Private pass link',code),
       button('Open ticket or invite',load),button('Create an event',()=>organizer(),true));
     show('My tickets',h('div',{class:'pass-pair'},list,find));
   }
@@ -169,9 +169,9 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
     };
     const event = seed || {};
     const maximum=availablePlaces;
-    form.append(h('h2',{},'Generate an event'),
-      small('Use public event details. Leave student names, IDs and contact information out.'),
-      add('school','School or group','text',campus.school,{maxlength:80}),
+    form.append(h('h2',{},seed && matchesAdmission(campus,{...seed,school:campus.school,timeZone:campus.timeZone})?'Whole-event admission':'Create an event'),
+      small('Use public event details. Leave guest names, IDs and contact information out.'),
+      add('school','Host or group','text',campus.school,{maxlength:80}),
       add('title','Event name','text',event.title||'',{maxlength:100}),
       add('location','Meeting point','text',event.location||'',{maxlength:100}),
       h('div',{class:'event-fields'},add('date','Date','date',event.date||campus.startDate),
@@ -180,7 +180,7 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
       add('capacity','Number of places','number','50',{min:1,max:maximum,step:1}),
       small('Limit for this desk · '+maximum.toLocaleString()+' tickets'),
       small('The pass keeps this date and venue. If plans change, tell attendees directly.'),
-      h('button',{type:'submit',class:'button primary'},published?'Create school event':'Create device event'));
+      h('button',{type:'submit',class:'button primary'},published?'Create shared event':'Create device event'));
     form.addEventListener('submit',e=>{
       e.preventDefault();
       run(async()=>{
@@ -207,21 +207,21 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
     canCreate=!published || (response.canCreate!==false && response.role!=='gate');
     availablePlaces=published ? (response.maxCapacity || 50000) : 2000;
     const events=published?response.events:await localList();
-    const desks=area(h('h2',{},published?'School desks':'This device'),
-      small(published?'All connected staff see the same admissions. The school key stays in memory until you leave Tickets.':
+    const desks=area(h('h2',{},published?'Shared desks':'This device'),
+      small(published?'All connected staff see the same admissions. The staff key stays in memory until you leave Tickets.':
         'This device holds the guest list. Issue and check tickets here, even offline. Anyone with this device profile can access its desks.'));
-    if (published) desks.append(button('Disconnect school desk',()=>{token='';published=false;return organizer();}));
+    if (published) desks.append(button('Disconnect shared desk',()=>{token='';published=false;return organizer();}));
     else if (connected) {
       const access=h('input',{type:'password',autocomplete:'off',maxlength:512});
-      desks.append(h('label',{},'School organizer or door key',access),button('Connect school desk',async()=>{
+      desks.append(h('label',{},'Organizer or door key',access),button('Connect shared desk',async()=>{
         const key=access.value.trim();
-        if (!key) throw Error('Enter the key from your school organizer.');
+        if (!key) throw Error('Enter the key from your organizer.');
         access.value='';
         const response=await request('list',{},key);
         if(!root.isConnected) return;
         token=key;published=true;return organizer(response);
       }));
-    } else desks.append(small('School-wide check-in and Wallet signing are available when the school connects an issuer.'));
+    } else desks.append(small('Shared check-in and Wallet signing require a connected issuer.'));
     if (!events.length) desks.append(small(canCreate?'Create an event to open your first desk.':'Your organizer has not created any events yet.'));
     for (const record of events) desks.append(h('section',{class:'desk-row'},info(record.event),counts(record),
       button('Open check-in',()=>openDesk(record.event.id,!published),true)));
@@ -251,7 +251,7 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
         small('Anyone with this link can request tickets until the event fills.'),
         qr(inviteURL,'Registration link for this event'),h('input',{'aria-label':'Event link',value:inviteURL,readonly:'',onfocus:e=>e.target.select()}),copy(inviteURL)));
     } else distribution.append(small('Set the public website address before sharing invites from the app.'));
-    if(canCreate) distribution.append(button('Add to school draft',()=>draftListing(event,
+    if(canCreate && (!campus.format || !local && matchesAdmission(campus,event))) distribution.append(button('Add to guide draft',()=>draftListing(event,
       !local && inviteURL.startsWith('https://') ? inviteURL : undefined)));
     distribution.append(actions(button('Refresh totals',()=>openDesk(id,local)),button('All desks',organizer)));
     if (local) distribution.append(button('Delete local desk',async()=>{
@@ -271,7 +271,7 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
   const clearKey=()=>{
     if(!token)return;
     token='';published=false;scanner?.dispose();scanner=null;
-    show('Event desk',area(small('School desk disconnected. Reconnect with a staff key to continue.'),button('Open desks',()=>organizer())));
+    show('Event desk',area(small('Shared desk disconnected. Reconnect with a staff key to continue.'),button('Open desks',()=>organizer())));
   };
   window.addEventListener('pagehide',clearKey);
   const [route,value] = location.hash.slice(1).split('/');

@@ -1,4 +1,4 @@
-# Self-host WeekZer0 with Caddy
+# Self-host RallyRibbon with Caddy
 
 [The Caddy example](Caddyfile.example) uses open-source Caddy and PostgreSQL. The guide and ticket issuer use separate HTTPS hostnames, such as `guide.example.edu` and `tickets.example.edu`. The two issuer processes run on the same host as Caddy and listen on loopback ports `4180` and `4181`.
 

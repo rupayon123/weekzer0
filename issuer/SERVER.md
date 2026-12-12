@@ -1,4 +1,4 @@
-# WeekZer0 ticket issuer
+# RallyRibbon ticket issuer
 
 The issuer serves event status, ticket claims, Wallet passes, and check-in. Run it with Node.js 24 or later, separately from the static student site. Use SQLite for a single local issuer or PostgreSQL for multiple issuer processes and events with more than 2,000 tickets.
 

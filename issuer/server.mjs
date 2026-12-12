@@ -63,7 +63,7 @@ async function openStore() {
   const databaseParts = databasePath.split('/').slice(1);
   if (!databasePath.startsWith('/') || databasePath.startsWith(projectPath) ||
       databaseParts.some(part => !part || part === '.' || part === '..')) {
-    throw new Error('WZ_DATABASE must be an absolute file path outside the WeekZer0 source tree.');
+    throw new Error('WZ_DATABASE must be an absolute file path outside the RallyRibbon source tree.');
   }
   const { openSqlite } = await import('./sqlite.mjs');
   return openSqlite(databasePath);
@@ -254,7 +254,7 @@ async function handle(request, response) {
     const pass = await downloadApple(appleDownload[1]);
     response.writeHead(200, {
       'Content-Type': 'application/vnd.apple.pkpass',
-      'Content-Disposition': 'attachment; filename="WeekZer0.pkpass"',
+      'Content-Disposition': 'attachment; filename="RallyRibbon.pkpass"',
     }).end(pass);
     return;
   }
@@ -316,4 +316,4 @@ const server = createServer({
   }
 });
 
-server.listen(port, host, () => console.log('WeekZer0 issuer listening on ' + host + ':' + port));
+server.listen(port, host, () => console.log('RallyRibbon issuer listening on ' + host + ':' + port));

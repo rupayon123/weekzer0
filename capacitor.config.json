@@ -1,6 +1,6 @@
 {
   "appId": "org.weekzer0.template",
-  "appName": "WeekZer0",
+  "appName": "RallyRibbon",
   "webDir": "dist",
   "server": {
     "hostname": "localhost",

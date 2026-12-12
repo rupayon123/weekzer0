@@ -1,5 +1,7 @@
 # Running an event
 
+For a single occasion, **Home → Set up admission** starts one desk covering the whole schedule. The host, event name, time zone, date, venue and hours must match when attaching a registration link back to a guide. Each guest still receives their own ticket. The invitation page, saved guide and activity bookmarks do not grant entry. Keep private events off public registration links.
+
 ## A club meeting on one device
 
 1. Open **Tickets → Event desk**. Use a device and browser profile controlled by the organizer. Enter public event details and select **Create device event**.
@@ -10,8 +12,8 @@
 
 ## A larger event with multiple entrances
 
-1. The school configures an HTTPS guide, an HTTPS ticket issuer and a shared database. Use a dedicated issuer and database per independent school. Set the public addresses in `public/service.js` before preparing the website and native builds. Keep the website address specific to the correct guide directory.
-2. In **Event desk**, connect the school organizer key before filling the event form. Select **Create school event**. Share the registration link or its invitation QR. Use **Add to school draft** to add the event and its registration link to the matching draft. Preview it and review the exported file. This action never publishes anything.
+1. The organizer configures an HTTPS guide, an HTTPS ticket issuer and a shared database. Use a dedicated issuer and database per independent organization. Set the public addresses in `public/service.js` before preparing the website and native builds. Keep the website address specific to the correct guide directory.
+2. In **Event desk**, choose **Connect shared desk** with the organizer key before filling the event form. Select **Create shared event**. Share the registration link or its invitation QR. Use **Add to guide draft** to add the event and its registration link to the matching draft. Preview it and review the exported file. This action never publishes anything.
 3. Attendees open the invite or paste it under **My tickets**. Compare the time against the current local timetable, then request one ticket. Keep a private copy. An unfinished request can be recovered with the same request ID. A different browser, or a cleared profile, represents a new request.
 4. Give door staff the gate credential, distinct from the organizer credential. They can open an existing desk and check in tickets. On a shared device leave Tickets and close the session when done. The ticket issuer needs the internet or a reachable school network at each entrance.
 5. The invitation QR opens registration. Only the ticket QR admits someone. **Keep scanning** continues after a successful scan. A duplicate, network error or invalid code stops the camera for staff attention. With a keyboard scanner, focus the ticket field and use an Enter suffix. If a request times out, retry the same ticket. Confirm the original time before deciding whether a guest has already passed.

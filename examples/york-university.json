@@ -1,6 +1,6 @@
 {
   "version": 1, "kind": "university", "id": "york-demo-2027",
-  "appName": "WeekZer0", "school": "York University", "edition": "Lassonde • Sample week",
+  "appName": "RallyRibbon", "school": "York University", "edition": "Lassonde • Sample week",
   "timeZone": "America/Toronto", "demo": true,
   "startDate": "2027-09-07", "endDate": "2027-09-10",
   "welcome": "Find your crew at York.",

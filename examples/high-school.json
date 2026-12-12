@@ -1,5 +1,5 @@
 {
-  "version": 1, "kind": "school", "id": "maple-heights-start-2027", "appName": "WeekZer0",
+  "version": 1, "kind": "school", "id": "maple-heights-start-2027", "appName": "RallyRibbon",
   "school": "Maple Heights High School", "edition": "Grade 9 welcome",
   "timeZone": "America/Toronto", "demo": true, "startDate": "2027-09-07", "endDate": "2027-09-09",
   "welcome": "Start with a familiar face.",

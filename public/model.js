@@ -27,18 +27,26 @@ const rasterDataUrl = (value, limit) => {
 };
 
 export function validateCampus(campus) {
-  if (!record(campus)) return ['School data must be a JSON object.'];
+  if (!record(campus)) return ['Guide data must be a JSON object.'];
   const errors = [];
   const check = (condition, message) => { if (!condition) errors.push(message); };
-  check(campus.version === 1, 'Use school file version 1.');
+  check(campus.version === 1, 'Use guide file version 1.');
   check(slug(campus.id), 'Edition ID must use lowercase letters, numbers and hyphens.');
   for (const [key, label, limit] of [
-    ['appName', 'App name', 36], ['school', 'School name', 80], ['edition', 'Edition label', 70], ['welcome', 'Welcome headline', 90], ['intro', 'Introduction', 250],
+    ['appName', 'App name', 36], ['school', 'Host name', 80], ['edition', 'Edition label', 70], ['welcome', 'Welcome headline', 90], ['intro', 'Introduction', 250],
   ]) check(text(campus[key], limit), label + ' is required (up to ' + limit + ' characters).');
   check(typeof campus.demo === 'boolean', 'Choose whether this is a demo edition.');
   check(hexColour(campus.accent), 'Use a six-digit hex accent colour.');
-  check(campus.kind === undefined || ['school', 'college', 'university'].includes(campus.kind),
-    'Choose school, college or university for the institution type.');
+  check(campus.kind === undefined || ['school', 'college', 'university', 'group', 'personal'].includes(campus.kind),
+    'Choose a host type from the list.');
+  check(campus.format === undefined || ['prom','graduation','community','party','wedding','meetup'].includes(campus.format),
+    'Choose an occasion from the list.');
+  check(campus.venue === undefined || text(campus.venue,100), 'Use a venue of up to 100 characters.');
+  check(campus.entryLink === undefined || (https(campus.entryLink) && Boolean(campus.format)), 'Use a valid HTTPS registration link for a single occasion.');
+  if (campus.format) {
+    check(campus.startDate === campus.endDate && Boolean(campus.events?.length) && text(campus.venue,100),
+      'An occasion needs a venue, a single date and at least one activity. Clear the occasion type for a multi-day guide.');
+  }
   check(campus.themeIdea === undefined || text(campus.themeIdea, 240),
     'Use 1–240 characters for the theme idea.');
   for (const key of ['ink', 'paper']) {
@@ -69,7 +77,7 @@ export function validateCampus(campus) {
       checkEvent(text(event[key], limit), key + ' is required (up to ' + limit + ' characters).');
     }
     checkEvent(date(event.date) && event.date >= campus.startDate && event.date <= campus.endDate,
-      'The date must be in the orientation window.');
+      'The date must fall within the guide dates.');
     checkEvent(time(event.start) && time(event.end) && event.end > event.start, 'Use an end time after the start time.');
     for (const [key, limit] of [
       ['campus', 70], ['audience', 70], ['accessibility', 350], ['previousLocation', 100], ['changeNote', 240],
@@ -100,6 +108,22 @@ export function validateCampus(campus) {
     });
   }
   return errors;
+}
+
+// The door opens at the first activity and closes after the last. Keep admission
+// out of the activity list so guests never see a conflict with their own pass.
+export function admissionFor(guide) {
+  if (!guide.format || !guide.venue || !guide.events.length || guide.startDate !== guide.endDate) return null;
+  return {
+    school: guide.school, title: guide.welcome, location: guide.venue, date: guide.startDate,
+    timeZone: guide.timeZone, start: guide.events.map(item=>item.start).sort()[0],
+    end: guide.events.map(item=>item.end).sort().at(-1),
+  };
+}
+
+export function matchesAdmission(guide, ticket) {
+  const admission=admissionFor(guide);
+  return Boolean(admission && Object.keys(admission).every(key=>admission[key]===ticket[key]));
 }
 
 export function eventRevision(event) {
@@ -158,7 +182,7 @@ export function publicEdition(source) {
   const keep=(record,keys)=>Object.fromEntries(keys.filter(key=>Object.hasOwn(record,key)).map(key=>[key,record[key]]));
   return {
     ...keep(source,['version','id','kind','appName','school','edition','demo','timeZone','startDate','endDate',
-      'welcome','intro','accent','ink','paper','themeIdea','logo','cover','featuredEvent']),
+      'welcome','intro','accent','ink','paper','themeIdea','logo','cover','featuredEvent','format','venue','entryLink']),
     events:source.events.map(event=>keep(event,['id','title','date','start','end','category','campus','audience',
       'location','description','accessibility','directions','registration','previousLocation','changeNote'])),
     checklist:source.checklist.map(task=>keep(task,['id','label'])),
