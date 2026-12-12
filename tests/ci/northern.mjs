@@ -1,6 +1,7 @@
 import {chromium, webkit} from 'playwright';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
 import {validateCampus,admissionFor} from '../../public/model.js';
 import qrcode from '../../public/vendor/qrcode.js';
 
@@ -108,13 +109,31 @@ for(const engine of [webkit,chromium]){
     await page.getByRole('button',{name:/^(Share|Copy) details$/}).tap();
     assert.match(await page.evaluate(()=>window.mockShare),/Studio Club[\s\S]*Art show[\s\S]*Cleanup/);
     await page.locator('.rr-art summary').tap();
-    const logo=await page.locator('header svg').screenshot();
-    await page.getByLabel('Event logo').setInputFiles({name:'logo.png',mimeType:'image/png',buffer:logo});
+    const logo=join(process.env.RUNNER_TEMP,'studio-'+engine.name()+'.png');
+    await page.locator('header svg').screenshot({path:logo});
+    // WebKit's network emulation can interrupt local file reads. During file
+    // selection keep the browser's file backend available but reject every
+    // network request. Use an actual file in the disposable runner directory.
+    const blocked=[];
+    const blockHTTP=route=>{blocked.push(route.request().resourceType());return route.abort('internetdisconnected');};
+    const allHTTP=/^https?:/;
+    await context.route(allHTTP,blockHTTP);
+    if(engine===webkit)await context.setOffline(false);
+    const invalid=join(process.env.RUNNER_TEMP,'bad-image.png');
+    await writeFile(invalid,'not an image');
+    const logoControl=page.getByLabel('Event logo');
+    await logoControl.setInputFiles(invalid);
+    await page.waitForFunction(()=>{const status=document.querySelector('.rr-upload [role=status]');return status.textContent.length>0&&!document.querySelector('.rr-upload input').disabled;});
+    assert.equal(await page.locator('.rr-upload [role=status]').first().textContent(),'Choose a PNG, JPEG or WebP image.');
+    await logoControl.setInputFiles(logo);
     await page.waitForFunction(()=>document.querySelector('.rr-upload [role=status]').textContent.length>0&&!document.querySelector('.rr-upload input').disabled);
     assert.equal(await page.locator('.rr-upload [role=status]').first().textContent(),'Image added on this device.');
     await page.locator('.rr-logotype').waitFor();
-    await page.getByLabel('Cover photo').setInputFiles({name:'art.png',mimeType:'image/png',buffer:logo});
+    await page.getByLabel('Cover photo').setInputFiles(logo);
     await page.locator('.rr-photo').waitFor();
+    assert.deepEqual(blocked,[]);
+    await context.setOffline(true);
+    await context.unroute(allHTTP,blockHTTP);
     await click('Remove cover photo');
     await page.locator('.rr-photo').waitFor({state:'detached'});
     const savingGuide=page.waitForEvent('download');

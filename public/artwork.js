@@ -7,21 +7,22 @@ export const inlineImage = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+
 
 export async function resizeImage(file, maxWidth, maxHeight, limit, outputType) {
   if (file.size > 12_000_000) throw new Error('Choose an image under 12 MB.');
-  const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  // Read the original file once. Slicing a file before the first read can
+  // fail in mobile WebKit. Never use the name or browser-supplied MIME as proof.
+  const contents = await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result).split(',').at(-1));
+    reader.onerror=()=>reject(new Error('Unable to read this file. Save a copy on this device and try again.'));
+    reader.readAsDataURL(file);
+  });
+  const header=Uint8Array.from(atob(contents.slice(0,16)),byte=>byte.charCodeAt(0));
   const matches = (offset, bytes) => bytes.every((byte, index) => header[offset + index] === byte);
   const raster = matches(0, [137, 80, 78, 71, 13, 10, 26, 10])
     || matches(0, [255, 216, 255])
     || (matches(0, [82, 73, 70, 70]) && matches(8, [87, 69, 66, 80]));
   if (!raster) throw new Error('Choose a PNG, JPEG or WebP image.');
-  // Offline WebKit can fail to resolve local object URLs. Read the verified
-  // raster directly and force an image type based on its bytes.
   const type=matches(0,[137,80])?'image/png':matches(0,[255,216])?'image/jpeg':'image/webp';
-  const source=await new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(reader.result);
-    reader.onerror=()=>reject(new Error('Unable to read this file.'));
-    reader.readAsDataURL(file.slice(0,file.size,type));
-  });
+  const source='data:'+type+';base64,'+contents;
   const canvas = document.createElement('canvas');
   try {
     const image = new Image();
