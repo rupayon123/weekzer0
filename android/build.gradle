@@ -24,6 +24,18 @@ allprojects {
     }
 }
 
+// Capacitor's generated Cordova test module can pull the legacy split Kotlin
+// libraries alongside the merged stdlib. Align the app and all library APKs.
+subprojects { module ->
+    ['com.android.application', 'com.android.library'].each { androidPlugin ->
+        module.pluginManager.withPlugin(androidPlugin) {
+            ['implementation', 'androidTestImplementation', 'testImplementation'].each { scope ->
+                module.dependencies.add(scope, module.dependencies.platform('org.jetbrains.kotlin:kotlin-bom:1.9.25'))
+            }
+        }
+    }
+}
+
 task clean(type: Delete) {
     delete rootProject.buildDir
 }

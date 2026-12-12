@@ -131,6 +131,7 @@ try {
   await button('Issue one ticket').click();
   // Keep the simulated bearer value inside the page, out of logs and artifacts.
   const ticket = await page.locator('.admit-one code').evaluateHandle(el => ({ printed: el.textContent }));
+  assert.ok(await ticket.evaluate(({printed})=>/^[a-f0-9]{4}( [a-f0-9]{4}){7}$/.test(printed)), 'All 32 digits must be readable in eight groups');
   await button('Back to desk').click();
   const input = page.getByLabel('Ticket code', { exact: true });
   await input.waitFor();

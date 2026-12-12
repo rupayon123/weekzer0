@@ -27,5 +27,5 @@ createServer(async (request, response) => {
     response.writeHead(404).end('Page not found');
   }
 }).listen(Number(process.env.PORT ?? 4173), '127.0.0.1', function () {
-  console.log('WeekZer0 at http://127.0.0.1:' + this.address().port + base);
+  console.log('RallyRibbon at http://127.0.0.1:' + this.address().port + base);
 });

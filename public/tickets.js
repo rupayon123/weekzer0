@@ -86,7 +86,7 @@ export function ticketView({campus,native,seed,addToPlan,clash,draftListing}) {
     const card = h('article',{class:'admit-one'},h('header',{},h('span',{},local?'Device ticket':'Event ticket'),
       h('span',{},checkedAt?'Checked in':'Admit one')),info(event),
       h('div',{class:'perforation'},qr('WZ1:'+code,'Entry QR code. The same ticket number is printed below.'),
-        h('code',{},code.replace(/.{4}(?=.)/g,' ')),h('small',{},'Show at the entrance · One use')));
+        h('code',{},code.match(/.{4}/g).join(' ')),h('small',{},'Show at the entrance · One use')));
     const extras = area(h('h2',{},forDesk?'Give this pass to one person':'Keep your ticket'),!forDesk && conflictNotice(event),
       small(forDesk?'Send the private link or save a picture of the ticket. Only the first scan admits the holder.':
         'A copy or screenshot works at the door. Keep the number private. The desk confirms admission.'),

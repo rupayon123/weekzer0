@@ -160,12 +160,12 @@ try {
   }
   const replicas=(await stats()).filter(row=>row.pxname==='ticket_issuers' && ['first','second'].includes(row.svname));
   ensure(replicas.length===2 && replicas.every(s=>Number(s.hrsp_2xx)>1000),'Both issuer processes must serve the run');
-  console.log('WZ_LEDGER '+JSON.stringify({issued:USERS,checked:USERS,unique:USERS,replicas:replicas.length}));
+  console.log('WZ_LEDGER '+JSON.stringify({issued:passes.length,checked:admissions.filter(a=>a.checkedAt && !a.already).length,unique:new Set(passes.map(t=>t.code)).size,replicas:replicas.length}));
 } finally {
   for(const c of clients)c.destroy();
   for(const proc of targets.reverse())proc.kill('SIGTERM');
   if(summary)await appendFile(summary,[
-    '### WeekZer0 · Admission benchmark',
+    '### RallyRibbon · Admission benchmark',
     'One hosted Linux runner, two issuers, shared PostgreSQL and HAProxy. Warm local sockets, no live users or external traffic.',
     '| Wave | Requests | Open sockets | Peak outstanding | Errors | p50 ms | p95 ms | p99 ms | Slowest ms | Requests/s |',
     '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
