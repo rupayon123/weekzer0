@@ -541,7 +541,7 @@ export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',ini
       h('div',{class:'rr-poster'},
         h('div',{class:'rr-cap'},data.logo&&h('img',{class:'rr-logotype',src:data.logo,alt:''}),data.host||'Host'),
         h('img',{src:data.cover||(fashion?rose:occasionArt(current.format,art)),alt:'',class:'rr-proof-art'+(data.cover?' rr-photo':'')}),
-        h('p',{class:'rr-cap'},current.label),h('h2',{},data.title||'Your event'),
+        h('p',{class:'rr-cap'},current.format==='custom'?'Invitation':current.label),h('h2',{},data.title||'Your event'),
         h('p',{class:'rr-when'},date),h('p',{},hours+' · '+(data.venue||'Venue'))),
       h('div',{class:'rr-stub'},h('p',{},data.note),
         h('small',{},data.timeZone,h('br'),data.sample?'SAMPLE INVITATION':'INVITATION','  /  NO ADMISSION CODE')));
@@ -651,6 +651,21 @@ export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',ini
       announce('Invitation prepared. It contains only the invitation design and public event details.',true);
     }catch{announce('The invitation could not be saved. Use Print invitation to save a PDF instead.',true);}
   }
+  function groupLabel(label,row){
+    const toggle=btn('Show all',()=>{
+      const expanded=row.classList.toggle('rr-expanded');
+      toggle.textContent=expanded?'Show less':'Show all';
+      toggle.setAttribute('aria-label',toggle.textContent+' '+label.toLowerCase()+' options');
+      toggle.setAttribute('aria-expanded',String(expanded));
+      if(!expanded){
+        const active=row.querySelector('[aria-pressed=true]');
+        if(active)row.scrollLeft=active.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft-5;
+      }
+    },'rr-more');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','Show all '+label.toLowerCase()+' options');
+    return h('div',{class:'rr-label'},label,toggle);
+  }
   const ordered=[occasions[0],...occasions.filter(o=>o.format==='custom'),...occasions.slice(1).filter(o=>o.format!=='custom')];
   for(const option of ordered){
     const button=btn(option.label,()=>choose(option));
@@ -686,15 +701,15 @@ export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',ini
       !native && btn('Print invitation',()=>use(()=>window.print())),
       !native && btn('Save guide file',()=>use(download))),
     !onEdit && h('p',{class:'rr-help'},'Save the invitation as a web page or print it to a PDF. The guide file includes your schedule and checklist for RallyRibbon. Save before closing this page.'),
-    onEdit && h('p',{class:'rr-help'},'Continue in the editor to change activities, add your logo or cover photo and save on this device.'));
+    onEdit && h('p',{class:'rr-help'},'Continue in the editor to adjust activity times, choose custom colours and save on this device.'));
   fields.activities.placeholder='Welcome\nMain event\nWrap-up';
   inputs.addEventListener('submit',e=>e.preventDefault());
   inputs.addEventListener('input',update);
   inputs.addEventListener('change',update);
   root.append(h('div',{class:'rr-heading'},h('p',{class:'rr-cap'},'Invitation studio'),
     h('h1',{tabindex:'-1'},'Plan an event'),h('p',{},'Choose an occasion and theme. Add your details below the invitation.')),
-    h('div',{class:'rr-choice'},h('p',{class:'rr-label'},'Occasion'),examples,
-      h('p',{class:'rr-label'},'Theme'),themes),
+    h('div',{class:'rr-choice'},groupLabel('Occasion',examples),examples,
+      groupLabel('Theme',themes),themes),
     h('div',{class:'rr-columns'},btn('Edit details',()=>{fields.title.focus();fields.title.select();},'rr-jump'),inputs,
       h('div',{class:'rr-preview'},preview,h('section',{class:'rr-schedule'},h('h2',{},'Suggested schedule'),timeline))));
   choose(occasions.find(t=>t.format===initial)??occasions[0]);

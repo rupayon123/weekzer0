@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>RallyRibbon · Invitation studio</title>
 <style id="rr-style">/* RallyRibbon brand and invitation studio */
 :root[data-campus-kind] .identity-mark:not(.has-logo){background:transparent;transform:none}
@@ -100,7 +100,16 @@
 .rr-run{padding:0;list-style:none}
 .rr-run li{display:grid;grid-template-columns:6rem minmax(0,1fr);row-gap:8px;padding:10px 0;border-top:1px solid #e4dcea;font-weight:650}
 .rr-run time{font-size:.9rem;font-weight:550;color:var(--rr-dim);font-variant-numeric:tabular-nums}
-.rr-studio .rr-button[hidden],.rr-studio .rr-jump{display:none}
+.rr-studio .rr-button[hidden],.rr-studio .rr-jump,.rr-studio .rr-more{display:none}
+@media(max-width:720px){
+  .rr-studio .rr-choice{gap:0;margin:10px 0 14px}
+  .rr-choice .rr-label{display:flex;align-items:center;justify-content:space-between;margin:0}
+  .rr-studio .rr-more{display:inline-flex;min-height:44px;background:transparent;border:none;padding:6px 4px;color:#613272;font-size:.83rem;text-decoration:underline;text-underline-offset:3px}
+  .rr-studio .rr-choice .rr-expanded{flex-wrap:wrap;overflow:visible;mask-image:none}
+  .rr-choice :is(.rr-formats,.rr-swatches){mask-image:linear-gradient(to left, transparent,black 24px);padding:4px 24px 4px 4px;scroll-padding:4px}
+  .rr-choice :is(.rr-formats,.rr-swatches):focus-within{mask-image:none}
+  .rr-studio .rr-choice .rr-expanded{padding-right:4px}
+}
 .rr-art{margin-top:18px;border-block:1px solid var(--rr-line);padding:4px 0}
 .rr-art summary{cursor:pointer;padding:12px 0;font-weight:700}
 .rr-upload{margin:16px 0;display:grid;gap:6px;justify-items:start;min-width:0}
@@ -163,6 +172,8 @@ header svg{width:42px;height:42px}
 header p{font-size:.8rem;font-weight:670;margin:0}
 header p:before{content:"";display:inline-block;border:2px solid #136558;width:7px;height:7px;border-radius:50%;margin-right:7px}
 footer{font-size:.86rem;color:#5e526f;margin-top:32px;padding:18px 0 38px;border-top:1px solid #dcd0e6}
+@media(max-width:510px){header{margin-bottom:14px;padding:12px 0}header div{font-size:1.12rem}header svg{width:32px;height:32px}header p{font-size:.72rem}header{gap:7px}}
+@media(max-width:365px){header p{font-size:0}header p:after{content:"Offline";font-size:.72rem}}
 </style>
 </head>
 <body>
@@ -436,12 +447,23 @@ async function resizeImage(file, maxWidth, maxHeight, limit, outputType) {
     || matches(0, [255, 216, 255])
     || (matches(0, [82, 73, 70, 70]) && matches(8, [87, 69, 66, 80]));
   if (!raster) throw new Error('Choose a PNG, JPEG or WebP image.');
-  const url = URL.createObjectURL(file);
+  // Offline WebKit can fail to resolve local object URLs. Read the verified
+  // raster directly and force an image type based on its bytes.
+  const type=matches(0,[137,80])?'image/png':matches(0,[255,216])?'image/jpeg':'image/webp';
+  const source=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error('Unable to read this file.'));
+    reader.readAsDataURL(file.slice(0,file.size,type));
+  });
   const canvas = document.createElement('canvas');
   try {
     const image = new Image();
-    image.src = url;
-    await image.decode();
+    await new Promise((resolve,reject)=>{
+      image.onload=resolve;
+      image.onerror=()=>reject(new Error('This image could not be opened. Try a PNG or JPEG.'));
+      image.src=source;
+    });
     const { naturalWidth: width, naturalHeight: height } = image;
     if (!width || !height || width * height > 32_000_000) {
       throw new Error('Choose an image smaller than 32 megapixels.');
@@ -464,7 +486,6 @@ async function resizeImage(file, maxWidth, maxHeight, limit, outputType) {
 
     throw new Error('Choose a smaller image.');
   } finally {
-    URL.revokeObjectURL(url);
     canvas.width = 1;
     canvas.height = 1;
   }
@@ -1010,7 +1031,7 @@ function eventStudio({onEdit,native=false,art='./assets/midnight.svg',initial='p
       h('div',{class:'rr-poster'},
         h('div',{class:'rr-cap'},data.logo&&h('img',{class:'rr-logotype',src:data.logo,alt:''}),data.host||'Host'),
         h('img',{src:data.cover||(fashion?rose:occasionArt(current.format,art)),alt:'',class:'rr-proof-art'+(data.cover?' rr-photo':'')}),
-        h('p',{class:'rr-cap'},current.label),h('h2',{},data.title||'Your event'),
+        h('p',{class:'rr-cap'},current.format==='custom'?'Invitation':current.label),h('h2',{},data.title||'Your event'),
         h('p',{class:'rr-when'},date),h('p',{},hours+' · '+(data.venue||'Venue'))),
       h('div',{class:'rr-stub'},h('p',{},data.note),
         h('small',{},data.timeZone,h('br'),data.sample?'SAMPLE INVITATION':'INVITATION','  /  NO ADMISSION CODE')));
@@ -1120,6 +1141,21 @@ function eventStudio({onEdit,native=false,art='./assets/midnight.svg',initial='p
       announce('Invitation prepared. It contains only the invitation design and public event details.',true);
     }catch{announce('The invitation could not be saved. Use Print invitation to save a PDF instead.',true);}
   }
+  function groupLabel(label,row){
+    const toggle=btn('Show all',()=>{
+      const expanded=row.classList.toggle('rr-expanded');
+      toggle.textContent=expanded?'Show less':'Show all';
+      toggle.setAttribute('aria-label',toggle.textContent+' '+label.toLowerCase()+' options');
+      toggle.setAttribute('aria-expanded',String(expanded));
+      if(!expanded){
+        const active=row.querySelector('[aria-pressed=true]');
+        if(active)row.scrollLeft=active.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft-5;
+      }
+    },'rr-more');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','Show all '+label.toLowerCase()+' options');
+    return h('div',{class:'rr-label'},label,toggle);
+  }
   const ordered=[occasions[0],...occasions.filter(o=>o.format==='custom'),...occasions.slice(1).filter(o=>o.format!=='custom')];
   for(const option of ordered){
     const button=btn(option.label,()=>choose(option));
@@ -1155,15 +1191,15 @@ function eventStudio({onEdit,native=false,art='./assets/midnight.svg',initial='p
       !native && btn('Print invitation',()=>use(()=>window.print())),
       !native && btn('Save guide file',()=>use(download))),
     !onEdit && h('p',{class:'rr-help'},'Save the invitation as a web page or print it to a PDF. The guide file includes your schedule and checklist for RallyRibbon. Save before closing this page.'),
-    onEdit && h('p',{class:'rr-help'},'Continue in the editor to change activities, add your logo or cover photo and save on this device.'));
+    onEdit && h('p',{class:'rr-help'},'Continue in the editor to adjust activity times, choose custom colours and save on this device.'));
   fields.activities.placeholder='Welcome\nMain event\nWrap-up';
   inputs.addEventListener('submit',e=>e.preventDefault());
   inputs.addEventListener('input',update);
   inputs.addEventListener('change',update);
   root.append(h('div',{class:'rr-heading'},h('p',{class:'rr-cap'},'Invitation studio'),
     h('h1',{tabindex:'-1'},'Plan an event'),h('p',{},'Choose an occasion and theme. Add your details below the invitation.')),
-    h('div',{class:'rr-choice'},h('p',{class:'rr-label'},'Occasion'),examples,
-      h('p',{class:'rr-label'},'Theme'),themes),
+    h('div',{class:'rr-choice'},groupLabel('Occasion',examples),examples,
+      groupLabel('Theme',themes),themes),
     h('div',{class:'rr-columns'},btn('Edit details',()=>{fields.title.focus();fields.title.select();},'rr-jump'),inputs,
       h('div',{class:'rr-preview'},preview,h('section',{class:'rr-schedule'},h('h2',{},'Suggested schedule'),timeline))));
   choose(occasions.find(t=>t.format===initial)??occasions[0]);

@@ -93,7 +93,16 @@
 .rr-run{padding:0;list-style:none}
 .rr-run li{display:grid;grid-template-columns:6rem minmax(0,1fr);row-gap:8px;padding:10px 0;border-top:1px solid #e4dcea;font-weight:650}
 .rr-run time{font-size:.9rem;font-weight:550;color:var(--rr-dim);font-variant-numeric:tabular-nums}
-.rr-studio .rr-button[hidden],.rr-studio .rr-jump{display:none}
+.rr-studio .rr-button[hidden],.rr-studio .rr-jump,.rr-studio .rr-more{display:none}
+@media(max-width:720px){
+  .rr-studio .rr-choice{gap:0;margin:10px 0 14px}
+  .rr-choice .rr-label{display:flex;align-items:center;justify-content:space-between;margin:0}
+  .rr-studio .rr-more{display:inline-flex;min-height:44px;background:transparent;border:none;padding:6px 4px;color:#613272;font-size:.83rem;text-decoration:underline;text-underline-offset:3px}
+  .rr-studio .rr-choice .rr-expanded{flex-wrap:wrap;overflow:visible;mask-image:none}
+  .rr-choice :is(.rr-formats,.rr-swatches){mask-image:linear-gradient(to left, transparent,black 24px);padding:4px 24px 4px 4px;scroll-padding:4px}
+  .rr-choice :is(.rr-formats,.rr-swatches):focus-within{mask-image:none}
+  .rr-studio .rr-choice .rr-expanded{padding-right:4px}
+}
 .rr-art{margin-top:18px;border-block:1px solid var(--rr-line);padding:4px 0}
 .rr-art summary{cursor:pointer;padding:12px 0;font-weight:700}
 .rr-upload{margin:16px 0;display:grid;gap:6px;justify-items:start;min-width:0}

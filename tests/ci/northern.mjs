@@ -86,7 +86,9 @@ for(const engine of [webkit,chromium]){
     }
     assert.equal(await page.locator('.rr-formats button').count(),9);
     assert.equal(await page.getByRole('button',{name:'Vogue',exact:true}).getAttribute('aria-pressed'),'true');
+    await click('Show all occasion options');
     await click('Custom');
+    await click('Show less occasion options');
     await click('Edit details');
     await page.getByLabel('Event name',{exact:true}).fill('Student art show');
     await page.getByLabel('Host or group').fill('Studio Club');
@@ -108,6 +110,8 @@ for(const engine of [webkit,chromium]){
     await page.locator('.rr-art summary').tap();
     const logo=await page.locator('header svg').screenshot();
     await page.getByLabel('Event logo').setInputFiles({name:'logo.png',mimeType:'image/png',buffer:logo});
+    await page.waitForFunction(()=>document.querySelector('.rr-upload [role=status]').textContent.length>0&&!document.querySelector('.rr-upload input').disabled);
+    assert.equal(await page.locator('.rr-upload [role=status]').first().textContent(),'Image added on this device.');
     await page.locator('.rr-logotype').waitFor();
     await page.getByLabel('Cover photo').setInputFiles({name:'art.png',mimeType:'image/png',buffer:logo});
     await page.locator('.rr-photo').waitFor();
@@ -130,8 +134,10 @@ for(const engine of [webkit,chromium]){
     assert.match(invite,/data:image\/svg\+xml/);
     assert.ok(invite.includes(own.logo));
     assert.doesNotMatch(invite,/<script|Northern Secondary/);
+    await click('Show all theme options');
     await click('Deep sea');
     assert.equal(await page.locator('.rr-fashion').count(),0);
+    await click('Show all occasion options');
     await click('Sports');
     await click('Custom');
     assert.equal(await page.locator('.rr-proof h2').textContent(),'Student art show');

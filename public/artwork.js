@@ -13,12 +13,23 @@ export async function resizeImage(file, maxWidth, maxHeight, limit, outputType) 
     || matches(0, [255, 216, 255])
     || (matches(0, [82, 73, 70, 70]) && matches(8, [87, 69, 66, 80]));
   if (!raster) throw new Error('Choose a PNG, JPEG or WebP image.');
-  const url = URL.createObjectURL(file);
+  // Offline WebKit can fail to resolve local object URLs. Read the verified
+  // raster directly and force an image type based on its bytes.
+  const type=matches(0,[137,80])?'image/png':matches(0,[255,216])?'image/jpeg':'image/webp';
+  const source=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error('Unable to read this file.'));
+    reader.readAsDataURL(file.slice(0,file.size,type));
+  });
   const canvas = document.createElement('canvas');
   try {
     const image = new Image();
-    image.src = url;
-    await image.decode();
+    await new Promise((resolve,reject)=>{
+      image.onload=resolve;
+      image.onerror=()=>reject(new Error('This image could not be opened. Try a PNG or JPEG.'));
+      image.src=source;
+    });
     const { naturalWidth: width, naturalHeight: height } = image;
     if (!width || !height || width * height > 32_000_000) {
       throw new Error('Choose an image smaller than 32 megapixels.');
@@ -41,7 +52,6 @@ export async function resizeImage(file, maxWidth, maxHeight, limit, outputType) 
 
     throw new Error('Choose a smaller image.');
   } finally {
-    URL.revokeObjectURL(url);
     canvas.width = 1;
     canvas.height = 1;
   }
