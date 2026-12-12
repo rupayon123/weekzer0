@@ -12,7 +12,7 @@ RallyRibbon is an open-source event guide for the web, iPhone and Android. The p
 
 ## Northern prom sample
 
-Open **Guides → Vogue → Open guide** to try Northern Secondary School’s independent Toronto example. The [phone preview](public/northern.html) can also be saved as a self-contained file. It includes a proposed schedule, a print-ready cover, a checklist and a simulated duplicate check. It never issues a real ticket. Neither the school nor the magazine endorses it. The data file has a fictional date to exercise scheduling. Use the school’s announcements to confirm the facts.
+Open **Guides → Vogue → Open guide** to try Northern Secondary School’s independent Toronto example. The [phone preview](public/northern.html) can also be saved as a self-contained file. It includes a proposed schedule, a print-ready cover, a checklist and a simulated duplicate check. It never issues a real ticket. Neither the school nor the magazine endorses it. [Northern’s community calendar](https://docs.google.com/document/d/1TjqfrEakEx0hqi9JsBhPQ-mvxR_oHg3SCbLod-hVuDI/edit) lists prom for Thursday, June 10, 2027. Only the date is taken from that calendar. The theme is a design brief and the times and activities are examples. Check the school’s announcements for updates.
 
 ## Start with an invitation
 

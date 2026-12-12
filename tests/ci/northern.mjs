@@ -24,7 +24,13 @@ for(const engine of [webkit,chromium]){
     const click=async name=>page.getByRole('button',{name,exact:true}).tap();
     const read=id=>page.locator('#'+id).innerText();
     assert.deepEqual(errors,[]);
-    assert.equal(await read('day'),'Date to come');
+    assert.match(await read('day'),/June 10, 2027/);
+    const calendarReady=page.waitForEvent('download');
+    await click('Save June 10 to calendar');
+    const calendar=await readFile(await (await calendarReady).path(),'utf8');
+    assert.match(calendar,/DTSTART;VALUE=DATE:20270610\r\nDTEND;VALUE=DATE:20270611/);
+    assert.ok(!calendar.includes('LOCATION:'));
+    await page.evaluate(()=>window.scrollTo(0,0));
     for(const width of [320,430,390]){
       await page.setViewportSize({width,height:844});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Cover width '+width);
@@ -45,7 +51,7 @@ for(const engine of [webkit,chromium]){
     await click('Reset demo');
     assert.match(await read('gate-status'),/^0 admitted/);
     await click('Customize');
-    await page.locator('#date').fill('2027-06-10');
+    await page.locator('#date').fill('2027-06-11');
     await page.locator('#place').fill('Fictional ballroom');
     await page.locator('#colour').selectOption('plum');
     await page.locator('#start').fill('17:30');
@@ -63,6 +69,7 @@ for(const engine of [webkit,chromium]){
     const guide=JSON.parse(await readFile(await file.path(),'utf8'));
     assert.deepEqual(validateCampus(guide),[]);
     assert.equal(guide.demo,true);
+    assert.equal(guide.startDate,'2027-06-11');
     assert.equal(admissionFor(guide).start,'17:30');
     assert.equal(admissionFor(guide).location,'Fictional ballroom');
     assert.deepEqual(errors,[]);
@@ -80,7 +87,10 @@ for(const engine of [webkit,chromium]){
       await context.unroute('**/*');
       await context.setOffline(true);
       await page.locator('.rr-concept a').click();
+      await page.waitForURL(site+'northern.html#from-guide');
+      await click('My night');
       await page.locator('#slots li').first().waitFor();
+      assert.equal(await page.locator('#slots li').count(),5);
       const response=await page.reload();
       assert.ok(response.fromServiceWorker(),'Offline Northern page must come from the installed worker');
       await page.locator('#return-guide a').click();

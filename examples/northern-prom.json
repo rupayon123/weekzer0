@@ -6,13 +6,13 @@
   "appName": "RallyRibbon",
   "school": "Northern Secondary School",
   "edition": "Prom · Unofficial example",
-  "venue": "Sample venue · To be confirmed",
+  "venue": "Venue to be confirmed",
   "demo": true,
   "timeZone": "America/Toronto",
-  "startDate": "2027-06-18",
-  "endDate": "2027-06-18",
+  "startDate": "2027-06-10",
+  "endDate": "2027-06-10",
   "welcome": "Vogue",
-  "intro": "A fashion magazine–inspired prom in Toronto. This independent example uses a sample date and schedule. Check the school’s announcements for confirmed details.",
+  "intro": "A fashion magazine–inspired prom in Toronto. Northern’s calendar lists June 10, 2027. Times and activities are suggestions. Check the school’s announcements for details.",
   "themeIdea": "Black ink, ivory paper and a crimson rose",
   "ink": "#21181a",
   "paper": "#faf7ef",
@@ -22,7 +22,7 @@
     {
       "id": "stop-1",
       "title": "Red carpet & portraits",
-      "date": "2027-06-18",
+      "date": "2027-06-10",
       "start": "18:00",
       "end": "19:00",
       "category": "Arrival",
@@ -32,7 +32,7 @@
     {
       "id": "stop-2",
       "title": "Dinner",
-      "date": "2027-06-18",
+      "date": "2027-06-10",
       "start": "19:00",
       "end": "20:15",
       "category": "Food",
@@ -42,7 +42,7 @@
     {
       "id": "stop-3",
       "title": "Cover shoot",
-      "date": "2027-06-18",
+      "date": "2027-06-10",
       "start": "20:15",
       "end": "20:30",
       "category": "Photos",
@@ -52,7 +52,7 @@
     {
       "id": "stop-4",
       "title": "Dance floor opens",
-      "date": "2027-06-18",
+      "date": "2027-06-10",
       "start": "20:30",
       "end": "22:45",
       "category": "Music",
@@ -62,7 +62,7 @@
     {
       "id": "stop-5",
       "title": "Last dance & pickup",
-      "date": "2027-06-18",
+      "date": "2027-06-10",
       "start": "22:45",
       "end": "23:00",
       "category": "Departure",
@@ -85,6 +85,10 @@
     }
   ],
   "resources": [
+    {
+      "label": "Northern’s community calendar · June 2027",
+      "url": "https://docs.google.com/document/d/1TjqfrEakEx0hqi9JsBhPQ-mvxR_oHg3SCbLod-hVuDI/edit"
+    },
     {
       "label": "Northern Student Activities Council",
       "url": "https://www.instagram.com/sacnss/"

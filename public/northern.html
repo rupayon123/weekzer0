@@ -173,7 +173,7 @@ footer p{max-width:76ch}
 </svg>
 <p>Prom<span>Edition</span></p>
 </div>
-<div class="dateblock"><div><b id="day">Date to come</b><small id="hours">6–11 PM · Sample hours</small></div><div><b id="venue">Venue to come</b><small id="meet">Toronto, Ontario</small></div></div>
+<div class="dateblock"><div><b id="day">June 10, 2027</b><small id="hours">6–11 PM · Proposed hours</small></div><div><b id="venue">Venue to come</b><small id="meet">Toronto, Ontario</small></div></div>
 <div class="issue">Design concept &nbsp; / &nbsp; No entry privileges</div>
 </figure>
 <section class="panel">
@@ -187,8 +187,8 @@ footer p{max-width:76ch}
 <h2 tabindex="-1">A night in <em>Vogue.</em></h2>
 <div class="actions"><button class="primary" data-open="plan">Plan my night <span aria-hidden="true">↗</span></button><button class="alt" data-open="ticket">Try a sample pass</button></div>
 <p class="bodycopy">A red carpet, a cover shoot with your friends and a final song together. Pick your moments and make a plan for the ride home.</p>
-<div class="updates"><strong>Before you make plans</strong>
-<span class="small">This is an independent concept. The date, venue, programme and ticket arrangements have not been confirmed by Northern.</span></div>
+<div class="updates"><strong>Thursday, June 10, 2027</strong>
+<span class="small"><a href="https://docs.google.com/document/d/1TjqfrEakEx0hqi9JsBhPQ-mvxR_oHg3SCbLod-hVuDI/edit" rel="noopener noreferrer" target="_blank">Northern’s calendar</a> lists the prom date. The Vogue design and schedule are examples. Confirm hours, venue and ticket arrangements with the school.</span><button id="calendar" class="share">Save June 10 to calendar</button></div>
 <p class="small">On the organizing team? Customize the cover, adjust the timing and print a draft. Changes stay in this tab.</p>
 <div class="actions"><button data-open="edit" class="alt">Customize cover</button><button id="share" class="share">Share example</button></div>
 <p class="status" id="share-status" role="status"></p>
@@ -218,10 +218,10 @@ footer p{max-width:76ch}
 <section id="edit" hidden>
 <p class="label">Cover studio &nbsp; / &nbsp; Private draft</p>
 <h2 tabindex="-1">Make it yours</h2>
-<p class="bodycopy">Try different hours and a new colour. Use example details only. Leave the date and venue blank until you know them.</p>
+<p class="bodycopy">Try different hours and a new colour. Use example details only. The school date is filled in. You can change it for your own draft.</p>
 <form id="design" style="margin-top:19px">
 <label class="wide">Cover palette<select id="colour"><option value="red">Crimson & ivory</option><option value="black">Noir & silver</option><option value="plum">Plum & blush</option></select></label>
-<label class="wide">Date (optional)<input id="date" type="date" min="2026-01-01" max="2099-12-31"></label>
+<label class="wide">Date (optional)<input id="date" type="date" value="2027-06-10" min="2026-01-01" max="2099-12-31"></label>
 <label class="wide">Venue (optional)<input id="place" placeholder="Venue to come" maxlength="55" autocomplete="off"></label>
 <label>Doors open<input id="start" type="time" value="18:00" required></label>
 <label>Finish<input id="end" type="time" value="23:00" required></label>
@@ -230,7 +230,7 @@ footer p{max-width:76ch}
 </form>
 <p class="status" role="status" id="edit-status"></p>
 <details><summary>Use in RallyRibbon</summary>
-<p class="small">Choose a sample date and venue. Save the guide and use Guides → Open a guide file in the full app. It includes the schedule and checklist. Issue real passes only through an authorized organizer’s desk.</p>
+<p class="small">Choose a date and sample venue. Save the guide and use Guides → Open a guide file in the full app. It includes the schedule and checklist. Issue real passes only through an authorized organizer’s desk.</p>
 <button id="export" class="share">Save sample guide</button></details>
 </section>
 <noscript><p>Open the file in a browser with JavaScript enabled to use the schedule and customize the cover.</p></noscript>
@@ -2503,7 +2503,7 @@ const stringToBytes = qrcode.stringToBytes;
 </script>
 <script>
 'use strict';
-const sample={"version":1,"id":"northern-vogue-sample","kind":"school","format":"prom","appName":"RallyRibbon","school":"Northern Secondary School","edition":"Prom · Unofficial example","venue":"Sample venue · To be confirmed","demo":true,"timeZone":"America/Toronto","startDate":"2027-06-18","endDate":"2027-06-18","welcome":"Vogue","intro":"A fashion magazine–inspired prom in Toronto. This independent example uses a sample date and schedule. Check the school’s announcements for confirmed details.","themeIdea":"Black ink, ivory paper and a crimson rose","ink":"#21181a","paper":"#faf7ef","accent":"#951328","featuredEvent":"stop-1","events":[{"id":"stop-1","title":"Red carpet & portraits","date":"2027-06-18","start":"18:00","end":"19:00","category":"Arrival","location":"Sample venue · To be confirmed","description":"Get your ticket ready and meet your friends by the photo backdrop."},{"id":"stop-2","title":"Dinner","date":"2027-06-18","start":"19:00","end":"20:15","category":"Food","location":"Sample venue · To be confirmed","description":"Find your table. Check ingredients with the catering team."},{"id":"stop-3","title":"Cover shoot","date":"2027-06-18","start":"20:15","end":"20:30","category":"Photos","location":"Sample venue · To be confirmed","description":"Meet at the photo wall for an optional group portrait."},{"id":"stop-4","title":"Dance floor opens","date":"2027-06-18","start":"20:30","end":"22:45","category":"Music","location":"Sample venue · To be confirmed","description":"Join the dance floor or find a quiet place to catch up."},{"id":"stop-5","title":"Last dance & pickup","date":"2027-06-18","start":"22:45","end":"23:00","category":"Departure","location":"Sample venue · To be confirmed","description":"Collect your things and check your agreed pickup point."}],"checklist":[{"id":"task-1","label":"Save your ticket on your own phone"},{"id":"task-2","label":"Confirm the date, venue and guest policy with the organizer"},{"id":"task-3","label":"Confirm your ride and pickup spot"}],"resources":[{"label":"Northern Student Activities Council","url":"https://www.instagram.com/sacnss/"},{"label":"School announcements","url":"https://schoolweb.tdsb.on.ca/northernss/"}]};
+const sample={"version":1,"id":"northern-vogue-sample","kind":"school","format":"prom","appName":"RallyRibbon","school":"Northern Secondary School","edition":"Prom · Unofficial example","venue":"Venue to be confirmed","demo":true,"timeZone":"America/Toronto","startDate":"2027-06-10","endDate":"2027-06-10","welcome":"Vogue","intro":"A fashion magazine–inspired prom in Toronto. Northern’s calendar lists June 10, 2027. Times and activities are suggestions. Check the school’s announcements for details.","themeIdea":"Black ink, ivory paper and a crimson rose","ink":"#21181a","paper":"#faf7ef","accent":"#951328","featuredEvent":"stop-1","events":[{"id":"stop-1","title":"Red carpet & portraits","date":"2027-06-10","start":"18:00","end":"19:00","category":"Arrival","location":"Sample venue · To be confirmed","description":"Get your ticket ready and meet your friends by the photo backdrop."},{"id":"stop-2","title":"Dinner","date":"2027-06-10","start":"19:00","end":"20:15","category":"Food","location":"Sample venue · To be confirmed","description":"Find your table. Check ingredients with the catering team."},{"id":"stop-3","title":"Cover shoot","date":"2027-06-10","start":"20:15","end":"20:30","category":"Photos","location":"Sample venue · To be confirmed","description":"Meet at the photo wall for an optional group portrait."},{"id":"stop-4","title":"Dance floor opens","date":"2027-06-10","start":"20:30","end":"22:45","category":"Music","location":"Sample venue · To be confirmed","description":"Join the dance floor or find a quiet place to catch up."},{"id":"stop-5","title":"Last dance & pickup","date":"2027-06-10","start":"22:45","end":"23:00","category":"Departure","location":"Sample venue · To be confirmed","description":"Collect your things and check your agreed pickup point."}],"checklist":[{"id":"task-1","label":"Save your ticket on your own phone"},{"id":"task-2","label":"Confirm the date, venue and guest policy with the organizer"},{"id":"task-3","label":"Confirm your ride and pickup spot"}],"resources":[{"label":"Northern’s community calendar · June 2027","url":"https://docs.google.com/document/d/1TjqfrEakEx0hqi9JsBhPQ-mvxR_oHg3SCbLod-hVuDI/edit"},{"label":"Northern Student Activities Council","url":"https://www.instagram.com/sacnss/"},{"label":"School announcements","url":"https://schoolweb.tdsb.on.ca/northernss/"}]};
 const byId=id=>document.getElementById(id);
 const template=sample.events;
 byId('return-guide').hidden=location.hash!=='#from-guide';
@@ -2539,12 +2539,14 @@ function refresh(){
   put('edit-status','');
   const shortHours=localTime(start)+' – '+localTime(end);
   put('day',showDate(date));put('venue',venue||'Venue to come');
-  put('hours',shortHours+' · Draft');put('meet',pickup?'Pickup · '+pickup:'Toronto, Ontario');
+  put('hours',shortHours+' · Proposed');put('meet',pickup?'Pickup · '+pickup:'Toronto, Ontario');
   put('pass-details',showDate(date)+' · '+shortHours+' · '+(venue||'Venue to come'));
   const edges=[0,60,135,150,285,300].map(n=>clock(from+Math.round(span*n/300)));
   const events=template.map((event,i)=>({...event,date,start:edges[i],end:edges[i+1],location:venue,
     description:i===4&&pickup?'Suggested pickup point · '+pickup:event.description}));
-  guide={...sample,startDate:date,endDate:date,venue,events,paper,ink,accent,themeIdea:byId('colour').selectedOptions[0].textContent};
+  guide={...sample,startDate:date,endDate:date,venue,events,paper,ink,accent,
+    intro:date===sample.startDate?sample.intro:'Custom prom mockup. Confirm the date, venue and hours with the organizer.',
+    themeIdea:byId('colour').selectedOptions[0].textContent};
   byId('slots').replaceChildren();
   for(const item of events){
     const row=document.createElement('li');row.className='listing';
@@ -2601,6 +2603,17 @@ byId('save-plan').onclick=()=>{
     'Toronto time','',...(selected.length?selected:guide.events).map(ev=>localTime(ev.start)+'  '+ev.title+' — '+ev.description),
     '',...guide.checklist.map(item=>(byId('task-'+item.id).checked?'[x] ':'[ ] ')+item.label),
   ].join('\n'),'plan-status');
+};
+// The school calendar gives a day, with no start time, end time or venue.
+byId('calendar').onclick=()=>{
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RallyRibbon//Northern Sample//EN','CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT','UID:northern-prom-20270610@rallyribbon.invalid','DTSTAMP:'+stamp,
+    'DTSTART;VALUE=DATE:20270610','DTEND;VALUE=DATE:20270611','SUMMARY:Northern Secondary School prom',
+    'DESCRIPTION:Date from the school calendar. Time and venue unconfirmed.',
+    'URL:https://schoolweb.tdsb.on.ca/northernss/','TRANSP:TRANSPARENT','STATUS:TENTATIVE',
+    'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  download('northern-prom-june-10.ics','text/calendar;charset=utf-8',ics,'share-status');
 };
 byId('share').onclick=async()=>{
   if(location.protocol!=='https:'){put('share-status','Share the original preview link or the downloaded example file.');return;}

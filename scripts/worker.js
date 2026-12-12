@@ -22,7 +22,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
   const navigation = request.mode === 'navigate' && [scope, index].includes(request.url.split(/[?#]/, 1)[0]);
-  const url = navigation ? index : request.url;
+  const url = navigation ? index : request.url.split('#')[0];
   if (!navigation && !assets.has(url)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
