@@ -1,4 +1,5 @@
 import { element as h, icon, link } from './elements.js';
+import { imageTypes, images, inlineImage, resizeImage } from './artwork.js';
 import { occasions, colours } from './occasion.js';
 import { validateCampus, matchesAdmission } from './model.js';
 
@@ -10,13 +11,6 @@ const palettes = [
   ['Maroon and gold', '#d89b2c', '#451a2c', '#fff8ea'],
 ];
 const defaultAccent = palettes[0][1];
-const imageTypes = 'image/png,image/jpeg,image/webp';
-const images = [
-  ['logo', 'Event logo', 320, 320, 160_000, 'image/webp'],
-  ['cover', 'Cover photo', 1280, 800, 640_000, 'image/jpeg'],
-];
-const inlineImage = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
-
 const schoolFields = [
   ['school', 'Host, group or school', 'text', true, 80], ['kind', 'Host type', 'select'],
   ['startDate', 'First date', 'date', true], ['endDate', 'Last date', 'date', true],
@@ -74,48 +68,6 @@ function blankEdition() {
 function slug(value) {
   return value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64).replace(/-$/, '');
-}
-
-async function resizeImage(file, maxWidth, maxHeight, limit, outputType) {
-  if (file.size > 12_000_000) throw new Error('Choose an image under 12 MB.');
-  const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
-  const matches = (offset, bytes) => bytes.every((byte, index) => header[offset + index] === byte);
-  const raster = matches(0, [137, 80, 78, 71, 13, 10, 26, 10])
-    || matches(0, [255, 216, 255])
-    || (matches(0, [82, 73, 70, 70]) && matches(8, [87, 69, 66, 80]));
-  if (!raster) throw new Error('Choose a PNG, JPEG or WebP image.');
-  const url = URL.createObjectURL(file);
-  const canvas = document.createElement('canvas');
-  try {
-    const image = new Image();
-    image.src = url;
-    await image.decode();
-    const { naturalWidth: width, naturalHeight: height } = image;
-    if (!width || !height || width * height > 32_000_000) {
-      throw new Error('Choose an image smaller than 32 megapixels.');
-    }
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('Image editing is unavailable in this browser.');
-    let scale = Math.min(1, maxWidth / width, maxHeight / height);
-    for (let attempt = 0; attempt < 8; attempt++, scale *= 0.75) {
-      canvas.width = Math.max(1, Math.floor(width * scale));
-      canvas.height = Math.max(1, Math.floor(height * scale));
-      if (outputType === 'image/jpeg') {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-      const encoded = canvas.toDataURL(outputType, 0.82);
-      if (encoded.length <= limit && inlineImage.test(encoded)) return encoded;
-    }
-
-    throw new Error('Choose a smaller image.');
-  } finally {
-    URL.revokeObjectURL(url);
-    canvas.width = 1;
-    canvas.height = 1;
-  }
 }
 
 export function editor(initial, showPreview, { examples = [], native = false } = {}) {
@@ -323,7 +275,8 @@ export function editor(initial, showPreview, { examples = [], native = false } =
       ...palettes.map(([label], index) => h('option', { value: String(index) }, label)));
     preset.addEventListener('change', () => {
       if (!preset.value) return;
-      const [, accent, ink, paper] = palettes[Number(preset.value)];
+      const [name, accent, ink, paper] = palettes[Number(preset.value)];
+      if(name==='Vogue' || branding.controls.themeIdea.value==='Vogue')branding.controls.themeIdea.value=name;
       branding.controls.accent.value = accent;
       branding.controls.ink.value = ink;
       branding.controls.paper.value = paper;

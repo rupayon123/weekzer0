@@ -2,6 +2,10 @@
 
 ![Sample prom invitation](Prom.svg)
 
+## Make an event your own
+
+Choose **Use this theme for my event** from the Northern cover, or start in [the studio](Studio.html#vogue). The Vogue rose design works across all nine occasions. Try **Custom**, enter a club or school name, change the venue and add one activity per line. Up to 24 activities fit in a single day, with at least five minutes each. You can also use a logo or cover photo. The images stay in your browser until you share a file. Share or copy the schedule as text, or save the invitation or guide. Each new file starts with the sample label enabled.
+
 ## Start with prom
 
 1. In the [standalone studio](Studio.html), choose **Download raw file** on GitHub and open the HTML file. In the full app choose **Plan an event → Prom**.

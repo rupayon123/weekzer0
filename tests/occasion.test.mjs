@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { occasions, planOccasion } from '../public/occasion.js';
+import { occasions, colours, planOccasion } from '../public/occasion.js';
 import { admissionFor, matchesAdmission, publicEdition, validateCampus } from '../public/model.js';
 
 function make(template, changes={}) {
@@ -32,6 +32,19 @@ for (const template of occasions) {
     assert.throws(()=>make(template,{start:'22:00',end:'01:00'}));
   });
 }
+
+test('a reusable theme and custom schedule work on every occasion',()=>{
+  const palette=colours.findIndex(c=>c.title==='Vogue');
+  for(const template of occasions){
+    const guide=make(template,{palette,activities:'Open\n\nMiddle\r\nClose',start:'16:00',end:'19:00'});
+    assert.equal(guide.themeIdea,'Vogue');
+    assert.deepEqual(guide.events.map(e=>e.title),['Open','Middle','Close']);
+    assert.deepEqual(guide.events.map(e=>e.start),['16:00','17:00','18:00']);
+    assert.equal(guide.events.at(-1).end,'19:00');
+    assert.throws(()=>make(template,{activities:'Activity\n'.repeat(25)}));
+    assert.throws(()=>make(template,{activities:'a'.repeat(101)}));
+  }
+});
 
 test('occasion validation requires an admission venue, an activity, one day and a public link',()=>{
   const guide=make(occasions[0]);

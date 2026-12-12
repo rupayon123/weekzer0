@@ -39,7 +39,7 @@
 .rr-studio .rr-button:hover{border-color:var(--rr-dark);background:#faf3ff}
 .rr-studio .rr-button[aria-pressed=true],.rr-studio .rr-primary{background:var(--rr-dark);color:white;border-color:var(--rr-dark)}
 .rr-studio .rr-primary:hover{background:#59327a}
-.rr-studio .rr-formats .rr-button[aria-pressed=true]::before{content:'✦';font-size:1.08rem;color:var(--rr-pink)}
+.rr-studio .rr-formats .rr-button[aria-pressed=true]::before{content:'';height:7px;width:7px;border-radius:50%;background:var(--rr-pink)}
 .rr-columns{display:grid;align-items:start;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(22px,4vw,58px)}
 .rr-inputs,.rr-schedule{background:var(--rr-white);border-radius:20px;border:1px solid var(--rr-line);padding:clamp(18px,2.4vw,31px);min-width:0}
 .rr-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}
@@ -49,6 +49,21 @@
   width:100%;min-width:0;max-width:100%;padding:10px;margin-top:5px;min-height:46px;font-size:1rem;font-weight:450;line-height:1.35}
 .rr-fields textarea{resize:vertical}
 .rr-studio .rr-label{margin:18px 0 9px}
+.rr-studio .rr-choice{display:grid;align-items:start;grid-template-columns:6rem minmax(0,1fr);gap:13px;margin:24px 0}
+.rr-choice .rr-label{margin:12px 0 0}
+.rr-choice .rr-formats{margin:0}
+.rr-choice .rr-swatches .rr-button{font-size:.89rem}
+.rr-fields+.rr-help{margin-top:10px}
+.rr-studio .rr-fashion{border:1px solid var(--rr-ink);border-radius:0}
+.rr-fashion .rr-poster{display:flex;flex-direction:column;align-items:stretch;background:var(--rr-paper);color:var(--rr-ink);gap:8px}
+.rr-fashion .rr-poster::before,.rr-fashion .rr-stub::before,.rr-fashion .rr-stub::after{display:none}
+.rr-fashion .rr-poster h2{order:1;max-width:100%;margin:4px 0 -14px;color:var(--rr-ink);font:400 clamp(2rem,4.1vw,3.8rem)/.94 Didot,"Bodoni 72",Georgia,serif;letter-spacing:-.06em;text-transform:uppercase}
+.rr-fashion .rr-poster .rr-cap:first-child{order:0;border-block:1px solid;padding-block:9px}
+.rr-fashion .rr-proof-art{order:2;margin:0;height:clamp(140px,16vw,218px)}
+.rr-fashion .rr-poster p{order:4}
+.rr-fashion .rr-poster p.rr-cap{order:3;color:var(--rr-accent)}
+.rr-fashion .rr-stub{border:none;border-top:1px solid var(--rr-ink);border-radius:0}
+@media(max-width:720px){.rr-studio .rr-choice{grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 19px}.rr-choice .rr-label{margin-top:5px}.rr-choice .rr-formats,.rr-choice .rr-swatches{min-width:0;flex-wrap:nowrap;overflow-x:auto;padding:5px;scroll-snap-type:x proximity}.rr-choice .rr-button{white-space:nowrap;scroll-snap-align:start}.rr-choice .rr-swatches .rr-button{font-size:.79rem}}
 .rr-swatches .rr-button{font-size:.81rem;padding:7px 12px}
 .rr-swatches span{display:block;width:23px;height:23px;border-radius:50%;border:1px solid #fff7}
 .rr-studio .rr-swatches [aria-pressed=true]{box-shadow:inset 0 0 0 2px #40285d;color:#271943;background:#f4eefa}
@@ -78,15 +93,28 @@
 .rr-run{padding:0;list-style:none}
 .rr-run li{display:grid;grid-template-columns:6rem minmax(0,1fr);row-gap:8px;padding:10px 0;border-top:1px solid #e4dcea;font-weight:650}
 .rr-run time{font-size:.9rem;font-weight:550;color:var(--rr-dim);font-variant-numeric:tabular-nums}
+.rr-studio .rr-button[hidden],.rr-studio .rr-jump{display:none}
+.rr-art{margin-top:18px;border-block:1px solid var(--rr-line);padding:4px 0}
+.rr-art summary{cursor:pointer;padding:12px 0;font-weight:700}
+.rr-upload{margin:16px 0;display:grid;gap:6px;justify-items:start;min-width:0}
+.rr-upload label{font-size:.94rem;font-weight:650;min-width:0;width:100%}
+.rr-upload input{margin-top:7px;width:100%;display:block;padding:9px;border:1px solid #9589aa;border-radius:8px}
+.rr-proof{scroll-margin-top:80px;min-width:0}
+.rr-logotype{display:block;object-fit:contain;height:52px;width:100%;margin-bottom:8px}
+.rr-poster .rr-photo{border-radius:7px;margin-block:12px 8px;object-fit:cover}
+.rr-fashion .rr-poster .rr-photo{border-radius:0;margin-top:20px}
+.rr-hint textarea{display:block;width:100%;font-size:16px}
 @media(max-width:800px){
+  .rr-studio .rr-jump{display:inline-flex}
+  .rr-columns>.rr-jump{justify-self:start;margin-bottom:-9px;grid-row:1}
   .rr-columns{grid-template-columns:1fr}
   .rr-studio .rr-formats{gap:7px}
   .rr-formats .rr-button{padding:9px 12px}
   .rr-proof-art{height:146px}
   .rr-preview{display:contents}
-  .rr-proof{grid-row:1}
-  .rr-inputs{grid-row:2}
-  .rr-schedule{margin-top:0;grid-row:3}
+  .rr-proof{grid-row:2}
+  .rr-inputs{grid-row:3}
+  .rr-schedule{margin-top:0;grid-row:4}
   .rr-poster{padding:19px 17px 24px}
   .rr-stub{padding:16px 19px}
 }
@@ -103,7 +131,7 @@
 }
 @media print{
   body:has(.rr-studio){background:white;padding:0}
-  body:has(.rr-studio) :is(header,footer,.skip,#fresh-version,.rr-heading,.rr-formats,.rr-inputs,.rr-schedule,.rr-credit){display:none!important}
+  body:has(.rr-studio) :is(header,footer,.skip,#fresh-version,.rr-heading,.rr-choice,.rr-jump,.rr-inputs,.rr-schedule,.rr-credit){display:none!important}
   body:has(.rr-studio) :is(main,.rr-columns,.rr-preview){display:block;margin:0 auto;width:100%;padding:0}
   .rr-proof{max-width:122mm;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid;box-shadow:none}
   .rr-proof-art{height:48mm}
@@ -111,9 +139,9 @@
 }
 
 .rr-concept a{display:inline-flex;align-items:center;gap:12px;min-height:46px;font-weight:700;margin-bottom:10px}
-:root[data-northern=true] .hero{background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:0}
-:root[data-northern=true] .hero h1{font-family:Didot,"Bodoni 72","Times New Roman",serif;font-style:normal;text-transform:uppercase;font-size:clamp(2.9rem,7.5vw,6.25rem);letter-spacing:-.08em}
-:root[data-northern=true] .hero .primary{background:var(--ink);color:white;border-radius:0}
-:root[data-northern=true] .hero .primary:hover{background:var(--blue);color:white}
-:root[data-northern=true] .hero :is(.eyebrow svg,.hero-actions a:not(.button)){color:var(--blue)}
-@media(min-width:671px){:root[data-northern=true] .hero-copy{padding-inline:3%}}
+:root[data-editorial=true] .hero{background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:0}
+:root[data-editorial=true] .hero h1{font-family:Didot,"Bodoni 72","Times New Roman",serif;font-style:normal;text-transform:uppercase;font-size:clamp(2.9rem,7.5vw,6.25rem);letter-spacing:-.08em}
+:root[data-editorial=true] .hero .primary{background:var(--ink);color:white;border-radius:0}
+:root[data-editorial=true] .hero .primary:hover{background:var(--blue);color:white}
+:root[data-editorial=true] .hero :is(.eyebrow svg,.hero-actions a:not(.button)){color:var(--blue)}
+@media(min-width:671px){:root[data-editorial=true] .hero-copy{padding-inline:3%}}

@@ -30,6 +30,7 @@ if (errors.length) {
   await rm(outputDir, { recursive: true, force: true });
   await mkdir(outputDir, { recursive: true });
   await cp(publicDir, outputDir, { recursive: true, filter: path => path !== join(publicDir,'campus.json') && (campus.demo || path !== join(publicDir,'northern.html')) });
+  if (campus.demo) await cp(new URL('../docs/Studio.html',import.meta.url),join(outputDir,'studio.html'));
   await writeFile(join(outputDir, 'campus.json'), JSON.stringify(publicEdition(campus)));
   await writeFile(join(outputDir, 'editions.json'), JSON.stringify(examples.map(publicEdition)));
   const html = (await readFile(join(outputDir, 'index.html'), 'utf8'))

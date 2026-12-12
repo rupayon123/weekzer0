@@ -6,9 +6,15 @@
 
 ![Fictional Midnight Bloom prom invitation for Juniper High School](docs/Prom.svg)
 
-RallyRibbon is an open-source event guide for the web, iPhone and Android. The pilot opens on **Midnight Bloom**, a fictional prom. Start a graduation, wedding, party, meetup or community event in the invitation studio. Choose **Guides** for York University, a college, a high school and more. The York and Lassonde samples have no institutional affiliation or endorsement.
+RallyRibbon is an open-source event guide for the web, iPhone and Android. The pilot opens on **Midnight Bloom**, a fictional prom. Create a prom, graduation, wedding, party, meetup, fundraiser, sports or community event. Choose **Custom** to start with your own title and activities. Any occasion can use the **Vogue** rose cover or another palette, a photo and a logo. Choose **Guides** for York University, a college, a high school and more. The York and Lassonde samples have no institutional affiliation or endorsement.
 
-**Pilot status** — The source is ready for review. The new web and phone flows, issuer, Wallet signing and crowd capacity await verification. No live issuer or Wallet account is connected.
+**Pilot status** — See [hosted checks](https://github.com/rupayon123/weekzer0/actions/workflows/remote-tests.yml) for results by commit. The phone guides and organizer tools are prototypes. Load results are for isolated, synthetic traffic. No live issuer or Wallet account is connected.
+
+## Make it yours
+
+Open the [portable studio](docs/Studio.html) in a browser. Choose an occasion and theme, edit the details and enter an activity per line to build your own schedule. Use **Share details** or **Copy details** to share the text and times. **Save invitation** produces a standalone HTML invitation. **Save guide file** includes the schedule and checklist. Logo and cover processing stays in the browser. Use only public event information and approved artwork. Save before you close the tab.
+
+Developers can refresh the portable file with `node scripts/studio.mjs` after editing the source. Hosted checks verify that both versions match.
 
 ## Northern prom sample
 

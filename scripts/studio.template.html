@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RallyRibbon · Invitation studio</title>
+<style id="rr-style">/*RR_STYLE*/</style>
+<style>
+body{background:#faf7ff;color:#271943;margin:0;font:1rem/1.5 system-ui,sans-serif}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,header div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #dcd0e6;margin-bottom:26px}
+header div{font-size:1.46rem;font-weight:850;letter-spacing:-.055em}
+header svg{width:42px;height:42px}
+header p{font-size:.8rem;font-weight:670;margin:0}
+header p:before{content:"";display:inline-block;border:2px solid #136558;width:7px;height:7px;border-radius:50%;margin-right:7px}
+footer{font-size:.86rem;color:#5e526f;margin-top:32px;padding:18px 0 38px;border-top:1px solid #dcd0e6}
+</style>
+</head>
+<body>
+<header><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="17" fill="#281748"/><path fill="#fc72a8" d="M13 48 23 14h12L25 48l-7-4-5 4Z"/><path d="M23 14h15c18 0 15 24-2 24h-7l3-10h6c5 0 6-5 1-5H20Z" fill="#ffe9b6"/><path d="m29 38 3-10 20 22H39Z" fill="#ff9ac2"/><path d="M48 6q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7Z" fill="white"/></svg>RallyRibbon</div><p>Offline studio · No account</p></header>
+<main><noscript>Open this file in a browser with JavaScript enabled to customize your invitation. All changes stay on this device.</noscript></main>
+<footer>RallyRibbon · Open source under MIT. The starting details are fictional. This file creates invitations and guide files. Ticket issuing and check-in are separate tools in the full app.</footer>
+<script>
+'use strict';
+/*RR_SCRIPT*/
+document.querySelector('main').append(eventStudio({vogue:location.hash==='#vogue',inviteCSS:document.querySelector('#rr-style').textContent,art:/*RR_ART*/,rose:/*RR_ROSE*/}));
+</script>
+</body></html>

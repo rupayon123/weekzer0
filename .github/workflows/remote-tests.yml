@@ -28,6 +28,7 @@ jobs:
       - name: Check modules, school data and schedule behaviour
         run: |
           for f in public/*.js scripts/*.mjs issuer/*.mjs tests/ci/*.mjs; do node --check "$f"; done
+          node scripts/studio.mjs --check
           npm run check
           npm run build
       - name: Install the browser on the runner
@@ -45,7 +46,7 @@ jobs:
           node tests/ci/browser.mjs || failed=1
           node tests/ci/connected.mjs || failed=1
           exit "$failed"
-      - name: Read the public preview file once and compare to the checkout
+      - name: Compare both public previews with their source files
         if: always() && github.repository == 'rupayon123/weekzer0' && github.event_name == 'push'
         run: |
           # Ordinary read of public source. No browser, API calls or benchmark traffic here.
@@ -54,6 +55,12 @@ jobs:
             echo "Public preview matches this commit byte for byte: $url"
           else
             echo "::warning::The external preview could not be confirmed. Use the standalone HTML file."
+          fi
+          url="https://raw.githack.com/$GITHUB_REPOSITORY/$GITHUB_SHA/docs/Studio.html"
+          if curl --max-time 25 --fail --silent --show-error "$url" -o "$RUNNER_TEMP/studio-copy.html" && cmp -s docs/Studio.html "$RUNNER_TEMP/studio-copy.html"; then
+            echo "Public studio matches this commit byte for byte: $url"
+          else
+            echo "::warning::The external studio could not be confirmed. Use the standalone HTML file."
           fi
 
   tickets:

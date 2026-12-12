@@ -542,7 +542,8 @@ function render(focusHeading = false) {
   renderChrome();
   let content;
   if (route === 'create') {
-    studio ??= eventStudio({native,initial:campus.format,onEdit:data=>{
+    studio ??= eventStudio({native,initial:campus.format,
+      vogue:location.hash==='#create/vogue'||campus.id==='northern-vogue-sample'||campus.themeIdea==='Vogue',onEdit:data=>{
       if(getEditor().startOccasion(data)) go('setup');
     }});
     content=[studio];

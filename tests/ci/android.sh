@@ -17,7 +17,7 @@ if [[ ! -s "$ANDROID_AVD_HOME/wz_ci.ini" ]]; then
   printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/wz_ci.avd" > "$ANDROID_AVD_HOME/wz_ci.ini"
 fi
 emulator -list-avds | grep -Fx wz_ci
-emulator -avd wz_ci -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -camera-back none -camera-front none >"$RUNNER_TEMP/emulator.log" 2>&1 &
+emulator -avd wz_ci -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -feature -Vulkan -camera-back none -camera-front none >"$RUNNER_TEMP/emulator.log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 export ANDROID_SERIAL=emulator-5554
@@ -33,6 +33,7 @@ adb shell input keyevent 82
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -W -n org.weekzer0.template/.MainActivity
 for i in {1..20}; do
+  kill -0 "$pid" || { tail -30 "$RUNNER_TEMP/emulator.log"; exit 1; }
   adb shell uiautomator dump /sdcard/window.xml >/dev/null 2>&1 || true
   xml="$(adb exec-out cat /sdcard/window.xml 2>/dev/null || true)"
   if [[ "$xml" == *"Tickets"* && "$xml" == *"Schedule"* ]]; then

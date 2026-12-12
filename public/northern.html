@@ -186,6 +186,7 @@ footer p{max-width:76ch}
 <p class="label">Northern &nbsp; / &nbsp; The prom issue</p>
 <h2 tabindex="-1">A night in <em>Vogue.</em></h2>
 <div class="actions"><button class="primary" data-open="plan">Plan my night <span aria-hidden="true">↗</span></button><button class="alt" data-open="ticket">Try a sample pass</button></div>
+<a class="share" id="reuse" href="./studio.html#vogue">Use this theme for my event ↗</a>
 <p class="bodycopy">A red carpet, a cover shoot with your friends and a final song together. Pick your moments and make a plan for the ride home.</p>
 <div class="updates"><strong>Thursday, June 10, 2027</strong>
 <span class="small"><a href="https://docs.google.com/document/d/1TjqfrEakEx0hqi9JsBhPQ-mvxR_oHg3SCbLod-hVuDI/edit" rel="noopener noreferrer" target="_blank">Northern’s calendar</a> lists the prom date. The Vogue design and schedule are examples. Confirm hours, venue and ticket arrangements with the school.</span><button id="calendar" class="share">Save June 10 to calendar</button></div>
@@ -2507,6 +2508,9 @@ const sample={"version":1,"id":"northern-vogue-sample","kind":"school","format":
 const byId=id=>document.getElementById(id);
 const template=sample.events;
 byId('return-guide').hidden=location.hash!=='#from-guide';
+byId('reuse').href=location.hash==='#from-guide'?'./index.html#create/vogue':
+  location.hostname.endsWith('.githack.com')?'../docs/Studio.html#vogue':
+  location.protocol==='file:'?'./RallyRibbon-Studio.html#vogue':'./studio.html#vogue';
 const chosen=new Set();
 const tones={
   red:['#f9f6ee','#181515','#a80e25','none'],

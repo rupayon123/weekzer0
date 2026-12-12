@@ -1,3 +1,4 @@
+import { imageTypes, images, resizeImage } from './artwork.js';
 import { element as h } from './elements.js';
 import { dateLabel, timeLabel, validateCampus } from './model.js';
 
@@ -271,6 +272,125 @@ export const occasions = [
       "Prepare a demo if presenting",
       "Save your ticket if required"
     ]
+  },
+  {
+    "format": "sport",
+    "kind": "group",
+    "label": "Sports",
+    "title": "Friday Night Finals",
+    "host": "Hillside Athletics",
+    "venue": "West Gym",
+    "date": "2027-05-07",
+    "start": "17:00",
+    "end": "20:00",
+    "intro": "Wear team colours and join the school community for the final game.",
+    "theme": 3,
+    "items": [
+      [
+        "Doors open",
+        "Arrival",
+        "Find the entrance and your section.",
+        0
+      ],
+      [
+        "Warm-up",
+        "Sport",
+        "Cheer from the stands.",
+        20
+      ],
+      [
+        "Game time",
+        "Sport",
+        "Meet in the main gym.",
+        45
+      ],
+      [
+        "Team awards",
+        "Celebration",
+        "Stay for the season awards.",
+        155
+      ]
+    ],
+    "tasks": [
+      "Check spectator entry rules",
+      "Bring a water bottle",
+      "Plan your ride home"
+    ]
+  },
+  {
+    "format": "fundraiser",
+    "kind": "group",
+    "label": "Fundraiser",
+    "title": "Spring Benefit",
+    "host": "Campus Volunteer Club",
+    "venue": "Assembly Hall",
+    "date": "2027-05-14",
+    "start": "15:30",
+    "end": "18:00",
+    "intro": "Stop by for student performances and meet the volunteers behind our spring project.",
+    "theme": 2,
+    "items": [
+      [
+        "Welcome table",
+        "Arrival",
+        "Pick up the programme.",
+        0
+      ],
+      [
+        "Student showcase",
+        "Performance",
+        "Enjoy a short set by the student performers.",
+        30
+      ],
+      [
+        "Meet the volunteers",
+        "Social",
+        "Ask the host about the project and approved ways to contribute.",
+        105
+      ]
+    ],
+    "tasks": [
+      "Check the programme",
+      "Bring a reusable bag",
+      "Confirm the organizer’s approved donation method"
+    ]
+  },
+  {
+    "format": "custom",
+    "kind": "group",
+    "label": "Custom",
+    "title": "Your event",
+    "host": "Your group",
+    "venue": "Your venue",
+    "date": "2027-05-01",
+    "start": "15:00",
+    "end": "17:00",
+    "intro": "Replace this message with what guests need to know.",
+    "theme": 1,
+    "items": [
+      [
+        "Welcome",
+        "Arrival",
+        "Meet the organizer at the entrance.",
+        0
+      ],
+      [
+        "Main activity",
+        "Programme",
+        "Follow the event programme.",
+        15
+      ],
+      [
+        "Wrap-up",
+        "Departure",
+        "Collect your belongings before leaving.",
+        110
+      ]
+    ],
+    "tasks": [
+      "Check the event details",
+      "Plan how to get there and back"
+    ]
   }
 ];
 export const colours = [
@@ -305,6 +425,14 @@ export const colours = [
     "paper": "#f5f7ff",
     "ribbon": "#a5dcff",
     "foil": "#ffe680"
+  },
+  {
+    "title": "Vogue",
+    "accent": "#99162d",
+    "ink": "#1c1618",
+    "paper": "#f9f6ee",
+    "ribbon": "#a40021",
+    "foil": "#2a171a"
   }
 ];
 
@@ -330,6 +458,14 @@ const clock = minute => [Math.floor(minute/60),minute%60].map(n=>String(n).padSt
 // Keep the proposed running order proportional when the host changes the hours.
 // Boundaries are shared by adjacent activities, never rounded independently.
 export function planOccasion(template, data, id) {
+  const custom=(data.activities||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  if(custom.length>24 || custom.some(name=>name.length>100))throw Error('Use up to 24 activities, each under 101 characters.');
+  if(custom.length){
+    const span=minutes(template.end)-minutes(template.start);
+    template={...template,items:custom.map((name,i)=>[
+      name,'Programme','Part of '+data.title+'.',span*i/custom.length,
+    ])};
+  }
   const {date, start, end, host, venue, title, timeZone, note} = data;
   const opening=minutes(start), duration=minutes(end)-opening;
   if (!Number.isInteger(duration) || duration<template.items.length*5) {
@@ -345,6 +481,7 @@ export function planOccasion(template, data, id) {
   boundaries.push(opening+duration);
   const {accent,ink,paper,title:themeIdea}=colours[Number(data.palette)];
   const guide={
+    ...(data.cover?{cover:data.cover}:{}),...(data.logo?{logo:data.logo}:{}),
     version:1,id,kind:template.kind,format:template.format,appName:'RallyRibbon',
     school:host,edition:template.label,venue,demo:data.sample,timeZone,startDate:date,endDate:date,
     welcome:title,intro:note,themeIdea,ink,paper,accent,featuredEvent:'stop-1',
@@ -359,15 +496,18 @@ export function planOccasion(template, data, id) {
   return guide;
 }
 
-export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',initial='prom',inviteCSS}={}) {
+export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',initial='prom',inviteCSS,vogue=false,rose='./assets/northern.svg'}={}) {
   const root=h('section',{class:'rr-studio'});
   const fields={};
   const inputs=h('form',{class:'rr-inputs',autocomplete:'off'});
   const examples=h('div',{class:'rr-formats',role:'group','aria-label':'Occasion'});
   const hints=h('p',{class:'rr-hint',role:'status',tabindex:'-1'});
-  const preview=h('div',{class:'rr-proof'});
+  const preview=h('div',{class:'rr-proof',tabindex:'-1','aria-label':'Invitation preview'});
   const timeline=h('ol',{class:'rr-run'});
   const state=new Map();
+  const artwork={};
+  let pending=0;
+  let selectedStyle=vogue?colours.findIndex(c=>c.title==='Vogue'):null;
   let current;
   let guide;
   const btn=(label,click,style='')=>h('button',{type:'button',class:'rr-button '+style,onclick:click},label);
@@ -375,13 +515,13 @@ export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',ini
   const sample=h('input',{type:'checkbox'});
   const field=(key,caption,type='text',max=100,full=false)=>{
     const node=h(type==='textarea'?'textarea':'input',{...(type==='textarea'?{rows:3}:{type}),
-      required:'',maxlength:max,...(type==='date'?{min:'1000-01-01',max:'9999-12-31'}:{})});
+      ...(key==='activities'?{}:{required:''}),maxlength:max,...(type==='date'?{min:'1000-01-01',max:'9999-12-31'}:{})});
     fields[key]=node;
     return h('label',{class:full?'rr-wide':''},caption,node);
   };
   function values() {
     return {...Object.fromEntries(Object.entries(fields).map(([key,value])=>[key,value.value.trim()])),
-      palette: Number(themes.dataset.palette),sample:sample.checked};
+      ...artwork,palette: Number(themes.dataset.palette),sample:sample.checked};
   }
   const announce=(message,focus=false)=>{
     hints.textContent=message;
@@ -390,15 +530,17 @@ export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',ini
   function update(){
     const data=values();
     const style=colours[data.palette];
-    for(const [index,button] of [...themes.children].entries()) button.setAttribute('aria-pressed',String(index===data.palette));
+    const fashion=style.title==='Vogue';
+    preview.classList.toggle('rr-fashion',fashion);
+    for(const button of themes.children)button.setAttribute('aria-pressed',String(Number(button.dataset.paletteIndex)===data.palette));
     for(const button of examples.children)button.setAttribute('aria-pressed',String(button.dataset.format===current.format));
     for(const key of ['accent','ink','paper','foil','ribbon'])preview.style.setProperty('--rr-'+key,style[key]);
     const date=/^\d{4}-\d{2}-\d{2}$/.test(data.date)?dateLabel(data.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'Set a date';
     const hours=data.start && data.end?timeLabel(data.start)+' – '+timeLabel(data.end):'Set the hours';
     preview.replaceChildren(
       h('div',{class:'rr-poster'},
-        h('div',{class:'rr-cap'},data.host||'Host'),
-        h('img',{src:occasionArt(current.format,art),alt:'',class:'rr-proof-art'}),
+        h('div',{class:'rr-cap'},data.logo&&h('img',{class:'rr-logotype',src:data.logo,alt:''}),data.host||'Host'),
+        h('img',{src:data.cover||(fashion?rose:occasionArt(current.format,art)),alt:'',class:'rr-proof-art'+(data.cover?' rr-photo':'')}),
         h('p',{class:'rr-cap'},current.label),h('h2',{},data.title||'Your event'),
         h('p',{class:'rr-when'},date),h('p',{},hours+' · '+(data.venue||'Venue'))),
       h('div',{class:'rr-stub'},h('p',{},data.note),
@@ -417,17 +559,60 @@ export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',ini
     if(!state.has(template.format)){
       const suffix=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
       state.set(template.format,{id:template.format+'-'+suffix,data:{
-        ...template,note:template.intro,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',
+        ...template,activities:'',note:template.intro,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',
         palette:template.theme,sample:true,
       }});
     }
     const data=state.get(template.format).data;
     for(const [key,field] of Object.entries(fields))field.value=data[key];
-    themes.dataset.palette=String(data.palette);
+    themes.dataset.palette=String(selectedStyle??data.palette);
     sample.checked=data.sample;
     update();
   }
+  function artworkControl([key,label,w,height,limit,type]){
+    const input=h('input',{type:'file',accept:imageTypes});
+    const feedback=h('span',{class:'rr-help',role:'status'});
+    const remove=btn('Remove '+label.toLowerCase(),()=>{
+      delete artwork[key];input.value='';feedback.textContent='';remove.hidden=true;update();
+    });
+    remove.hidden=true;
+    input.addEventListener('change',async()=>{
+      const file=input.files[0];
+      if(!file)return;
+      pending++;input.disabled=true;remove.disabled=true;
+      feedback.textContent='Preparing image…';
+      try {
+        artwork[key]=await resizeImage(file,w,height,limit,type);
+        feedback.textContent='Image added on this device.';
+        remove.hidden=false;
+      } catch (error) {
+        feedback.textContent=error.message;
+      } finally {
+        pending--;input.disabled=false;remove.disabled=false;input.value='';update();
+      }
+    });
+    return h('div',{class:'rr-upload'},h('label',{},label,input),feedback,remove);
+  }
+  async function shareDetails(item){
+    const details=[(item.demo?'Sample · ':'')+item.welcome,item.school,
+      dateLabel(item.startDate,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),
+      timeLabel(item.events[0].start)+' – '+timeLabel(item.events.at(-1).end)+' · '+item.timeZone,
+      item.venue,item.intro,'',...item.events.map(e=>timeLabel(e.start)+' · '+e.title),
+      '','Invitation only. No admission code.'].join('\n');
+    if(navigator.share){
+      try {await navigator.share({title:item.welcome,text:details});return;}
+      catch(error){if(error.name==='AbortError')return;}
+    }
+    try {await navigator.clipboard.writeText(details);announce('Invitation and schedule copied.',true);}
+    catch {
+      const text=h('textarea',{readonly:'',rows:8,'aria-label':'Copy these invitation details'});
+      text.value=details;
+      hints.replaceChildren('Select and copy the invitation and schedule below.',text);
+      text.focus();text.select();
+    }
+  }
   function use(callback){
+    if(pending){announce('Wait for the images to finish processing.',true);return;}
     if(!inputs.reportValidity())return;
     update();
     if(!guide){hints.focus();return;}
@@ -453,7 +638,9 @@ export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',ini
     };
     try{
       const css=inviteCSS||await get('./occasion.css');
-      if(!copy.querySelector('img').getAttribute('src').startsWith('data:')) copy.querySelector('img').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(await get(art));
+      const image=copy.querySelector('.rr-proof-art');
+      const path=image.getAttribute('src');
+      if(!path.startsWith('data:'))image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(await get(path));
       const html='<!doctype html><html lang="en"><head><meta charset="utf-8">'+
         '<meta name="viewport" content="width=device-width,initial-scale=1">'+
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'">'+
@@ -464,40 +651,51 @@ export function eventStudio({onEdit,native=false,art='./assets/midnight.svg',ini
       announce('Invitation prepared. It contains only the invitation design and public event details.',true);
     }catch{announce('The invitation could not be saved. Use Print invitation to save a PDF instead.',true);}
   }
-  for(const option of occasions){
+  const ordered=[occasions[0],...occasions.filter(o=>o.format==='custom'),...occasions.slice(1).filter(o=>o.format!=='custom')];
+  for(const option of ordered){
     const button=btn(option.label,()=>choose(option));
     button.dataset.format=option.format;
     examples.append(button);
   }
   for(const [index,tone] of colours.entries()){
-    const button=btn(tone.title,()=>{themes.dataset.palette=String(index);update();});
+    const button=btn(tone.title,()=>{selectedStyle=index;themes.dataset.palette=String(index);update();});
     const chip=h('span',{'aria-hidden':'true'});
     chip.style.background='linear-gradient(125deg,'+tone.accent+' 55%,'+tone.ribbon+' 55%)';
     button.prepend(chip);
-    themes.append(button);
+    if(tone.title==='Vogue'&&vogue) themes.prepend(button);else themes.append(button);
+    button.dataset.paletteIndex=String(index);
   }
   inputs.append(h('div',{class:'rr-fields'},
     field('title','Event name','text',90,true),field('host','Host or group','text',80),field('venue','Venue'),
     field('date','Date','date'),field('timeZone','Time zone','text',80),
     field('start','Doors open','time'),field('end','Ends the same day','time'),
-    field('note','Invitation message','textarea',250,true)),
-    h('p',{class:'rr-label'},'Colour palette'),themes,
+    field('note','Invitation message','textarea',250,true),
+    field('activities','Your activities, one per line (optional)','textarea',2500,true)),
+    h('p',{class:'rr-help'},'Leave activities blank for the sample schedule. A custom list divides the time evenly. The full guide editor can adjust each time.'),
+    h('details',{class:'rr-art'},h('summary',{},'Add a logo or cover photo'),
+      h('p',{class:'rr-help'},'Use artwork you have permission to share. PNG, JPEG or WebP, up to 12 MB. Images stay on this device and are included in saved files.'),
+      ...images.map(artworkControl)),
     h('label',{class:'rr-check'},sample,'Keep the sample label'),
     h('p',{class:'rr-help'},'Use public details only. Review the times, venue and message before sharing. No guest list is needed.'),
     hints,
     h('div',{class:'rr-actions'},
+      btn('Preview invitation',()=>use(()=>{preview.focus({preventScroll:true});preview.scrollIntoView({block:'start'});}), 'rr-jump'),
       onEdit && btn('Edit full guide',()=>use(onEdit),'rr-primary'),
       !native && btn('Save invitation',()=>use(invitation),onEdit?'':'rr-primary'),
+      !native && btn(navigator.share?'Share details':'Copy details',()=>use(shareDetails)),
       !native && btn('Print invitation',()=>use(()=>window.print())),
       !native && btn('Save guide file',()=>use(download))),
     !onEdit && h('p',{class:'rr-help'},'Save the invitation as a web page or print it to a PDF. The guide file includes your schedule and checklist for RallyRibbon. Save before closing this page.'),
     onEdit && h('p',{class:'rr-help'},'Continue in the editor to change activities, add your logo or cover photo and save on this device.'));
+  fields.activities.placeholder='Welcome\nMain event\nWrap-up';
   inputs.addEventListener('submit',e=>e.preventDefault());
   inputs.addEventListener('input',update);
   inputs.addEventListener('change',update);
   root.append(h('div',{class:'rr-heading'},h('p',{class:'rr-cap'},'Invitation studio'),
-    h('h1',{tabindex:'-1'},'Plan an event'),h('p',{},'Choose an occasion. See your invitation and schedule change as you type.')),
-    examples,h('div',{class:'rr-columns'},inputs,
+    h('h1',{tabindex:'-1'},'Plan an event'),h('p',{},'Choose an occasion and theme. Add your details below the invitation.')),
+    h('div',{class:'rr-choice'},h('p',{class:'rr-label'},'Occasion'),examples,
+      h('p',{class:'rr-label'},'Theme'),themes),
+    h('div',{class:'rr-columns'},btn('Edit details',()=>{fields.title.focus();fields.title.select();},'rr-jump'),inputs,
       h('div',{class:'rr-preview'},preview,h('section',{class:'rr-schedule'},h('h2',{},'Suggested schedule'),timeline))));
   choose(occasions.find(t=>t.format===initial)??occasions[0]);
   return root;

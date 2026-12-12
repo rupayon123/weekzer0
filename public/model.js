@@ -39,7 +39,7 @@ export function validateCampus(campus) {
   check(hexColour(campus.accent), 'Use a six-digit hex accent colour.');
   check(campus.kind === undefined || ['school', 'college', 'university', 'group', 'personal'].includes(campus.kind),
     'Choose a host type from the list.');
-  check(campus.format === undefined || ['prom','graduation','community','party','wedding','meetup'].includes(campus.format),
+  check(campus.format === undefined || ['prom','graduation','community','party','wedding','meetup','sport','fundraiser','custom'].includes(campus.format),
     'Choose an occasion from the list.');
   check(campus.venue === undefined || text(campus.venue,100), 'Use a venue of up to 100 characters.');
   check(campus.entryLink === undefined || (https(campus.entryLink) && Boolean(campus.format)), 'Use a valid HTTPS registration link for a single occasion.');

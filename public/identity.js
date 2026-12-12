@@ -74,7 +74,7 @@ export function applyIdentity(campus) {
     surfaces.every(surface => contrast(value, surface) >= 3));
 
   root.dataset.campusKind = kind;
-  root.dataset.northern=String(campus.id==='northern-vogue-sample');
+  root.dataset.editorial=String(campus.id==='northern-vogue-sample'||campus.themeIdea==='Vogue');
   root.dataset.occasion = campus.format || '';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',paper);
   const tokens = { ink, paper, pale, brand, muted, accent, mark, control, highlight };
@@ -115,9 +115,9 @@ export function coverArt(campus) {
 
   function defaultArt() {
     cover.classList.remove('has-cover');
-    if (campus.format || ['group','personal'].includes(campus.kind)) {
+    if (campus.format || campus.themeIdea==='Vogue' || ['group','personal'].includes(campus.kind)) {
       cover.classList.add('occasion-cover');
-      cover.replaceChildren(h('img',{src:campus.id==='northern-vogue-sample'?'./assets/northern.svg':occasionArt(campus.format||'community'),alt:'',width:'600',height:'520',fetchpriority:'high'}));
+      cover.replaceChildren(h('img',{src:(campus.id==='northern-vogue-sample'||campus.themeIdea==='Vogue')?'./assets/northern.svg':occasionArt(campus.format||'community'),alt:'',width:'600',height:'520',fetchpriority:'high'}));
       return;
     }
     cover.replaceChildren(
