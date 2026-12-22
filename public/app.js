@@ -171,9 +171,15 @@ function renderChrome() {
   const offline=h('div',{class:'offline-note',role:'status',id:'connection-note'},'Offline · Check with your organizer for recent changes.');
   offline.hidden=navigator.onLine;
   header.append(offline);
+  const platform = native ? window.Capacitor.getPlatform() : 'web';
+  const reportUrl = new URL('https://rupayon-mission-control.rupayon123.chatgpt.site/report');
+  reportUrl.searchParams.set('project', 'rallyribbon');
+  reportUrl.searchParams.set('source', platform);
+  const report = link(reportUrl.href, 'Report an issue', icon('arrow-up'));
+  if (native) report.removeAttribute('target');
   footer.replaceChildren(h('div', {class:'shell bottom'},
     h('span', {}, campus.school + ' · RallyRibbon'), link('#make','Create a project'), link('#desk','Event desk'),
-    link('#setup', 'Guide setup', icon('arrow-up'))));
+    link('#setup', 'Guide setup', icon('arrow-up')), report));
 }
 
 function checklist() {
