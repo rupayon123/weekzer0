@@ -97,9 +97,15 @@ function renderChrome() {
     clearFilters();
     go('setup');
   }, 'text-button')));
+  const platform = native ? window.Capacitor.getPlatform() : 'web';
+  const reportUrl = new URL('https://rupayon-mission-control.rupayon123.chatgpt.site/report');
+  reportUrl.searchParams.set('project', 'weekzer0');
+  reportUrl.searchParams.set('source', platform);
+  const report = link(reportUrl.href, 'Report an issue', icon('arrow-up'));
+  if (native) report.removeAttribute('target');
   footer.replaceChildren(h('div', { class: 'shell bottom' },
     h('span', {}, campus.demo ? 'Fictional demo campus' : campus.school), h('span', {}, 'Built with WeekZer0'),
-    !native && link('#setup', 'Create a school edition', icon('arrow-up'))));
+    !native && link('#setup', 'Create a school edition', icon('arrow-up')), report));
 }
 
 function checklist() {
