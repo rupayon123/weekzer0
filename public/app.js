@@ -74,6 +74,16 @@ function refreshSaveControls() {
   document.querySelectorAll('[data-save]').forEach(syncSaveControl);
 }
 
+function reportLink() {
+  const platform = native ? window.Capacitor.getPlatform() : 'web';
+  const reportUrl = new URL('https://rupayon-mission-control.rupayon123.chatgpt.site/report');
+  reportUrl.searchParams.set('project', 'weekzer0');
+  reportUrl.searchParams.set('source', platform);
+  const report = link(reportUrl.href, 'Report an issue', icon('flag'));
+  if (native) report.removeAttribute('target');
+  return report;
+}
+
 function renderChrome() {
   document.documentElement.style.setProperty('--accent', campus.accent);
   const route = active();
@@ -97,15 +107,9 @@ function renderChrome() {
     clearFilters();
     go('setup');
   }, 'text-button')));
-  const platform = native ? window.Capacitor.getPlatform() : 'web';
-  const reportUrl = new URL('https://rupayon-mission-control.rupayon123.chatgpt.site/report');
-  reportUrl.searchParams.set('project', 'weekzer0');
-  reportUrl.searchParams.set('source', platform);
-  const report = link(reportUrl.href, 'Report an issue', icon('arrow-up'));
-  if (native) report.removeAttribute('target');
   footer.replaceChildren(h('div', { class: 'shell bottom' },
     h('span', {}, campus.demo ? 'Fictional demo campus' : campus.school), h('span', {}, 'Built with WeekZer0'),
-    !native && link('#setup', 'Create a school edition', icon('arrow-up')), report));
+    !native && link('#setup', 'Create a school edition', icon('arrow-up')), reportLink()));
 }
 
 function checklist() {
@@ -347,6 +351,7 @@ async function start() {
       navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Offline mode could not be enabled.', error));
     }
   } catch (error) {
+    footer.replaceChildren(h('div', { class: 'shell bottom' }, reportLink()));
     main.replaceChildren(h('div', { class: 'empty', role: 'alert' },
       h('h1', {}, 'The guide could not load'), h('p', {}, error.message), action('Try again', start)));
   }
