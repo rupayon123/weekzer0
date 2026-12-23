@@ -175,7 +175,7 @@ function renderChrome() {
   const reportUrl = new URL('https://rupayon-mission-control.rupayon123.chatgpt.site/report');
   reportUrl.searchParams.set('project', 'rallyribbon');
   reportUrl.searchParams.set('source', platform);
-  const report = link(reportUrl.href, icon('flag'), 'Report an issue');
+  const report = link(reportUrl.href, icon('flag'), native ? 'Report an issue' : 'Get help');
   if (native) report.removeAttribute('target');
   footer.replaceChildren(h('div', {class:'shell bottom'},
     h('span', {}, campus.school + ' · RallyRibbon'), link('#make','Create a project'), link('#desk','Event desk'),
