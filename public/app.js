@@ -79,7 +79,7 @@ function reportLink() {
   const reportUrl = new URL('https://rupayon-mission-control.rupayon123.chatgpt.site/report');
   reportUrl.searchParams.set('project', 'weekzer0');
   reportUrl.searchParams.set('source', platform);
-  const report = link(reportUrl.href, 'Report an issue', icon('flag'));
+  const report = link(reportUrl.href, 'Submit a ticket', icon('flag'));
   if (native) report.removeAttribute('target');
   return report;
 }
