@@ -31,6 +31,12 @@ Edit `public/campus.json` or use **School setup** in the web guide. The fictiona
 | `ios/`, `android/` | Native app projects that embed the compiled guide |
 | `docs/` | School publishing, mobile instructions and project plan |
 
-The guide reads a public configuration file. Bookmarks and checklist progress stay in browser or app storage on the device. The template has no account system, analytics, or database.
+The guide reads a public configuration file. Bookmarks and checklist progress stay in browser or app storage on the device. The guide does not require an account.
+
+## Website privacy
+
+On the [WeekZer0 web demo](https://rupayon123.github.io/weekzer0/), Rupayon’s Mission Control counts page loads and ticket form opens. It keeps anonymous totals for each site in five-minute intervals for 30 days. The counters use no cookies or visitor profiles and send no page URLs or form data. They skip browsers with Do Not Track or Global Privacy Control enabled. Submitting a ticket is separate. [How the counters work](https://rupayon-mission-control.rupayon123.chatgpt.site/traffic-privacy.html)
+
+The counters do not measure native app use or run on your own school’s deployment. The guide’s bookmarks, checklist and school configuration stay out of the counts.
 
 [MIT license](LICENSE) · [Planning and delivery milestones](docs/PLAN.md) · [Research and scope](docs/RESEARCH.md)

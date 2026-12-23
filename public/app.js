@@ -84,6 +84,11 @@ function reportLink() {
   return report;
 }
 
+function trafficNotice() {
+  if (native || location.origin !== 'https://rupayon123.github.io' || !location.pathname.startsWith('/weekzer0/')) return null;
+  return link('https://rupayon-mission-control.rupayon123.chatgpt.site/traffic-privacy.html', 'Traffic privacy');
+}
+
 function renderChrome() {
   document.documentElement.style.setProperty('--accent', campus.accent);
   const route = active();
@@ -109,7 +114,7 @@ function renderChrome() {
   }, 'text-button')));
   footer.replaceChildren(h('div', { class: 'shell bottom' },
     h('span', {}, campus.demo ? 'Fictional demo campus' : campus.school), h('span', {}, 'Built with WeekZer0'),
-    !native && link('#setup', 'Create a school edition', icon('arrow-up')), reportLink()));
+    !native && link('#setup', 'Create a school edition', icon('arrow-up')), reportLink(), trafficNotice()));
 }
 
 function checklist() {
@@ -351,7 +356,7 @@ async function start() {
       navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Offline mode could not be enabled.', error));
     }
   } catch (error) {
-    footer.replaceChildren(h('div', { class: 'shell bottom' }, reportLink()));
+    footer.replaceChildren(h('div', { class: 'shell bottom' }, reportLink(), trafficNotice()));
     main.replaceChildren(h('div', { class: 'empty', role: 'alert' },
       h('h1', {}, 'The guide could not load'), h('p', {}, error.message), action('Try again', start)));
   }
